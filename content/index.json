@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-20T22:10:01.147Z",
+ "generated": "2026-12-01T15:30:32.624Z",
  "syllabus": {
   "es": [
    {
@@ -27,6 +27,117 @@
        {
         "title": "Paginación Simple",
         "slug": null
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Teoría de la computación",
+    "icon": "🤖",
+    "units": [
+     {
+      "title": "Fundamentos matemáticos",
+      "topics": [
+       {
+        "title": "Un lenguaje es solo un conjunto",
+        "slug": "lenguajes-y-conjuntos"
+       },
+       {
+        "title": "Grafos: puntos y conexiones",
+        "slug": "grafos"
+       },
+       {
+        "title": "Lógica booleana",
+        "slug": "logica-booleana"
+       },
+       {
+        "title": "Cómo se demuestra algo",
+        "slug": "como-se-demuestra"
+       }
+      ]
+     },
+     {
+      "title": "Lenguajes regulares",
+      "topics": [
+       {
+        "title": "Autómatas finitos",
+        "slug": "automatas-finitos"
+       },
+       {
+        "title": "Operaciones regulares y cierre",
+        "slug": "operaciones-regulares"
+       },
+       {
+        "title": "No determinismo",
+        "slug": "no-determinismo"
+       },
+       {
+        "title": "De NFA a DFA",
+        "slug": "nfa-a-dfa"
+       },
+       {
+        "title": "Expresiones regulares",
+        "slug": "expresiones-regulares"
+       },
+       {
+        "title": "Lema de bombeo",
+        "slug": "lema-de-bombeo"
+       }
+      ]
+     },
+     {
+      "title": "Gramáticas libres de contexto",
+      "topics": [
+       {
+        "title": "Gramáticas",
+        "slug": "gramaticas-libres-de-contexto"
+       },
+       {
+        "title": "Ambigüedad",
+        "slug": "ambiguedad"
+       },
+       {
+        "title": "Autómatas de pila",
+        "slug": "automatas-de-pila"
+       }
+      ]
+     },
+     {
+      "title": "Computabilidad",
+      "topics": [
+       {
+        "title": "La máquina de Turing",
+        "slug": "maquina-de-turing"
+       },
+       {
+        "title": "¿Qué es un algoritmo?",
+        "slug": "que-es-un-algoritmo"
+       },
+       {
+        "title": "Diagonalización",
+        "slug": "diagonalizacion"
+       },
+       {
+        "title": "El programa que no puede existir",
+        "slug": "problema-de-la-parada"
+       }
+      ]
+     },
+     {
+      "title": "Complejidad y criptografía",
+      "topics": [
+       {
+        "title": "Big-O",
+        "slug": "big-o"
+       },
+       {
+        "title": "P contra NP",
+        "slug": "p-contra-np"
+       },
+       {
+        "title": "La libreta de un solo uso",
+        "slug": "libreta-de-un-solo-uso"
        }
       ]
      }
@@ -399,6 +510,567 @@
   ]
  },
  "posts": [
+  {
+   "slug": "ambiguedad",
+   "lang": "es",
+   "original": true,
+   "file": "content/es/posts/ambiguedad.md",
+   "section": "cs",
+   "title": "Ambigüedad: una frase, dos árboles",
+   "date": "2026-12-01",
+   "tags": [
+    "sipser",
+    "teoría de la computación",
+    "gramáticas",
+    "compiladores"
+   ],
+   "summary": "Si una cadena tiene dos árboles de derivación, la gramática es ambigua. Y el árbol decide el significado, así que importa mucho.",
+   "emoji": "🌳",
+   "image": "",
+   "featured": false,
+   "requires": [
+    "gramaticas-libres-de-contexto"
+   ],
+   "draft": false,
+   "minutes": 2,
+   "text": "Explicado como a un niño \"Vi al perro con el telescopio.\" ¿Quién tenía el telescopio, tú o el perro? La frase es la misma, pero se puede agrupar de dos maneras. Con las gramáticas pasa igual: una misma cadena puede tener dos árboles distintos. La idea clave (Sipser, p. 107) Una gramática es ambigua si alguna cadena tiene dos derivaciones por la izquierda distintas (o dos árboles distintos). Con E → E + E E × E a y a = 2, la cadena a + a × a tiene dos árboles: Árbol Agrupación Resultado --------- 1 a + (a × a) 2 + 4 = 6 2 (a + a) × a 4 × 2 = 8 El árbol decide el significado. Por eso los compiladores necesitan gramáticas no ambiguas. La solución es usar niveles de precedencia (gramática G₄ del libro): E → E + T T T → T × F F F → ( E ) a Ahora × siempre se agrupa antes que +. Algunos lenguajes son inherentemente ambiguos: toda gramática que los genera es ambigua. Minijuego: Twin Trees (próximamente) Twin Trees Encuentra el segundo árbol de una cadena y luego corrige la gramática. - Nivel 1: E → E + E E × E a. - Nivel 2: el «else colgante» de if-then-else. - Nivel 3: reescribe con niveles de precedencia (expresión, término y factor). Ponte a prueba Con a = 2, ¿cuánto vale a + a × a según las reglas normales de aritmética? 6 8 12 La multiplicación va primero: 2 + (2 × 2). ¿Cuándo es ambigua una gramática? Cuando genera infinitas cadenas Cuando alguna cadena tiene dos derivaciones por la izquierda distintas Cuando tiene más de una regla para la misma variable Tener varias reglas es normal; lo ambiguo es que la misma cadena salga de dos árboles. ¿Qué arregla la ambigüedad de E → E + E E × E a? Separar expresión, término y factor Quitar la regla E → a Añadir más paréntesis a la cadena Cada nivel de precedencia obtiene su propia variable. Repasa con tarjetas Gramática ambigua Alguna cadena tiene dos árboles de derivación distintos. Lenguaje inherentemente ambiguo Toda gramática que lo genera es ambigua. ¿Cómo se quita la ambigüedad aritmética? Con niveles de precedencia: E (suma), T (producto), F (factor). El else colgante En \"if a then if b then x else y\", ¿a qué if pertenece el else? Reto final Decidir si una gramática cualquiera es ambigua es indecidible: ningún programa puede hacerlo siempre. Sipser lo deja como problema del capítulo 5. ¿Qué crees que lo hace tan difícil?",
+   "langs": [
+    "es"
+   ]
+  },
+  {
+   "slug": "automatas-de-pila",
+   "lang": "es",
+   "original": true,
+   "file": "content/es/posts/automatas-de-pila.md",
+   "section": "cs",
+   "title": "Autómatas de pila",
+   "date": "2026-12-01",
+   "tags": [
+    "sipser",
+    "teoría de la computación",
+    "autómatas",
+    "pila"
+   ],
+   "summary": "Un NFA con una pila de platos ilimitada. Gracias a ella puede contar, y reconoce exactamente los lenguajes libres de contexto.",
+   "emoji": "🥞",
+   "image": "",
+   "featured": false,
+   "requires": [
+    "gramaticas-libres-de-contexto",
+    "no-determinismo"
+   ],
+   "draft": false,
+   "minutes": 2,
+   "text": "Explicado como a un niño Eres chef y tienes una torre de platos. Solo puedes tocar el de arriba: poner uno encima o quitar el de arriba. Para comprobar 000111: por cada 0 pones un plato; por cada 1 quitas uno. Si al final la torre está vacía justo cuando se acaba la palabra, ¡estaba equilibrada! La pila le da a la máquina una memoria infinita, pero solo puede mirar la parte de arriba. La idea clave (Sipser, p. 111) Un autómata de pila (PDA) es un NFA con una pila ilimitada. Cada transición depende del estado, del símbolo leído y de lo que hay arriba de la pila, y puede apilar o desapilar. Reconoce exactamente los lenguajes libres de contexto (los que generan las gramáticas). La versión determinista es menos poderosa: aquí el no determinismo sí importa. La configuración en cada momento es: (estado, entrada restante, contenido de la pila). PDA para 0ⁿ1ⁿ leyendo 0011 Apilo el marcador de fondo $ Leo 0 → apilo 0 (pila: 0 $) Leo 0 → apilo 0 (pila: 0 0 $) Leo 1 → desapilo 0 (pila: 0 $) Leo 1 → desapilo 0 (pila: $) Veo $ y se acabó la entrada → acepto Minijuego: Stack Chef (próximamente) Stack Chef Arma las reglas para apilar y retirar platos. - Nivel 1: 0ⁿ1ⁿ. - Nivel 2: paréntesis y corchetes balanceados. - Nivel 3: wwᴿ (una cadena seguida de su reverso), que obliga a adivinar dónde está el centro. Ponte a prueba ¿Qué parte de la pila puede ver un PDA? Toda la pila Solo el símbolo de arriba Solo el fondo Como una torre de platos: solo tocas el de arriba. ¿Por qué wwᴿ necesita no determinismo? Porque la máquina no sabe dónde está el centro y debe probar todas las opciones Porque la pila es demasiado pequeña Porque tiene dos alfabetos Un PDA no determinista \"adivina\" el centro explorando todas las ramas. ¿Qué reconocen los PDA? Los lenguajes regulares únicamente Los lenguajes libres de contexto Todos los lenguajes Equivalen a las gramáticas libres de contexto. Repasa con tarjetas ¿Qué es un PDA? Un NFA con una pila ilimitada. ¿Qué es la configuración de un PDA? (estado, entrada restante, pila). ¿PDA determinista = PDA no determinista? No: el determinista es menos poderoso. ¿Para qué se usa el $? Para marcar el fondo de la pila y saber cuándo está vacía. Reto final ¿Por qué un DFA no puede reconocer 0ⁿ1ⁿ y un autómata de pila sí? Explícalo con la palabra \"contar\".",
+   "langs": [
+    "es"
+   ]
+  },
+  {
+   "slug": "automatas-finitos",
+   "lang": "es",
+   "original": true,
+   "file": "content/es/posts/automatas-finitos.md",
+   "section": "cs",
+   "title": "Autómatas finitos: máquinas con poca memoria",
+   "date": "2026-12-01",
+   "tags": [
+    "sipser",
+    "teoría de la computación",
+    "autómatas",
+    "dfa"
+   ],
+   "summary": "Un DFA solo recuerda en qué cuarto está. Con eso basta para decidir muchísimas cosas, como si un número binario es múltiplo de 3.",
+   "emoji": "🚪",
+   "image": "",
+   "featured": true,
+   "requires": [
+    "grafos"
+   ],
+   "draft": false,
+   "minutes": 2,
+   "text": "Explicado como a un niño Estás en una casa con varios cuartos. Cada puerta tiene una letra pintada. Te dan una tira de papel con letras, por ejemplo 0110, y por cada letra cruzas la puerta que la tiene. Cuando se acaba la tira, miras: ¿estás en un cuarto con una estrella? Entonces la palabra se acepta. La única memoria de la máquina es el cuarto donde está. No recuerda el camino. La idea clave (Sipser, p. 31) Un DFA (autómata finito determinista) es una 5-tupla (Q, Σ, δ, q₀, F): Pieza Qué es En la casa --------- Q conjunto finito de estados los cuartos Σ alfabeto las letras de las puertas δ función de transición qué puerta sale de cada cuarto con cada letra q₀ estado inicial donde empiezas F estados de aceptación cuartos con estrella Determinista significa que, para cada cuarto y cada letra, hay exactamente una puerta. Ejemplo: ¿el binario es múltiplo de 3? Tres estados bastan, uno por cada residuo (0, 1, 2). Leer un bit b cambia el residuo r a (2r + b) mod 3: Estado lee 0 lee 1 --------- r0 (inicio, acepta) r0 r1 r1 r2 r0 r2 r1 r2 Prueba con 110 (= 6): r0 → r1 → r0 → r0. Acaba en r0: ¡aceptado! Recorre 1001 (= 9) en el DFA de múltiplos de 3 Empiezo en r0 Leo 1 → voy a r1 Leo 0 → voy a r2 Leo 0 → voy a r1 Leo 1 → voy a r0 y acepto Minijuego: DFA Escape (próximamente) DFA Escape Cada cuarto es un estado y cada puerta un símbolo. - Nivel 1: encuentra cualquier cadena que llegue a la salida. - Nivel 2: encuentra la más corta. - Nivel 3, «cerrajería»: construye el DFA que abra exactamente con las llaves dadas, como binarios múltiplos de 3. Ponte a prueba ¿Qué recuerda un DFA mientras lee? Toda la cadena leída Solo el estado actual Los últimos dos símbolos Esa es justo la gracia: el estado resume todo lo que importa de lo ya leído. En un DFA con 4 estados y alfabeto {a, b}, ¿cuántas flechas hay en total? 4 8 16 Una por cada par (estado, símbolo): 4 × 2 = 8. En el DFA de múltiplos de 3, ¿dónde termina 111 (= 7)? r0 r1 r2 7 mod 3 = 1, así que acaba en r1 y se rechaza. Repasa con tarjetas ¿Qué es un DFA? Una máquina con estados finitos que lee símbolo a símbolo y acepta si acaba en un estado final. ¿Qué significa determinista? Para cada estado y símbolo hay exactamente un estado siguiente. ¿Qué es δ? La función de transición: (estado, símbolo) → estado. ¿Cómo se halla la cadena aceptada más corta? Con búsqueda en anchura (BFS) desde el estado inicial. Reto final ¿Por qué bastan 3 estados para «binario divisible entre 3»? Explícalo sin usar la palabra \"módulo\". (Pista: cada estado es un residuo.)",
+   "langs": [
+    "es"
+   ]
+  },
+  {
+   "slug": "big-o",
+   "lang": "es",
+   "original": true,
+   "file": "content/es/posts/big-o.md",
+   "section": "cs",
+   "title": "Big-O: cuánto cuesta calcular",
+   "date": "2026-12-01",
+   "tags": [
+    "sipser",
+    "teoría de la computación",
+    "complejidad",
+    "algoritmos"
+   ],
+   "summary": "La notación O mide cómo crece el trabajo cuando crece la entrada. Importa la forma de la curva, no las constantes.",
+   "emoji": "🏎️",
+   "image": "",
+   "featured": false,
+   "requires": [
+    "que-es-un-algoritmo"
+   ],
+   "draft": false,
+   "minutes": 2,
+   "text": "Explicado como a un niño Buscas un nombre en una lista de 1 000 personas. Uno por uno: en el peor caso miras 1 000 nombres. En una lista ordenada, abriendo por la mitad (búsqueda binaria): unas 10 miradas. Si la lista crece a un millón, la primera forma necesita un millón de miradas; la segunda, unas 20. Big-O no pregunta \"¿cuánto tarda?\", sino \"¿cómo crece lo que tarda?\". La idea clave (Sipser, p. 276) f(n) = O(g(n)) si existen c y n₀ tales que f(n) ≤ c · g(n) para todo n ≥ n₀. En palabras: a partir de cierto tamaño, f nunca crece más rápido que g (salvo por una constante). Crecimiento Ejemplo Con n = 1 000 --------- O(log n) búsqueda binaria 10 O(n) búsqueda lineal 1 000 O(n log n) merge sort 10 000 O(n²) burbuja 1 000 000 El modelo importa: una máquina de Turing de una cinta puede tardar el cuadrado de lo que tarda una de varias cintas. Ordena de más lento a más rápido crecimiento O(1) O(log n) O(n) O(n log n) O(n²) O(2ⁿ) Minijuego: Algorithm Race (próximamente) Algorithm Race Apuesta cuál gana antes de cada carrera. - Nivel 1: búsqueda lineal contra binaria. - Nivel 2: ordenamiento burbuja contra merge sort. - Nivel 3: entradas pequeñas donde el algoritmo asintóticamente peor gana por sus constantes. Ponte a prueba ¿3n² + 100n es O(n²)? Sí No, por el 100n Solo si n es pequeño Para n grande domina n²; las constantes y los términos menores no cuentan. ¿Cuántas comparaciones hace, como mucho, la búsqueda binaria en 1 024 elementos? 1 024 512 Unas 10 log₂ 1 024 = 10. ¿Por qué se cuentan operaciones en vez de medir el tiempo? Porque el tiempo real depende de la máquina y es ruidoso Porque es más rápido de programar Porque el tiempo no importa Contar pasos da un resultado estable y comparable. Repasa con tarjetas Definición de O f(n) ≤ c·g(n) para todo n ≥ n₀. ¿Importan las constantes en Big-O? No: importa el crecimiento. Búsqueda binaria O(log n) Merge sort O(n log n) Reto final ¿A partir de qué n gana n log n sobre 0.01·n²? Calcúlalo con una calculadora (usa log₂) y explica por qué, aunque al principio pierda, al final siempre gana.",
+   "langs": [
+    "es"
+   ]
+  },
+  {
+   "slug": "como-se-demuestra",
+   "lang": "es",
+   "original": true,
+   "file": "content/es/posts/como-se-demuestra.md",
+   "section": "math",
+   "title": "Cómo se demuestra algo",
+   "date": "2026-12-01",
+   "tags": [
+    "sipser",
+    "teoría de la computación",
+    "demostraciones",
+    "feynman"
+   ],
+   "summary": "Construcción, contradicción e inducción. Las tres herramientas que Sipser usa en todo el libro, explicadas sin miedo.",
+   "emoji": "🔍",
+   "image": "",
+   "featured": false,
+   "requires": [
+    "logica-booleana"
+   ],
+   "draft": false,
+   "minutes": 2,
+   "text": "Explicado como a un niño Demostrar es convencer a alguien muy desconfiado, paso a paso, sin saltarte nada. Hay tres trucos principales: Construcción: \"¿Dices que no existe? Mira, aquí lo tienes.\" Fabricas el objeto. Contradicción: \"Supongamos que tienes razón… entonces pasaría algo absurdo. Así que no tienes razón.\" Inducción: \"Funciona para el primer escalón, y si funciona para uno, funciona para el siguiente. Entonces funciona para toda la escalera.\" La idea clave (Sipser, p. 21) Tipo Cuándo conviene Ejemplo del libro --------- Construcción para probar que algo existe existen grafos 3-regulares Contradicción para probar que algo es imposible √2 es irracional Inducción para probar algo para todo n fórmulas sobre n Una inducción sin caso base no demuestra nada: es una escalera sin primer escalón. Actividad: arma la prueba de que √2 es irracional Ordena la prueba por contradicción Supongamos que √2 = a/b, con la fracción ya simplificada. Entonces 2 = a²/b², o sea, a² = 2b². Así que a² es par, y por tanto a es par: a = 2c. Sustituyendo, 4c² = 2b², o sea, b² = 2c². Entonces b también es par. Pero si a y b son pares, la fracción no estaba simplificada: contradicción. Minijuego: Bug in the Proof (próximamente) Bug in the Proof Señala la línea falsa de una prueba convincente. - Nivel 1: una división entre cero escondida que «prueba» 1 = 2. - Nivel 2: «todas las canicas son del mismo color», donde falla el paso de n = 1 a n = 2. - Nivel 3: una inducción sin caso base. Ponte a prueba Quieres probar que existe un autómata que reconoce cierto lenguaje. ¿Qué tipo de prueba usas? Construcción Contradicción Ninguna, no se puede probar Para demostrar que algo existe, lo más directo es construirlo. ¿Qué parte falta en \"si funciona para n, funciona para n + 1; por tanto funciona siempre\"? El paso inductivo El caso base La contradicción Sin comprobar el primer caso, la cadena de fichas de dominó nunca empieza a caer. Repasa con tarjetas Prueba por construcción Demostrar que algo existe fabricándolo. Prueba por contradicción Suponer lo contrario y llegar a un absurdo. Prueba por inducción Caso base + paso (si vale para n, vale para n + 1). ¿Por qué falla «todas las canicas son del mismo color»? El paso de n = 1 a n = 2 no funciona: los dos grupos no se solapan. Reto final Escribe tu propia prueba (de lo que quieras) y explícala con tus palabras. Si no puedes explicar por qué cada paso se sigue del anterior, ahí está tu laguna. concepto: prueba por inducción",
+   "langs": [
+    "es"
+   ]
+  },
+  {
+   "slug": "diagonalizacion",
+   "lang": "es",
+   "original": true,
+   "file": "content/es/posts/diagonalizacion.md",
+   "section": "cs",
+   "title": "Diagonalización: hay infinitos más grandes",
+   "date": "2026-12-01",
+   "tags": [
+    "sipser",
+    "teoría de la computación",
+    "infinito",
+    "cantor",
+    "computabilidad"
+   ],
+   "summary": "El truco de Cantor demuestra que hay más números reales que naturales, y más lenguajes que máquinas de Turing. Así que hay problemas sin programa.",
+   "emoji": "♾️",
+   "image": "",
+   "featured": false,
+   "requires": [
+    "que-es-un-algoritmo",
+    "como-se-demuestra"
+   ],
+   "draft": false,
+   "minutes": 2,
+   "text": "Explicado como a un niño Alguien dice: \"Tengo la lista completa de todos los números entre 0 y 1\". Tú fabricas un número nuevo: su primer dígito es distinto del primer dígito del número 1; su segundo dígito, distinto del segundo dígito del número 2; y así. Tu número se diferencia de todos los de la lista en algún dígito. ¡No estaba en la lista! Si siempre puedes fabricar uno que falta, la lista nunca estuvo completa. La idea clave (Sipser, p. 202) Dos conjuntos tienen el mismo tamaño si hay una biyección (emparejamiento perfecto) entre ellos. Los naturales y los reales no la tienen: hay \"más\" reales. Igual que con los números: hay más lenguajes que máquinas de Turing. Como cada máquina reconoce un solo lenguaje, existen lenguajes que ninguna máquina reconoce. Actividad: construye el número que falta Posición Número de la lista Dígito en la diagonal Tu dígito ------------ 1 0.1415… 1 2 2 0.7182… 1 2 3 0.3333… 3 4 4 0.5000… 0 1 Tu número: 0.2241…, distinto de todos. Minijuego: The Missing Number (próximamente) The Missing Number Intenta hacer una lista completa; el juego siempre fabrica un número ausente y tú explicas en qué posición difiere. - Nivel 1: números entre 0 y 1. - Nivel 2: cadenas binarias infinitas. - Nivel 3: lenguajes, donde la lista es de máquinas y la diagonal decide si cada máquina acepta su propia descripción. Ponte a prueba ¿Cuándo dos conjuntos tienen el mismo tamaño? Cuando hay una biyección entre ellos Cuando los dos son infinitos Cuando tienen el mismo primer elemento Emparejar cada elemento con uno del otro, sin que sobre ni falte ninguno. El número fabricado difiere del número 5 de la lista… en el primer dígito en el quinto dígito en todos los dígitos La diagonal cambia el dígito n del número n. ¿Qué demuestra la diagonalización en computabilidad? Que existen lenguajes que ninguna máquina de Turing reconoce Que las máquinas de Turing son finitas Que todos los lenguajes son regulares Hay más lenguajes que máquinas. Repasa con tarjetas Biyección Un emparejamiento perfecto entre dos conjuntos. Argumento diagonal Cambiar el dígito n del número n para fabricar uno que no está en la lista. ¿Hay más reales que naturales? Sí: no existe biyección entre ellos. Consecuencia para la computación Existen lenguajes que ninguna máquina de Turing reconoce. Reto final ¿Por qué al fabricar el número se evitan los dígitos 0 y 9? (Pista: 0.4999… y 0.5000… son el mismo número.)",
+   "langs": [
+    "es"
+   ]
+  },
+  {
+   "slug": "expresiones-regulares",
+   "lang": "es",
+   "original": true,
+   "file": "content/es/posts/expresiones-regulares.md",
+   "section": "cs",
+   "title": "Expresiones regulares",
+   "date": "2026-12-01",
+   "tags": [
+    "sipser",
+    "teoría de la computación",
+    "regex",
+    "lenguajes regulares"
+   ],
+   "summary": "Una expresión regular describe un lenguaje con símbolos, unión, concatenación y estrella. Y describe exactamente lo mismo que un autómata finito.",
+   "emoji": "🔎",
+   "image": "",
+   "featured": false,
+   "requires": [
+    "nfa-a-dfa"
+   ],
+   "draft": false,
+   "minutes": 2,
+   "text": "Explicado como a un niño Una expresión regular es una receta corta para describir muchas palabras a la vez. (0 ∪ 1) significa \"un 0 o un 1\". Si le pones una estrella, (0 ∪ 1), significa \"cualquier cantidad de ceros y unos, en cualquier orden\", incluida ninguna. La idea clave (Sipser, p. 63) Se definen por partes (definición inductiva). R es una expresión regular si es: Forma Lenguaje que describe ------ a (un símbolo) {a} ε {ε} ∅ ningún lenguaje R₁ ∪ R₂ unión R₁R₂ concatenación R estrella Las expresiones regulares y los autómatas finitos describen exactamente los mismos lenguajes. El lema 1.55 muestra cómo convertir una expresión en un NFA pieza por pieza. Ejemplos con Σ = {0, 1}: 010: exactamente un 1. Σ1Σ: al menos un 1. (ΣΣ): longitud par. 1∅ describe el lenguaje vacío (concatenar con nada da nada), pero 1ε describe {1}. Minijuego: Regex Golf (próximamente) Regex Golf Acepta las cadenas buenas y rechaza las malas con la expresión más corta. - Nivel 1: solo operadores formales. - Nivel 2: casos donde ε y ∅ cambian la respuesta. - Nivel 3: pide una expresión para 0ⁿ1ⁿ. No existe, y el juego enlaza con Lema de bombeo. Ponte a prueba ¿Qué describe 010? Cadenas con exactamente un 1 Cadenas con al menos un 1 Cadenas que empiezan con 0 Ceros, un único 1, ceros. ¿Qué lenguaje describe ∅? ∅ {ε} Σ La estrella siempre incluye pegar cero cadenas: ε. ¿Qué lenguaje describe 1∅? El lenguaje vacío {1} {ε} No hay ninguna cadena de ∅ que pegar después del 1. Repasa con tarjetas Las 3 operaciones regulares Unión, concatenación y estrella. ¿Regex y DFA son equivalentes? Sí: describen exactamente los lenguajes regulares. ¿Qué es ∅? {ε} Expresión para \"longitud par\" (ΣΣ) Reto final Las regex de programación con referencias hacia atrás, como (a)b\\1, reconocen lenguajes que no son regulares. ¿Por qué? ¿Qué tienen que \"recordar\"?",
+   "langs": [
+    "es"
+   ]
+  },
+  {
+   "slug": "grafos",
+   "lang": "es",
+   "original": true,
+   "file": "content/es/posts/grafos.md",
+   "section": "math",
+   "title": "Grafos: puntos y conexiones",
+   "date": "2026-12-01",
+   "tags": [
+    "sipser",
+    "teoría de la computación",
+    "grafos"
+   ],
+   "summary": "Un grafo son puntos unidos por líneas. Un autómata es un grafo con flechas etiquetadas, así que entender grafos es la mitad del camino.",
+   "emoji": "🕸️",
+   "image": "",
+   "featured": false,
+   "requires": [
+    "lenguajes-y-conjuntos"
+   ],
+   "draft": false,
+   "minutes": 2,
+   "text": "Explicado como a un niño Dibuja a tus amigos como puntos. Si dos se conocen, únelos con una línea. Eso es un grafo. Si la amistad no es mutua (tú sigues a alguien, pero esa persona no te sigue), usas flechas: es un grafo dirigido. Un autómata es un grafo dirigido donde cada flecha lleva una letra. La idea clave (Sipser, p. 10) Un grafo G = (V, E) tiene nodos V y aristas E. Concepto Qué significa ------ Grado cuántas aristas tocan un nodo Camino secuencia de nodos unidos por aristas Ciclo camino que vuelve al nodo inicial Conexo hay camino entre cualquier par de nodos Árbol grafo conexo sin ciclos Dirigido las aristas son flechas con sentido Si sumas los grados de todos los nodos, siempre sale un número par: cada arista se cuenta dos veces, una por cada extremo. Minijuego: Impossible Party (próximamente) Impossible Party Conecta a los invitados según la regla de cada nivel… o demuestra que no se puede. - Nivel 1: que todos tengan un número par de amistades (posible). - Nivel 2: que exactamente un invitado tenga un número impar (imposible: la suma de grados siempre es par). - Nivel 3: que todos tengan distinto número de amistades (imposible por el principio del palomar). Ponte a prueba Un grafo tiene 4 aristas. ¿Cuánto suman los grados? 4 8 16 Cada arista suma 1 al grado de cada uno de sus dos extremos: 2 × 4 = 8. ¿Qué es un árbol? Un grafo conexo sin ciclos Un grafo con un nodo raíz y muchos ciclos Cualquier grafo dirigido Conexo (todo está unido) y sin ciclos (no hay vueltas). ¿Puede una fiesta tener exactamente una persona con número impar de amistades? Sí, si es pequeña No, nunca Solo si el grafo es dirigido La suma de grados es par, así que los nodos de grado impar siempre vienen en número par. Repasa con tarjetas ¿Qué es el grado de un nodo? Cuántas aristas lo tocan. ¿Qué es un ciclo? Un camino que vuelve a su punto de partida. ¿Por qué la suma de grados es par? Cada arista se cuenta dos veces (una por extremo). ¿Qué tiene que ver un grafo con un autómata? Un autómata es un grafo dirigido con flechas etiquetadas. Reto final Un DFA es un grafo dirigido donde cada nodo tiene exactamente Σ flechas salientes, una por símbolo. ¿Qué pasa si falta una? ¿Qué haría la máquina al leer ese símbolo?",
+   "langs": [
+    "es"
+   ]
+  },
+  {
+   "slug": "gramaticas-libres-de-contexto",
+   "lang": "es",
+   "original": true,
+   "file": "content/es/posts/gramaticas-libres-de-contexto.md",
+   "section": "cs",
+   "title": "Gramáticas: reglas que generan lenguajes",
+   "date": "2026-12-01",
+   "tags": [
+    "sipser",
+    "teoría de la computación",
+    "gramáticas",
+    "compiladores"
+   ],
+   "summary": "Una gramática libre de contexto es un juego de reemplazos. Con ella se describen los paréntesis balanceados, los lenguajes de programación y mucho más.",
+   "emoji": "🌱",
+   "image": "",
+   "featured": false,
+   "requires": [
+    "lema-de-bombeo"
+   ],
+   "draft": false,
+   "minutes": 2,
+   "text": "Explicado como a un niño Tienes una semilla S y unas reglas para hacerla crecer. Por ejemplo: \"S se puede convertir en a S b\" o \"S se puede convertir en nada\". Aplicas reglas hasta que no queda ninguna semilla, solo hojas (letras). La palabra que forman las hojas es una palabra del lenguaje. Una gramática no reconoce palabras: las fabrica. La idea clave (Sipser, p. 102) Una gramática libre de contexto es una 4-tupla (V, Σ, R, S): Pieza Qué es En el jardín --------- V variables brotes que aún crecen Σ terminales hojas finales R reglas semillas que eliges S variable inicial la semilla original \"Libre de contexto\" significa que cada regla reemplaza una variable sin importar lo que la rodea. Ejemplo: S → aSb ε genera ε, ab, aabb, aaabbb…, es decir, aⁿbⁿ. ¡Un lenguaje que no es regular! Derivación de aabb con S → aSb ε S aSb aaSbb aabb Minijuego: Grammar Garden (próximamente) Grammar Garden Cultiva un árbol cuyas hojas formen la cadena objetivo. - Nivel 1: palíndromos. - Nivel 2: paréntesis balanceados. - Nivel 3: escribe tu propia gramática para expresiones aritméticas. Ponte a prueba ¿Qué genera S → aSb ε? Cualquier cadena de a y b aⁿbⁿ (ab)ⁿ Cada paso añade una a a la izquierda y una b a la derecha. ¿Qué significa \"libre de contexto\"? Una variable se reemplaza sin mirar lo que tiene alrededor La gramática no tiene variables Se puede usar en cualquier idioma La regla A → w se aplica a A esté donde esté. ¿Qué gramática genera paréntesis balanceados? S → (S) SS ε S → ( ) ε S → (S Envolver, poner dos seguidos, o nada. Repasa con tarjetas ¿Qué es una gramática libre de contexto? Una 4-tupla (V, Σ, R, S) de reglas de reemplazo. ¿Qué es una derivación? La secuencia de pasos desde S hasta una cadena de terminales. ¿Qué es una derivación por la izquierda? Siempre reemplazar la variable de más a la izquierda. ¿Dónde se usan? En los parsers de los compiladores. Reto final ¿Por qué ninguna gramática regular (ni ningún DFA) genera los paréntesis balanceados? Pista: piensa en el lema de bombeo y en cuánto hay que \"recordar\".",
+   "langs": [
+    "es"
+   ]
+  },
+  {
+   "slug": "lema-de-bombeo",
+   "lang": "es",
+   "original": true,
+   "file": "content/es/posts/lema-de-bombeo.md",
+   "section": "cs",
+   "title": "Lema de bombeo: demostrar que algo no se puede",
+   "date": "2026-12-01",
+   "tags": [
+    "sipser",
+    "teoría de la computación",
+    "lenguajes regulares",
+    "demostraciones"
+   ],
+   "summary": "Si un lenguaje es regular, toda cadena larga tiene un trozo que se puede repetir sin salirse del lenguaje. Úsalo al revés para probar que algo no es regular.",
+   "emoji": "🎈",
+   "image": "",
+   "featured": false,
+   "requires": [
+    "expresiones-regulares",
+    "como-se-demuestra"
+   ],
+   "draft": false,
+   "minutes": 2,
+   "text": "Explicado como a un niño Un DFA tiene pocos cuartos. Si le das una palabra más larga que el número de cuartos, a la fuerza tiene que pasar dos veces por el mismo cuarto: dio una vuelta. Y si dio una vuelta, puede darla otra vez… o ninguna. La palabra con la vuelta repetida (o quitada) también llega al final. Si repetir el trozo te saca del lenguaje, el lenguaje no puede ser regular. La idea clave (Sipser, p. 77) Si A es regular, existe un número p tal que toda cadena s de A con s ≥ p se divide en s = xyz con: xyⁱz está en A para todo i ≥ 0, y > 0, xy ≤ p. Es un juego contra un adversario Turno Quién Qué elige --------- 1 adversario la longitud p 2 tú una cadena s del lenguaje de longitud ≥ p 3 adversario la división xyz (cumpliendo las reglas) 4 tú un i para bombear Ganas si xyⁱz no está en el lenguaje. Prueba de que 0ⁿ1ⁿ no es regular Supongamos que es regular, con longitud de bombeo p. Elijo s = 0ᵖ1ᵖ. Como xy ≤ p, y solo tiene ceros. Bombeo con i = 2: xyyz tiene más ceros que unos. Esa cadena no está en el lenguaje: contradicción. Minijuego: Pump Duel (próximamente) Pump Duel - Nivel 1: 0ⁿ1ⁿ. - Nivel 2: cadenas con igual número de 0 y 1, donde elegir mal la cadena te hace perder. - Nivel 3: un lenguaje regular disfrazado. No puedes ganar y debes reconocerlo. Ponte a prueba En el juego del lema, ¿quién elige la división xyz? Tú El adversario Nadie, es fija Tu prueba debe funcionar para cualquier división válida. ¿Por qué y solo tiene ceros en la prueba de 0ᵖ1ᵖ? Porque xy ≤ p y los primeros p símbolos son ceros Porque y siempre es el primer símbolo Porque y > 0 La condición 3 obliga a que y esté dentro de los primeros p símbolos. Un lenguaje cumple el lema de bombeo. ¿Es regular seguro? Sí No necesariamente El lema es una condición necesaria, no suficiente. Repasa con tarjetas ¿Para qué sirve el lema de bombeo? Para demostrar que un lenguaje no es regular. Las 3 condiciones xyⁱz ∈ A para todo i ≥ 0; y > 0; xy ≤ p. ¿Por qué existe y? Una cadena más larga que los estados obliga a repetir un estado (principio del palomar). ¿Quién elige p y la división? El adversario. Tú eliges s e i. Reto final El lema es una condición necesaria, no suficiente: hay lenguajes no regulares que lo cumplen. Explica con tus palabras por qué \"pasar el test\" no garantiza ser regular.",
+   "langs": [
+    "es"
+   ]
+  },
+  {
+   "slug": "lenguajes-y-conjuntos",
+   "lang": "es",
+   "original": true,
+   "file": "content/es/posts/lenguajes-y-conjuntos.md",
+   "section": "math",
+   "title": "Un lenguaje es solo un conjunto",
+   "date": "2026-12-01",
+   "tags": [
+    "sipser",
+    "teoría de la computación",
+    "conjuntos",
+    "lenguajes"
+   ],
+   "summary": "Un alfabeto es una caja de letras y un lenguaje es cualquier colección de palabras hechas con ellas. Nada más (y nada menos).",
+   "emoji": "🔤",
+   "image": "",
+   "featured": false,
+   "requires": [],
+   "draft": false,
+   "minutes": 2,
+   "text": "Explicado como a un niño Imagina que tienes una caja con solo dos fichas: 0 y 1. Con ellas puedes formar \"palabras\": 0, 1, 01, 110… e incluso la palabra vacía, la que no tiene ninguna ficha. Ahora eres quien cuida una puerta. Tú decides qué palabras pueden pasar. La lista de las que pasan es un lenguaje. Un lenguaje no es un idioma con gramática: es solo un conjunto de cadenas. La idea clave (Sipser, p. 13) Un alfabeto Σ es un conjunto finito de símbolos. Ejemplo: Σ = {0, 1}. Una cadena es una secuencia finita de símbolos del alfabeto. La cadena vacía se escribe ε. Σ es el conjunto de todas las cadenas posibles sobre Σ (infinito). Un lenguaje es cualquier subconjunto de Σ. Lenguaje Qué contiene ¿Cuántas cadenas? --------- ∅ nada 0 {ε} solo la cadena vacía 1 Σ todas las cadenas infinitas ∅ y {ε} no son lo mismo. Una caja vacía no es igual a una caja que contiene un papel en blanco. Recorrer Σ en orden (shortlex) Para listar Σ sin perdernos, ordenamos primero por longitud y luego alfabéticamente: ε, 0, 1, 00, 01, 10, 11, 000, 001, … Si ordenáramos solo alfabéticamente nunca saldríamos de 0, 00, 000, 0000… y jamás llegaríamos al 1. Ordena en shortlex (Σ = {0, 1}) ε 0 1 00 01 10 11 000 Minijuego: Velvet Rope (próximamente) Velvet Rope Eres quien cuida la puerta y debes adivinar la regla secreta. Puedes preguntar por cadenas, pero cada pregunta cuesta puntos. - Nivel 1: reglas de longitud o prefijo. - Nivel 2: reglas de conteo, como «número par de 0». - Nivel 3: reglas compuestas, como «contiene 01 y termina en 1». Ponte a prueba ¿Cuál de estos lenguajes contiene exactamente una cadena? ∅ {ε} Σ {ε} tiene un elemento: la cadena vacía. ∅ no tiene ninguno. En orden shortlex, ¿qué va justo después de 1? 10 00 11 Primero se terminan todas las cadenas de longitud 1; después empiezan las de longitud 2, y 00 es la primera. ¿Un alfabeto puede ser infinito? Sí, si tiene números No, siempre es finito Solo si incluye ε Por definición un alfabeto es un conjunto finito de símbolos. Lo infinito es Σ. Repasa con tarjetas ¿Qué es un alfabeto? Un conjunto finito de símbolos, como {0, 1}. ¿Qué es ε? La cadena vacía: longitud 0. ¿Qué es un lenguaje? Cualquier subconjunto de Σ. ¿∅ y {ε} son iguales? No: ∅ no tiene cadenas, {ε} tiene una (la vacía). ¿Qué es el orden shortlex? Primero por longitud y, a igual longitud, alfabético. Reto final ¿Cuántas cadenas de longitud n hay sobre un alfabeto de k símbolos? Explícalo como si se lo contaras a alguien que nunca ha visto un exponente. (Respuesta: kⁿ, porque en cada una de las n posiciones eliges entre k fichas.)",
+   "langs": [
+    "es"
+   ]
+  },
+  {
+   "slug": "libreta-de-un-solo-uso",
+   "lang": "es",
+   "original": true,
+   "file": "content/es/posts/libreta-de-un-solo-uso.md",
+   "section": "cs",
+   "title": "La libreta de un solo uso",
+   "date": "2026-12-01",
+   "tags": [
+    "sipser",
+    "teoría de la computación",
+    "criptografía",
+    "xor"
+   ],
+   "summary": "Cifrar con XOR y una clave aleatoria, tan larga como el mensaje y usada una sola vez, es perfectamente seguro. Reutilizarla lo rompe todo.",
+   "emoji": "🔐",
+   "image": "",
+   "featured": false,
+   "requires": [
+    "logica-booleana",
+    "p-contra-np"
+   ],
+   "draft": false,
+   "minutes": 2,
+   "text": "Explicado como a un niño Tienes un mensaje y una tira de ruido aleatorio del mismo tamaño. Los mezclas con XOR: donde el ruido tiene un 1, volteas el bit; donde tiene un 0, lo dejas igual. Lo que sale parece ruido puro. Quien tenga la misma tira lo vuelve a mezclar y recupera el mensaje, porque voltear dos veces deja todo como estaba. Si la tira es aleatoria, secreta, tan larga como el mensaje y se usa una sola vez, el cifrado es perfecto. La idea clave (Sipser, p. 433) Cifrar: c = m ⊕ k. Descifrar: m = c ⊕ k (porque k ⊕ k = 0). m 1 0 1 1 0 ------------------ k 0 1 1 0 1 c = m ⊕ k 1 1 0 1 1 Nunca reutilices la clave. Si cifras dos mensajes con la misma k: c₁ ⊕ c₂ = (m₁ ⊕ k) ⊕ (m₂ ⊕ k) = m₁ ⊕ m₂. La clave desaparece y queda la mezcla de los dos mensajes, que se puede atacar. Las claves cortas son rompibles en principio por fuerza bruta, aunque en la práctica sean seguras si el espacio de claves es enorme. Descifra el primer bit Tengo c = 1 y k = 0. Calculo c ⊕ k. 1 ⊕ 0 = 1. El bit original era m = 1. Minijuego: Reused Key (próximamente) Reused Key Como analista, recupera dos mensajes ficticios cifrados con la misma clave. - Nivel 1: XOR a mano con 8 bits. - Nivel 2: un mensaje conocido revela la clave y el otro. - Nivel 3: «crib dragging»: desliza palabras comunes sobre m₁ ⊕ m₂ hasta que aparezca texto legible. Ponte a prueba ¿Cuánto es 1 ⊕ 1? 0 1 2 XOR da 1 solo si los bits son distintos. ¿Qué obtienes al hacer XOR de dos cifrados con la misma clave? La clave El XOR de los dos mensajes Nada útil La clave se cancela: c₁ ⊕ c₂ = m₁ ⊕ m₂. Si conoces m₁ y tienes c₁, ¿cómo obtienes la clave? k = m₁ ⊕ c₁ k = c₁ ⊕ c₁ No se puede Por eso un mensaje conocido revela la clave entera. Repasa con tarjetas ¿Cómo se cifra con la libreta de un solo uso? c = m ⊕ k Las 4 condiciones de la clave Aleatoria, secreta, tan larga como el mensaje y usada una sola vez. ¿Por qué no reutilizar la clave? Porque c₁ ⊕ c₂ = m₁ ⊕ m₂ y la clave desaparece. ¿Qué es crib dragging? Probar palabras probables sobre m₁ ⊕ m₂ hasta que salga texto legible. Reto final ¿Por qué Math.random no sirve para generar claves y hay que usar crypto.getRandomValues? Explica qué significa que un número sea \"predecible\".",
+   "langs": [
+    "es"
+   ]
+  },
+  {
+   "slug": "logica-booleana",
+   "lang": "es",
+   "original": true,
+   "file": "content/es/posts/logica-booleana.md",
+   "section": "math",
+   "title": "Lógica booleana",
+   "date": "2026-12-01",
+   "tags": [
+    "sipser",
+    "teoría de la computación",
+    "lógica"
+   ],
+   "summary": "Verdadero y falso, interruptores y compuertas. Con AND, OR y NOT puedes construir cualquier circuito… o incluso solo con NAND.",
+   "emoji": "💡",
+   "image": "",
+   "featured": false,
+   "requires": [
+    "lenguajes-y-conjuntos"
+   ],
+   "draft": false,
+   "minutes": 2,
+   "text": "Explicado como a un niño Piensa en dos interruptores, P y Q, conectados a una bombilla. AND: la bombilla se enciende solo si los dos están encendidos. OR: se enciende si al menos uno está encendido. NOT: invierte: encendido ↔ apagado. XOR: se enciende si están distintos. Una tabla de verdad es probar todas las combinaciones de interruptores y apuntar qué hace la bombilla. La idea clave (Sipser, p. 14) P Q P AND Q P OR Q P XOR Q P → Q ------------------ 0 0 0 0 0 1 0 1 0 1 1 1 1 0 0 1 1 0 1 1 1 1 0 1 Leyes de De Morgan: NOT (P AND Q) = (NOT P) OR (NOT Q) y NOT (P OR Q) = (NOT P) AND (NOT Q). La implicación P → Q solo es falsa cuando P es verdadero y Q es falso. \"Si llueve, llevo paraguas\" no se rompe en un día soleado. Para comprobar que dos expresiones son equivalentes, basta revisar las 2ⁿ filas de su tabla de verdad (con n variables). Minijuego: Light the Server (próximamente) Light the Server Coloca compuertas para encender un servidor con un número limitado de piezas. - Nivel 1: construir XOR con AND, OR y NOT. - Nivel 2: construir todo usando solo NAND (completitud funcional). - Nivel 3: un sumador de un bit (half adder). Ponte a prueba ¿Cuándo es falsa P → Q? Cuando P es falso Cuando P es verdadero y Q es falso Cuando los dos son falsos Es la única fila donde se rompe la promesa \"si P, entonces Q\". NOT (P OR Q) es equivalente a… (NOT P) OR (NOT Q) (NOT P) AND (NOT Q) P AND Q Ley de De Morgan: al meter el NOT, el OR se convierte en AND. ¿Cuántas filas tiene la tabla de verdad con 3 variables? 3 6 8 2³ = 8 combinaciones. Repasa con tarjetas ¿Qué hace XOR? Es verdadero cuando las entradas son distintas. Ley de De Morgan (AND) NOT (P AND Q) = (NOT P) OR (NOT Q) ¿Qué es completitud funcional? Poder construir cualquier función booleana con un solo tipo de compuerta, como NAND. ¿Cuántas filas tiene una tabla con n variables? 2ⁿ Reto final ¿Cuántas funciones booleanas distintas de n variables existen? Pista: una función es una forma de rellenar la última columna de la tabla. (Respuesta: 2 elevado a 2ⁿ.)",
+   "langs": [
+    "es"
+   ]
+  },
+  {
+   "slug": "maquina-de-turing",
+   "lang": "es",
+   "original": true,
+   "file": "content/es/posts/maquina-de-turing.md",
+   "section": "cs",
+   "title": "La máquina de Turing",
+   "date": "2026-12-01",
+   "tags": [
+    "sipser",
+    "teoría de la computación",
+    "máquina de turing",
+    "computabilidad"
+   ],
+   "summary": "Una cinta infinita, un cabezal que lee y escribe, y una tabla de reglas. Con eso se puede calcular todo lo que calcula tu computadora.",
+   "emoji": "🤖",
+   "image": "",
+   "featured": true,
+   "requires": [
+    "automatas-de-pila"
+   ],
+   "draft": false,
+   "minutes": 2,
+   "text": "Explicado como a un niño Un robot camina sobre una cinta de papel infinita, dividida en casillas. En cada paso: Lee la casilla donde está. Según su estado y lo que leyó, escribe algo, se mueve a la izquierda o a la derecha y cambia de estado. Puede leer, borrar, volver atrás… A diferencia del DFA, puede releer y reescribir. Una máquina de Turing puede aceptar, rechazar… o no detenerse nunca. La idea clave (Sipser, p. 165) Una máquina de Turing es una 7-tupla: estados, alfabeto de entrada, alfabeto de la cinta (con el blanco), transiciones, estado inicial, estado de aceptación y estado de rechazo. Concepto Significado ------ Reconocer un lenguaje acepta lo que pertenece; con lo demás puede rechazar o ciclar Decidir un lenguaje acepta lo que pertenece y rechaza lo demás: siempre se detiene Actividad: sumar 1 a un binario Máquina que suma 1 (el cabezal empieza en el último bit) Si leo 1: escribo 0 y me muevo a la izquierda (llevo 1). Si leo 0: escribo 1 y acepto. Si leo blanco (me pasé del inicio): escribo 1 y acepto. Prueba con 1011 (= 11): 1011 → 1010 → 1000 → 1100 = 12. ✔ Minijuego: Tape Robot (próximamente) Tape Robot Programa un robot con el menor número de estados posible. - Nivel 1: invertir todos los bits. - Nivel 2: sumar 1 a un número binario. - Nivel 3: decidir 0ⁿ1ⁿ tachando símbolos en pares. - Extra: el «castor afanoso» de 2 estados, que escribe el máximo de unos y se detiene. Ponte a prueba ¿Qué puede hacer una máquina de Turing que un DFA no? Escribir en la cinta y moverse en ambos sentidos Leer símbolos Tener estados de aceptación Releer y reescribir es lo que le da su poder. ¿Cuál es la diferencia entre reconocer y decidir? Ninguna Decidir exige que la máquina siempre se detenga Reconocer exige que la máquina siempre se detenga Un reconocedor puede ciclar para siempre con las cadenas que no pertenecen. ¿Cuántos resultados posibles tiene una ejecución? 2: aceptar o rechazar 3: aceptar, rechazar o ciclar Ciclar (no detenerse nunca) es el tercer resultado. Repasa con tarjetas ¿Qué es una máquina de Turing? Un autómata con cinta infinita que puede leer, escribir y moverse en ambos sentidos. Reconocer Aceptar exactamente las cadenas del lenguaje (puede ciclar con las demás). Decidir Reconocer y además detenerse siempre. ¿Qué es el castor afanoso? La máquina de n estados que escribe más unos antes de detenerse. Reto final En un simulador ponemos un límite de pasos para que la página no se congele. Pero ese límite no detecta todos los ciclos infinitos. ¿Por qué no se puede hacer mejor? Lo verás en El programa que no puede existir.",
+   "langs": [
+    "es"
+   ]
+  },
+  {
+   "slug": "nfa-a-dfa",
+   "lang": "es",
+   "original": true,
+   "file": "content/es/posts/nfa-a-dfa.md",
+   "section": "cs",
+   "title": "De NFA a DFA",
+   "date": "2026-12-01",
+   "tags": [
+    "sipser",
+    "teoría de la computación",
+    "autómatas",
+    "construcción de subconjuntos"
+   ],
+   "summary": "Cada estado del nuevo DFA es un conjunto de estados del NFA. Funciona siempre, aunque a veces el número de estados explota.",
+   "emoji": "💥",
+   "image": "",
+   "featured": false,
+   "requires": [
+    "no-determinismo"
+   ],
+   "draft": false,
+   "minutes": 2,
+   "text": "Explicado como a un niño En la entrada anterior seguíamos a los clones apuntando en qué cuartos había alguno: {s, a}, {s, b}… ¿Y si cada una de esas listas fuera un cuarto de una casa nueva? Entonces solo hay un camino posible: ¡la casa nueva es un DFA! Un estado del DFA = un conjunto de estados del NFA. La idea clave (Sipser, p. 54) La construcción de subconjuntos: Pasos de la construcción El estado inicial del DFA es el cierre ε del inicial del NFA. Toma un estado pendiente (un conjunto S). Para cada símbolo, calcula a qué estados llega cualquier elemento de S. Aplica el cierre ε a ese resultado: es un nuevo estado del DFA. Si ese conjunto es nuevo, añádelo a pendientes. Repite hasta que no queden pendientes. Los estados finales del DFA son los conjuntos que contienen algún final del NFA. Con k estados en el NFA puede haber hasta 2ᵏ subconjuntos, pero solo hace falta generar los alcanzables. Muchas veces son pocos. Minijuego: State Explosion (próximamente) State Explosion - Nivel 1: predice el siguiente subconjunto. - Nivel 2: predice cuántos estados alcanzables tendrá el DFA. - Jefe final: «el n-ésimo símbolo desde el final es 1». Un NFA de n + 1 estados basta, pero cualquier DFA necesita 2ⁿ. Ponte a prueba Un NFA tiene 5 estados. ¿Cuántos estados puede tener, como máximo, su DFA? 5 25 32 Hay 2⁵ = 32 subconjuntos posibles. ¿Cuáles son los estados finales del DFA construido? Solo el conjunto con todos los estados finales Los conjuntos que contienen al menos un estado final del NFA El conjunto vacío Si algún clon está en un final, el NFA aceptaría. ¿Por qué se generan solo los subconjuntos alcanzables? Porque los demás nunca se visitan y no cambian el lenguaje Porque los otros son siempre vacíos Porque lo exige la definición de DFA Un estado al que no se puede llegar no afecta a ninguna cadena. Repasa con tarjetas Construcción de subconjuntos Convertir un NFA en DFA usando conjuntos de estados como estados. Máximo de estados del DFA 2ᵏ si el NFA tiene k estados. ¿NFA y DFA reconocen los mismos lenguajes? Sí: los lenguajes regulares. ¿Cómo se guarda un subconjunto en código? Como máscara de bits (un entero). Reto final ¿Por qué la explosión es inevitable en el jefe final? Pista: para saber si el n-ésimo símbolo desde el final es 1, el DFA debe recordar los últimos n símbolos, y hay 2ⁿ posibilidades.",
+   "langs": [
+    "es"
+   ]
+  },
+  {
+   "slug": "no-determinismo",
+   "lang": "es",
+   "original": true,
+   "file": "content/es/posts/no-determinismo.md",
+   "section": "cs",
+   "title": "No determinismo: todos los caminos a la vez",
+   "date": "2026-12-01",
+   "tags": [
+    "sipser",
+    "teoría de la computación",
+    "autómatas",
+    "nfa"
+   ],
+   "summary": "Un NFA no adivina por magia. Explora todos los caminos en paralelo, como si se clonara en cada bifurcación.",
+   "emoji": "👯",
+   "image": "",
+   "featured": false,
+   "requires": [
+    "automatas-finitos"
+   ],
+   "draft": false,
+   "minutes": 2,
+   "text": "Explicado como a un niño Estás en un laberinto y llegas a una bifurcación. En vez de elegir, te clonas: un clon va por cada lado. Si un clon llega a un callejón sin salida, desaparece. Al final, si algún clon está en la meta, ganas. Un NFA acepta si al menos un camino termina en un estado final. La idea clave (Sipser, p. 47) Un NFA (autómata finito no determinista) puede tener, para un estado y un símbolo: varios estados siguientes, ninguno (el clon muere), o transiciones ε, que se toman sin leer nada. Para simularlo, sigues el conjunto de estados activos después de cada símbolo. El cierre ε de un conjunto añade todos los estados alcanzables solo con flechas ε. No hay magia ni adivinación: una computadora real puede simular un NFA siguiendo el conjunto de estados activos. Actividad: sigue a los clones NFA para \"contiene 101\": el estado s se queda leyendo cualquier cosa, pero con un 1 también puede saltar a a; de a con 0 a b; de b con 1 a fin, que acepta todo lo que siga. Estados activos al leer 1101 Inicio: {s} Leo 1: {s, a} Leo 1: {s, a} Leo 0: {s, b} Leo 1: {s, a, fin} → algún clon llegó: acepto Minijuego: Clone Maze (próximamente) Clone Maze Decide qué clones sobreviven tras cada símbolo y predice si alguno llega a la meta. - Nivel 1: sin transiciones ε. - Nivel 2: con transiciones ε, que crean clones sin leer nada. - Nivel 3: diseña el NFA más pequeño para «contiene 101» y compáralo con su DFA. Ponte a prueba ¿Cuándo acepta un NFA? Si todos los caminos acaban en estado final Si al menos un camino acaba en estado final Si nunca se queda sin transiciones Basta con que un solo clon llegue a la meta. ¿Qué es una transición ε? Un salto que no consume ningún símbolo Un salto que lee la cadena vacía al final Una transición que siempre rechaza Es como una puerta que se cruza gratis, sin gastar letra. ¿Qué pasa con un clon que no tiene flecha para el símbolo leído? Se queda en su estado Desaparece Vuelve al inicio Sin transición, esa rama muere. Repasa con tarjetas ¿Qué es un NFA? Un autómata que puede tener varios, uno o ningún estado siguiente, y saltos ε. ¿Qué es el cierre ε? Todos los estados alcanzables usando solo flechas ε. ¿Cómo se simula un NFA? Llevando el conjunto de estados activos tras cada símbolo. Analogía Clones que se multiplican en cada bifurcación y mueren en los callejones. Reto final Si el NFA parece más poderoso, ¿por qué reconoce exactamente los mismos lenguajes que el DFA? Piénsalo antes de leer la siguiente entrada: De NFA a DFA.",
+   "langs": [
+    "es"
+   ]
+  },
+  {
+   "slug": "operaciones-regulares",
+   "lang": "es",
+   "original": true,
+   "file": "content/es/posts/operaciones-regulares.md",
+   "section": "cs",
+   "title": "Operaciones regulares y cierre",
+   "date": "2026-12-01",
+   "tags": [
+    "sipser",
+    "teoría de la computación",
+    "autómatas",
+    "lenguajes regulares"
+   ],
+   "summary": "Si dos lenguajes son regulares, su unión, concatenación, estrella, complemento e intersección también lo son. Y se puede construir la máquina.",
+   "emoji": "🧪",
+   "image": "",
+   "featured": false,
+   "requires": [
+    "automatas-finitos"
+   ],
+   "draft": false,
+   "minutes": 2,
+   "text": "Explicado como a un niño Tienes dos máquinas de juguete que funcionan. Si las combinas (pegas una detrás de otra, las pones en paralelo, haces que repitan…), ¿sigues teniendo una máquina que funciona? Para los lenguajes regulares la respuesta es sí. Eso significa que están cerrados bajo esas operaciones: nunca te sales del club. La idea clave (Sipser, p. 44) Operación Escritura Qué cadenas contiene --------- Unión A ∪ B las que están en A o en B Concatenación A ∘ B una de A seguida de una de B Estrella A cero o más cadenas de A pegadas Complemento Ā todas las que no están en A Intersección A ∩ B las que están en A y en B Ejemplo con A = {a, b} y B = {c}: A ∪ B = {a, b, c} A ∘ B = {ac, bc} B = {ε, c, cc, ccc, …} La construcción producto Para la intersección, corres las dos máquinas a la vez. Cada estado de la nueva máquina es un par (p, q): dónde está la primera y dónde está la segunda. δ((p, q), a) = (δ₁(p, a), δ₂(q, a)) Aceptas si las dos aceptan (intersección) o si al menos una acepta (unión). Minijuego: Machine Fusion (próximamente) Machine Fusion Une dos autómatas para pasar una batería de pruebas. - Nivel 1: unión con un NFA y transiciones ε. - Nivel 2: intersección con la construcción producto. - Nivel 3: complemento. La trampa: en un NFA, intercambiar estados finales no funciona (ejercicio 1.14b). Ponte a prueba Con A = {a, b} y B = {c}, ¿qué es A ∘ B? {a, b, c} {ac, bc} {abc} Concatenar es pegar una cadena de A seguida de una de B. ¿Qué cadena está SIEMPRE en A? ε a La más larga de A La estrella incluye pegar cero cadenas, que da la cadena vacía. Si el DFA 1 tiene 3 estados y el DFA 2 tiene 4, ¿cuántos tiene el producto? 7 12 81 Un estado por cada par: 3 × 4 = 12. Repasa con tarjetas ¿Qué significa \"cerrado bajo una operación\"? Aplicarla a lenguajes regulares siempre da otro lenguaje regular. ¿Cómo complementas un DFA? Intercambias estados de aceptación y de rechazo. ¿Por qué no funciona eso en un NFA? Porque un NFA acepta si algún camino acepta; invertir no niega \"algún\". Construcción producto Simular dos DFA a la vez con estados (p, q). Reto final ¿Cuántos estados tiene la máquina producto? (Q₁ × Q₂) Explica por qué no basta con Q₁ + Q₂.",
+   "langs": [
+    "es"
+   ]
+  },
+  {
+   "slug": "p-contra-np",
+   "lang": "es",
+   "original": true,
+   "file": "content/es/posts/p-contra-np.md",
+   "section": "cs",
+   "title": "P contra NP: verificar frente a encontrar",
+   "date": "2026-12-01",
+   "tags": [
+    "sipser",
+    "teoría de la computación",
+    "complejidad",
+    "p vs np"
+   ],
+   "summary": "Comprobar una solución suele ser fácil; encontrarla, no tanto. Nadie sabe si en el fondo son igual de difíciles.",
+   "emoji": "⏱️",
+   "image": "",
+   "featured": false,
+   "requires": [
+    "big-o"
+   ],
+   "draft": false,
+   "minutes": 2,
+   "text": "Explicado como a un niño Te dan un rompecabezas de mil piezas ya armado y te preguntan: \"¿está bien?\". Lo miras y en un momento dices que sí. Ahora te dan las mil piezas sueltas. Armarlo te lleva horas. Verificar una solución es fácil. Encontrarla puede ser muy difícil. ¿Lo es siempre? Esa es la pregunta P contra NP. La idea clave (Sipser, p. 292) Clase Qué agrupa ------ P problemas que se resuelven en tiempo polinomial NP problemas cuya solución se verifica en tiempo polinomial, con un certificado Todo problema de P está en NP. La gran pregunta: ¿P = NP? Nadie lo sabe. SUBSET-SUM: dados unos números y un objetivo, ¿algún subconjunto suma exactamente el objetivo? Verificar: te dan el subconjunto y lo sumas. Rápido. Encontrar: con n números hay 2ⁿ subconjuntos. Con 30 números, más de mil millones. SUBSET-SUM es NP-completo: si alguien lo resolviera rápido, todos los problemas de NP se resolverían rápido. Actividad: encuentra el subconjunto Números: 3, 34, 4, 12, 5, 2. Objetivo: 9. ¿Qué subconjunto suma 9? 3 + 4 4 + 5 34 − 25 4 + 5 = 9. Verificarlo es una suma; encontrarlo era probar combinaciones. Minijuego: Find or Check (próximamente) Find or Check Un jugador busca y otro verifica. - Nivel 1: 6 números. - Nivel 2: 15 números, donde la búsqueda exhaustiva ya revisa 2¹⁵ subconjuntos. - Nivel 3: 30 números; la verificación sigue siendo instantánea. Que buscar te cueste mucho más que verificar no demuestra que P ≠ NP. Solo ilustra por qué la gente lo sospecha. Ponte a prueba ¿Qué significa que un problema esté en NP? Que no se puede resolver Que una solución propuesta se puede verificar en tiempo polinomial Que tarda tiempo exponencial NP es \"verificable rápido\", no \"imposible\". ¿Cuántos subconjuntos tiene un conjunto de 10 números? 10 100 1 024 2¹⁰ = 1 024. ¿Qué pasaría si se encontrara un algoritmo polinomial para SUBSET-SUM? P = NP Nada importante SUBSET-SUM dejaría de estar en NP Es NP-completo: resolverlo rápido resolvería todo NP rápido. Repasa con tarjetas P Problemas que se resuelven en tiempo polinomial. NP Problemas cuya solución se verifica en tiempo polinomial. NP-completo Los más difíciles de NP: si uno está en P, todos lo están. SUBSET-SUM ¿Algún subconjunto suma exactamente el objetivo? Reto final Si P = NP, ¿qué pasaría con la criptografía? (Sipser lo discute en la sección 10.6.) Piensa en qué es \"verificar\" una contraseña y qué es \"encontrarla\".",
+   "langs": [
+    "es"
+   ]
+  },
+  {
+   "slug": "problema-de-la-parada",
+   "lang": "es",
+   "original": true,
+   "file": "content/es/posts/problema-de-la-parada.md",
+   "section": "cs",
+   "title": "El programa que no puede existir",
+   "date": "2026-12-01",
+   "tags": [
+    "sipser",
+    "teoría de la computación",
+    "indecidibilidad",
+    "computabilidad"
+   ],
+   "summary": "Ningún programa puede predecir siempre si otro programa aceptará. Si existiera, podríamos construir uno que lo contradiga.",
+   "emoji": "🔮",
+   "image": "",
+   "featured": false,
+   "requires": [
+    "diagonalizacion"
+   ],
+   "draft": false,
+   "minutes": 2,
+   "text": "Explicado como a un niño Un adivino dice que puede predecir todo lo que vas a hacer. Tú decides: \"Voy a preguntarle qué haré… y haré lo contrario\". Si dice \"levantarás la mano\", no la levantas. Si dice \"no la levantarás\", la levantas. El adivino siempre se equivoca contigo. Entonces no era un adivino perfecto. La idea clave (Sipser, p. 207) ATM es el problema: dada una máquina M y una cadena w, ¿M acepta w? Es reconocible: simula M sobre w y, si acepta, acepta. No es decidible: ningún programa puede responder siempre y detenerse. La prueba por contradicción Supongamos que existe H, que decide ATM: H(⟨M, w⟩) dice si M acepta w, y siempre se detiene. Construimos D: con entrada ⟨M⟩, pregunta a H si M acepta ⟨M⟩. D hace lo contrario: si H dice \"acepta\", D rechaza; si H dice \"rechaza\", D acepta. Ahora ejecutamos D sobre su propia descripción ⟨D⟩. D acepta ⟨D⟩ si y solo si D no acepta ⟨D⟩: contradicción. Por tanto H no existe. Es diagonalización disfrazada: D se diferencia de cada máquina justo en su propia descripción. Minijuego: Beat the Oracle (próximamente) Beat the Oracle El oráculo predice si un programa aceptará; arma uno que haga lo contrario. - Nivel 1: el oráculo solo mira la longitud del código. - Nivel 2: el oráculo simula unos cuantos pasos. - Nivel 3: el oráculo «perfecto», contra el cual la construcción de D siempre gana. Ponte a prueba ¿ATM es reconocible? Sí: basta simular M sobre w No Si M acepta, la simulación lo detecta. El problema son los casos en que M cicla. ¿Qué hace D con la respuesta de H? La copia Hace lo contrario La ignora D está diseñada para contradecir la predicción. ¿Qué técnica de prueba usa este resultado? Inducción Contradicción (con autorreferencia) Construcción Suponemos que H existe y llegamos a un absurdo. Repasa con tarjetas ¿Qué es ATM? El problema de saber si una máquina M acepta una cadena w. ¿ATM es decidible? No. Es reconocible, pero no decidible. ¿Qué hace la máquina D? Pregunta a H sobre sí misma y hace lo contrario. ¿Qué relación tiene con la diagonalización? D se diferencia de cada máquina en su propia descripción. Reto final En 1987 Fred Cohen probó que no existe un detector perfecto de virus. Relaciónalo con esta entrada y con el teorema de Rice (problema 5.28). ¿Por qué los antivirus siguen existiendo, entonces?",
+   "langs": [
+    "es"
+   ]
+  },
+  {
+   "slug": "que-es-un-algoritmo",
+   "lang": "es",
+   "original": true,
+   "file": "content/es/posts/que-es-un-algoritmo.md",
+   "section": "cs",
+   "title": "¿Qué es un algoritmo?",
+   "date": "2026-12-01",
+   "tags": [
+    "sipser",
+    "teoría de la computación",
+    "algoritmos",
+    "historia"
+   ],
+   "summary": "La tesis de Church–Turing dice que \"algoritmo\" y \"máquina de Turing\" son la misma idea. No es un teorema, pero nadie ha encontrado un contraejemplo.",
+   "emoji": "📜",
+   "image": "",
+   "featured": false,
+   "requires": [
+    "maquina-de-turing"
+   ],
+   "draft": false,
+   "minutes": 2,
+   "text": "Explicado como a un niño Un algoritmo es una receta tan clara que una máquina podría seguirla: sin adivinar, sin \"al gusto\", y que termina. \"Bate hasta que esté esponjoso\" no es un algoritmo (¿cuánto es esponjoso?). \"Bate 200 veces\" sí. La idea clave (Sipser, p. 182) La tesis de Church–Turing: la noción intuitiva de algoritmo coincide con lo que calcula una máquina de Turing. Las variantes (varias cintas, no deterministas) no calculan nada nuevo: solo pueden ir más rápido. Para describir máquinas en alto nivel se usa la notación ⟨M⟩, que codifica cualquier objeto (un grafo, una máquina…) como una cadena. Una línea de tiempo Ordena la historia 1900: Hilbert propone su décimo problema: ¿hay un procedimiento para saber si un polinomio tiene raíces enteras? 1936: Church y Turing dan definiciones formales de algoritmo. 1970: Matiyasevich prueba que el décimo problema no tiene solución algorítmica. La tesis no es un teorema: relaciona una idea intuitiva (\"algoritmo\") con una definición formal. No se puede demostrar, solo poner a prueba. Minijuego: Is It an Algorithm? (próximamente) Is It an Algorithm? Clasifica instrucciones según sean precisas, mecánicas y siempre terminen. - Nivel 1: recetas de cocina y direcciones. - Nivel 2: ciclos que a veces no terminan. - Nivel 3: el décimo problema de Hilbert. Ponte a prueba ¿Es un algoritmo \"camina hacia el norte hasta encontrar una cafetería\"? Sí, siempre No, porque puede no terminar nunca Solo si hay cafeterías Un algoritmo debe terminar siempre; aquí podrías caminar para siempre. Una máquina de Turing con 3 cintas… calcula más funciones que una de una cinta calcula lo mismo, aunque puede ser más rápida no se puede simular Las variantes son equivalentes en poder; difieren en velocidad. ¿Por qué la tesis de Church–Turing no es un teorema? Porque relaciona una idea intuitiva con una definición formal Porque es falsa Porque nadie la ha intentado demostrar No se puede demostrar formalmente algo sobre una noción que no es formal. Repasa con tarjetas Tesis de Church–Turing Algoritmo (intuitivo) = máquina de Turing (formal). ¿Qué significa ⟨M⟩? La codificación de un objeto M como cadena. Décimo problema de Hilbert ¿Un polinomio tiene raíces enteras? No es decidible (Matiyasevich, 1970). Tres requisitos de un algoritmo Preciso, mecánico y que siempre termine. Reto final ¿Por qué la tesis no se puede demostrar formalmente? Explícalo con un ejemplo de algo intuitivo que tampoco se puede \"demostrar\".",
+   "langs": [
+    "es"
+   ]
+  },
   {
    "slug": "paginacion-simple",
    "lang": "es",
