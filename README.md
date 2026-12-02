@@ -275,6 +275,8 @@ r0 1 r1
 - **lenguaje**, **regex**, **xor**: actividades de las entradas 1, 9 y 20 (Σ* coloreado según una regla; expresión → árbol → NFA; cifrar con XOR bit a bit). `regex` acepta `expresion:` y `prueba:`; `lenguaje` acepta `regla:` con el id de una regla de `assets/js/textgames/rules.js`.
 - **gramatica**, **arboles**, **pila**: actividades de las entradas 11, 12 y 13 (derivar eligiendo reglas mientras crece el árbol; todos los árboles de una cadena; un autómata de pila paso a paso con la pila como torre de platos). Las gramáticas se escriben como en el libro, una variable por línea (`S → aSb | ε`), y los autómatas de pila con una regla por línea (`q1 0 ε → q1 0`: desde, lee, quita → hacia, pone).
 - **grammar-garden**, **twin-trees**, **stack-chef**: los minijuegos de las entradas 11, 12 y 13, en `assets/js/grammar/`. Ahí también está **TreeView** (`tree-view.js`), que dibuja árboles de derivación.
+- **operaciones**, **producto**, **bombeo**, **turing**: actividades de las entradas 6, 10 y 14 (unión, concatenación y estrella de dos lenguajes; el DFA producto; dividir y bombear; una máquina de Turing paso a paso). Las máquinas de Turing se escriben con una regla por línea: `q0 0 → q0 1 R` (estado, lee → nuevo estado, escribe, se mueve); `_` es el blanco.
+- **machine-fusion**, **pump-duel**, **tape-robot**: los minijuegos de las entradas 6, 10 y 14, en `assets/js/machines/`.
 - **velvet-rope**, **regex-golf**, **reused-key**: los minijuegos de las entradas 1, 9 y 20, en `assets/js/textgames/text-games.js`. Las expresiones regulares usan un intérprete propio con la notación formal (`∪`, `*`, `ε`, `∅`, `Σ`), no el `RegExp` de JavaScript.
 
 Las piezas están en `assets/js/automata/` y se pueden reutilizar en otros juegos:

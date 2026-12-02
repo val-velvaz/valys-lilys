@@ -29,6 +29,15 @@ Ejemplo con `A = {a, b}` y `B = {c}`:
 - `A ∘ B = {ac, bc}`
 - `B*` = `{ε, c, cc, ccc, …}`
 
+## Actividad: combina dos lenguajes
+
+Cambia las cadenas de A y de B y mira cómo cambian la unión, la concatenación y la estrella.
+
+```operaciones
+A: a b
+B: c
+```
+
 ## La construcción producto
 
 Para la intersección, corres **las dos máquinas a la vez**. Cada estado de la nueva máquina es un **par** `(p, q)`: dónde está la primera y dónde está la segunda.
@@ -37,13 +46,19 @@ Para la intersección, corres **las dos máquinas a la vez**. Cada estado de la 
 
 Aceptas si las dos aceptan (intersección) o si al menos una acepta (unión).
 
-## Minijuego: Machine Fusion (próximamente)
+## Actividad: el producto de dos DFA
 
-> [!IDEA] Machine Fusion
-> Une dos autómatas para pasar una batería de pruebas.
-> - Nivel 1: unión con un NFA y transiciones ε.
-> - Nivel 2: intersección con la construcción producto.
-> - Nivel 3: complemento. La trampa: en un NFA, intercambiar estados finales no funciona (ejercicio 1.14b).
+A acepta las cadenas que terminan en 1 y B las que tienen un número impar de 0. Elige ∩ o ∪ y mira la máquina producto: cada estado es un par.
+
+```producto
+```
+
+## Minijuego: Machine Fusion
+
+Une dos autómatas para pasar una batería de pruebas: unión con ε, intersección con la construcción producto y, al final, la trampa del complemento.
+
+```machine-fusion
+```
 
 ## Ponte a prueba
 
