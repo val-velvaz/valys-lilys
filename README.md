@@ -176,6 +176,7 @@ Cada área del temario tiene su página: `area.html?a=<slug>`. Muestra la introd
 
 - La introducción es opcional y se escribe en Markdown en `content/<idioma>/areas/<slug>.md`, con `title`, `summary` y `emoji` en el front matter. Admite tablas, avisos y juegos como cualquier entrada. Se traduce igual que una entrada: el mismo nombre de archivo en otra carpeta de idioma.
 - Sin introducción, la página muestra solo la lista de entradas.
+- La sección **Minijuegos** se llena sola: cada `## Minijuego: Nombre` de una entrada del área sale como una ficha. Si debajo hay un bloque de juego con niveles (` ```dfa-escape `…), se puede jugar y muestra cuántos niveles llevas; si no, sale como «próximamente».
 
 ### Recetas rápidas
 

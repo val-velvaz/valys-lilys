@@ -4,7 +4,7 @@ summary: ¿Qué puede calcular una máquina? ¿Qué no podrá calcular nunca? ¿
 emoji: 🤖
 ---
 
-## Explicado como a un niño
+## Explicado de manera sencilla
 
 Imagina que tienes una máquina de juguete que solo sabe hacer una cosa: leer una palabra, letra por letra, y al final encender una luz verde ("sí") o roja ("no").
 
