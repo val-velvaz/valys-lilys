@@ -52,13 +52,31 @@ Leo 0 → voy a r1
 Leo 1 → voy a r0 y acepto
 ```
 
-## Minijuego: DFA Escape (próximamente)
+## Actividad: recorre el autómata
 
-> [!IDEA] DFA Escape
-> Cada cuarto es un estado y cada puerta un símbolo.
-> - Nivel 1: encuentra cualquier cadena que llegue a la salida.
-> - Nivel 2: encuentra la más corta.
-> - Nivel 3, «cerrajería»: construye el DFA que abra exactamente con las llaves dadas, como binarios múltiplos de 3.
+Escribe una cadena y pulsa **recorrer**: el diagrama, la cinta y la tabla avanzan juntos, símbolo por símbolo. Puedes arrastrar los estados para ordenar el dibujo. En «editar el autómata» puedes cambiar las flechas y ver cómo cambian el diagrama y la tabla.
+
+```automata
+cadena: 1001
+editable: sí
+tipo: dfa
+alfabeto: 0 1
+inicio: r0
+finales: r0
+r0 0 r0
+r0 1 r1
+r1 0 r2
+r1 1 r0
+r2 0 r1
+r2 1 r2
+```
+
+## Minijuego: DFA Escape
+
+Cada cuarto es un estado y cada puerta un símbolo. Tres niveles: salir, salir por el camino más corto y, en la «cerrajería», construir tú el DFA.
+
+```dfa-escape
+```
 
 ## Ponte a prueba
 

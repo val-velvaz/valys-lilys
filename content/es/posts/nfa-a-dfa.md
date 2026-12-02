@@ -33,12 +33,30 @@ Los estados finales del DFA son los conjuntos que contienen algún final del NFA
 
 Con `k` estados en el NFA puede haber hasta `2ᵏ` subconjuntos, pero **solo hace falta generar los alcanzables**. Muchas veces son pocos.
 
-## Minijuego: State Explosion (próximamente)
+## Actividad: la construcción, paso a paso
 
-> [!IDEA] State Explosion
-> - Nivel 1: predice el siguiente subconjunto.
-> - Nivel 2: predice cuántos estados alcanzables tendrá el DFA.
-> - Jefe final: «el n-ésimo símbolo desde el final es 1». Un NFA de n + 1 estados basta, pero cualquier DFA necesita 2ⁿ.
+El NFA de «contiene 101» de la entrada anterior, a la izquierda, y su DFA creciendo a la derecha. Cada paso es una fila de la tabla: un subconjunto, un símbolo y el subconjunto al que llega. Fíjate en que solo aparecen los estados **alcanzables**.
+
+```automata
+modo: subconjuntos
+tipo: nfa
+alfabeto: 0 1
+inicio: s
+finales: f
+s 0 s
+s 1 s a
+a 0 b
+b 1 f
+f 0 f
+f 1 f
+```
+
+## Minijuego: State Explosion
+
+Predice subconjuntos, cuenta estados y enfréntate al jefe final.
+
+```state-explosion
+```
 
 ## Ponte a prueba
 

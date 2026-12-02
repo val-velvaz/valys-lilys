@@ -30,7 +30,23 @@ Para simularlo, sigues el **conjunto de estados activos** después de cada símb
 
 ## Actividad: sigue a los clones
 
-NFA para "contiene `101`": el estado `s` se queda leyendo cualquier cosa, pero con un `1` también puede saltar a `a`; de `a` con `0` a `b`; de `b` con `1` a `fin`, que acepta todo lo que siga.
+NFA para "contiene `101`": el estado `s` se queda leyendo cualquier cosa, pero con un `1` también puede saltar a `a`; de `a` con `0` a `b`; de `b` con `1` a `f`, que acepta todo lo que siga.
+
+Pulsa **recorrer** y mira cómo se encienden varios estados a la vez: cada estado encendido es un clon vivo.
+
+```automata
+cadena: 1101
+tipo: nfa
+alfabeto: 0 1
+inicio: s
+finales: f
+s 0 s
+s 1 s a
+a 0 b
+b 1 f
+f 0 f
+f 1 f
+```
 
 ```pasos
 # Estados activos al leer 1101
@@ -38,16 +54,15 @@ Inicio: {s}
 Leo 1: {s, a}
 Leo 1: {s, a}
 Leo 0: {s, b}
-Leo 1: {s, a, fin} → algún clon llegó: acepto
+Leo 1: {s, a, f} → algún clon llegó: acepto
 ```
 
-## Minijuego: Clone Maze (próximamente)
+## Minijuego: Clone Maze
 
-> [!IDEA] Clone Maze
-> Decide qué clones sobreviven tras cada símbolo y predice si alguno llega a la meta.
-> - Nivel 1: sin transiciones ε.
-> - Nivel 2: con transiciones ε, que crean clones sin leer nada.
-> - Nivel 3: diseña el NFA más pequeño para «contiene 101» y compáralo con su DFA.
+Tras cada símbolo decides qué clones sobreviven. En el nivel 2 aparecen las flechas ε, y en el 3 diseñas tu propio NFA.
+
+```clone-maze
+```
 
 ## Ponte a prueba
 
