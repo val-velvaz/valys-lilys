@@ -21,7 +21,7 @@ import { createGraphCanvas } from './graph-canvas.js';
 import { createStepPlayer } from './step-player.js';
 import { createChallenge } from './challenge-runner.js';
 import { texts, pick } from './texts.js';
-import { explorer, automatonEditor, statePicker, tape } from './ui.js';
+import { explorer, automatonEditor, statePicker, tape, tableBox } from './ui.js';
 
 const OPTION = /^(cadena|word|wort|editable|modo|mode|modus)\s*:\s*(.*)$/i;
 const box = (title, ...children) => el('div', { class: 'game no-hl' }, el('p', { class: 'game__title' }, title), ...children);
@@ -189,7 +189,7 @@ function followClones(A, word, askStart, T, lang, api) {
     api.win(pick(MSG.clonesDone, lang).replaceAll('{w}', word).replaceAll('{m}', mistakes));
   };
   show();
-  return el('div', { class: 'explorer' }, canvas.el, strip.el, prompt, picker.el, row, final);
+  return el('div', { class: 'explorer' }, canvas.el, tableBox(A, T), strip.el, prompt, picker.el, row, final);
 }
 
 // ---------- State Explosion level 1: predict the next subset ----------
@@ -218,7 +218,7 @@ function predictSubsets(A, T, lang, api) {
     else { prompt.textContent = ''; picker.el.hidden = true; check.hidden = true; api.win(pick(MSG.subsetDone, lang).replaceAll('{n}', sc.count)); }
   } }, T.check);
   show();
-  return el('div', { class: 'explorer' }, nfa.el, prompt, picker.el, el('div', { class: 'game__row' }, check, say), done);
+  return el('div', { class: 'explorer' }, nfa.el, tableBox(A, T), prompt, picker.el, el('div', { class: 'game__row' }, check, say), done);
 }
 
 // ---------- State Explosion level 2: how many reachable states? ----------
@@ -248,7 +248,7 @@ function predictCounts(T, lang, api) {
     } }, T.check);
     root.replaceChildren(
       el('p', { class: 'challenge__prompt' }, `${i + 1}/${cases.length} · NFA «${pick(c.name, lang)}» (${c.A.states.length} ${T.state}s). ${pick(MSG.howMany, lang)}`),
-      createGraphCanvas(c.A, { label: 'NFA' }).el,
+      createGraphCanvas(c.A, { label: 'NFA' }).el, tableBox(c.A, T),
       el('div', { class: 'game__row' }, field, go, say), reveal);
   };
   show();
@@ -273,7 +273,7 @@ function boss(T, lang, api) {
   } }, T.check);
   root.append(
     el('p', { class: 'challenge__prompt' }, pick(MSG.bossAsk, lang).replaceAll('{n}', n).replaceAll('{k}', n + 1)),
-    createGraphCanvas(A, { label: 'NFA' }).el,
+    createGraphCanvas(A, { label: 'NFA' }).el, tableBox(A, T),
     el('div', { class: 'game__row' }, field, go, say), reveal);
   return root;
 }
@@ -283,8 +283,8 @@ export function subsetView(A, T, { compact = false } = {}) {
   const sc = subsetConstruction(A);
   const D = subsetDfa(A, sc);
   const name = (s) => showSet(s, A.states);
-  const nfa = compact ? null : createGraphCanvas(A, { label: 'NFA', height: 220 });
-  const dfa = createGraphCanvas({ ...D, states: [D.start], delta: new Map(), finals: new Set() }, { label: 'DFA', slots: D.states, height: D.states.length > 8 ? 400 : 320 });
+  const nfa = compact ? null : createGraphCanvas(A, { label: 'NFA' });
+  const dfa = createGraphCanvas({ ...D, states: [D.start], delta: new Map(), finals: new Set() }, { label: 'DFA', slots: D.states, layoutFrom: D });
   const counter = el('p', { class: 'subset-counter' });
   const log = el('ol', { class: 'subset-log' });
   // frame k = after k rows of the table
@@ -313,7 +313,7 @@ export function subsetView(A, T, { compact = false } = {}) {
   });
   if (compact) player.go(frames.length - 1);
   return el('div', { class: `subset-view${compact ? ' subset-view--compact' : ''}` },
-    el('div', { class: 'subset-view__pair' }, nfa ? nfa.el : null, dfa.el),
+    el('div', { class: 'subset-view__pair' }, nfa ? nfa.el : null, nfa ? tableBox(A, T) : null, dfa.el),
     counter, player.el, el('details', { class: 'automata-details', open: compact ? null : true }, el('summary', {}, T.table), log));
 }
 

@@ -37,13 +37,21 @@ Ejemplos con `Σ = {0, 1}`:
 > [!WARNING]
 > `1∅` describe el lenguaje vacío (concatenar con nada da nada), pero `1ε` describe `{1}`.
 
-## Minijuego: Regex Golf (próximamente)
+## Actividad: de la expresión al autómata
 
-> [!IDEA] Regex Golf
-> Acepta las cadenas buenas y rechaza las malas con la expresión más corta.
-> - Nivel 1: solo operadores formales.
-> - Nivel 2: casos donde ε y ∅ cambian la respuesta.
-> - Nivel 3: pide una expresión para 0ⁿ1ⁿ. No existe, y el juego enlaza con *Lema de bombeo*.
+Escribe una expresión (con los botones para `∪`, `ε`, `∅` y `Σ`). Verás qué cadenas describe, su **árbol** y el **NFA** equivalente, construido pieza por pieza como en el lema 1.55.
+
+```regex
+expresion: 0*10*
+prueba: ε 0 1 01 10 11 010 0110 0010
+```
+
+## Minijuego: Regex Golf
+
+Acepta las cadenas buenas y rechaza las malas con la expresión más corta posible. Ojo con el nivel 3.
+
+```regex-golf
+```
 
 ## Ponte a prueba
 

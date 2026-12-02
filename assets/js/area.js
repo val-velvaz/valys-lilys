@@ -6,10 +6,9 @@
 import { initHeader } from './header.js';
 import { loadCatalog, el, isSafeSlug, pickVersion, norm, store, postIcon } from './data.js';
 import { FALLBACK, DEFAULT_LANG } from './langs.js';
-import { LEVEL_COUNT } from './automata/automata-games.js';
 import { t, getLang } from './i18n.js';
 import { renderMarkdown, parseFrontMatter } from './markdown.js';
-import { renderGame } from './games.js';
+import { renderGame, LEVEL_COUNT } from './games.js';
 import { renderSyllabus } from './syllabus.js';
 import { card } from './cards.js';
 import { getStatus } from './progress.js';

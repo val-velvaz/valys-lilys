@@ -272,6 +272,8 @@ r0 1 r1
 
 - **automata**: diagrama + cinta + tabla de transiciones + reproductor paso a paso. Con `modo: subconjuntos` muestra la construcción NFA → DFA.
 - **dfa-escape**, **clone-maze**, **state-explosion**: los minijuegos de las entradas 5, 7 y 8. Se escriben como bloques vacíos (` ```dfa-escape ` y ` ``` `). Sus niveles y textos (es/en/de) están en `assets/js/automata/automata-games.js`.
+- **lenguaje**, **regex**, **xor**: actividades de las entradas 1, 9 y 20 (Σ* coloreado según una regla; expresión → árbol → NFA; cifrar con XOR bit a bit). `regex` acepta `expresion:` y `prueba:`; `lenguaje` acepta `regla:` con el id de una regla de `assets/js/textgames/rules.js`.
+- **velvet-rope**, **regex-golf**, **reused-key**: los minijuegos de las entradas 1, 9 y 20, en `assets/js/textgames/text-games.js`. Las expresiones regulares usan un intérprete propio con la notación formal (`∪`, `*`, `ε`, `∅`, `Σ`), no el `RegExp` de JavaScript.
 
 Las piezas están en `assets/js/automata/` y se pueden reutilizar en otros juegos:
 
@@ -279,6 +281,7 @@ Las piezas están en `assets/js/automata/` y se pueden reutilizar en otros juego
 |---|---|---|
 | `automata.js` | — | la lógica, sin nada de HTML: leer el texto, ejecutar, cierre ε, BFS, subconjuntos |
 | `graph-canvas.js` | `GraphCanvas` | dibuja el autómata en SVG; los estados se pueden arrastrar |
+| `graph-layout.js` | — | dónde va cada estado y cómo se curvan las flechas: ninguna pasa por encima de un estado y cada una tiene su propio punto de salida y de llegada |
 | `step-player.js` | `StepPlayer` | ⏮ ◀ ▶ ⏭ con velocidad; también con las flechas del teclado |
 | `challenge-runner.js` | `ChallengeRunner` | niveles, comprobación, pistas y ✓ guardados en el navegador |
 | `ui.js` | — | cinta, tabla, selector de estados, editor y «explorador» |

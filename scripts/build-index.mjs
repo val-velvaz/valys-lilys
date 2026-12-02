@@ -72,9 +72,10 @@ const problems = [];
    optionally followed by a level game block (```dfa-escape …). Without a block it is planned
    ("próximamente"). n is the position of the block among the post's games, the same number
    games.js uses to save the progress (localStorage "vl:game:<slug>:<block>:<n>").
-   Keep these names in sync with GAMES in assets/js/games.js and assets/js/automata/. */
-const GAME_BLOCKS = ['flashcards', 'quiz', 'pasos', 'jerga', 'hoja-feynman', 'automata', 'dfa-escape', 'clone-maze', 'state-explosion'];
-const LEVEL_GAMES = ['dfa-escape', 'clone-maze', 'state-explosion'];
+   Keep these names in sync with GAMES in assets/js/games.js, assets/js/automata/ and assets/js/textgames/. */
+const GAME_BLOCKS = ['flashcards', 'quiz', 'pasos', 'jerga', 'hoja-feynman', 'automata', 'dfa-escape', 'clone-maze', 'state-explosion',
+  'lenguaje', 'velvet-rope', 'regex', 'regex-golf', 'xor', 'reused-key'];
+const LEVEL_GAMES = ['dfa-escape', 'clone-maze', 'state-explosion', 'velvet-rope', 'regex-golf', 'reused-key'];
 function minigames(body) {
   const out = [];
   let inFence = false, n = 0;

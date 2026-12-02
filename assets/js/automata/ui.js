@@ -27,6 +27,9 @@ export function tape(T) {
 }
 
 // ---------- Transition table ----------
+// Collapsible table, open by default (used where building the table is NOT the exercise)
+export const tableBox = (A, T) => el('details', { class: 'automata-details', open: true }, el('summary', {}, T.table), transitionTable(A, T).el);
+
 export function transitionTable(A, T) {
   const wrap = el('div', { class: 'table-wrap automata-table' });
   let rows = new Map();
@@ -84,7 +87,7 @@ export function automatonEditor(text, T, { onChange, rows = 9 } = {}) {
   const area = el('textarea', { class: 'automata-editor', rows: String(rows), spellcheck: 'false', autocomplete: 'off', 'aria-describedby': null });
   area.value = text;
   const help = el('p', { class: 'automata-help' }, T.editorHelp);
-  const canvas = createGraphCanvas(A, { label: T.diagram, height: 260 });
+  const canvas = createGraphCanvas(A, { label: T.diagram, height: 320 });
   const table = transitionTable(A, T);
   const problemsBox = el('ul', { class: 'automata-problems', 'aria-live': 'polite' });
   const root = el('div', { class: 'automata-edit' },
@@ -143,7 +146,8 @@ export function explorer(A, T, { word = '', input = true, editable = false, onRu
     canvas.el,
     input ? el('div', { class: 'game__row' }, field, runBtn) : null,
     strip.el, verdict, player.el,
-    el('details', { class: 'automata-details' }, el('summary', {}, T.table), table.el));
+    // the table is open: it says the same as the diagram, in another way
+    el('details', { class: 'automata-details', open: true }, el('summary', {}, T.table), table.el));
 
   if (editable) {
     const ed = el('textarea', { class: 'automata-editor', rows: '8', spellcheck: 'false' });

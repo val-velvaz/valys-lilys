@@ -41,13 +41,19 @@ Calculo c ⊕ k.
 El bit original era m = 1.
 ```
 
-## Minijuego: Reused Key (próximamente)
+## Actividad: cifra con XOR
 
-> [!IDEA] Reused Key
-> Como analista, recupera dos mensajes ficticios cifrados con la misma clave.
-> - Nivel 1: XOR a mano con 8 bits.
-> - Nivel 2: un mensaje conocido revela la clave y el otro.
-> - Nivel 3: «crib dragging»: desliza palabras comunes sobre m₁ ⊕ m₂ hasta que aparezca texto legible.
+Escribe un mensaje y pulsa los bits de la clave para cambiarlos uno por uno: mira cómo cambia el cifrado. Al hacer `c ⊕ k` vuelve a salir tu mensaje.
+
+```xor
+```
+
+## Minijuego: Reused Key
+
+Eres analista y alguien reutilizó la clave. Los mensajes son ficticios.
+
+```reused-key
+```
 
 ## Ponte a prueba
 
