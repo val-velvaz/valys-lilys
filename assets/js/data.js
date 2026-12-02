@@ -9,7 +9,7 @@ export const GITHUB_USER = 'val-velvaz';
 export const SECTIONS = {
   math: 'pink',
   cs: 'mint',
-  ia: 'salmon',
+  ia: 'peach',
   games: 'lav',
   projects: 'sky',
   challenges: 'peach',
@@ -22,6 +22,9 @@ export const sectionName = (s) => t(`sec_${s}`) === `sec_${s}` ? s : t(`sec_${s}
 // Safe path to a post file, as written by build-index.mjs: content/<lang>/posts/<slug>.md
 const isSafeFile = (f) => typeof f === 'string' &&
   new RegExp(`^content/(${LANGS.join('|')})/posts/[a-z0-9-]+\\.md$`).test(f);
+
+const isSafeAreaFile = (f) => typeof f === 'string' &&
+  new RegExp(`^content/(${LANGS.join('|')})/areas/[a-z0-9-]+\\.md$`).test(f);
 
 // Best version of a post for a language: that language, else the FALLBACK order (es → en → de)
 export function pickVersion(versions, lang) {
@@ -50,7 +53,15 @@ export function loadCatalog() {
       .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     // side menu in the active language, or the first one available in FALLBACK order
     const menus = data.syllabus || {};
+    data.menus = menus;   // every language (area.html looks for an area that is missing in this one)
     data.syllabus = menus[lang] || FALLBACK.map((l) => menus[l]).find(Boolean) || [];
+    // overview pages of the areas, grouped by slug like the posts
+    data.areaPages = new Map();
+    for (const a of data.areas || []) {
+      if (!isSafeAreaFile(a.file)) continue;
+      if (!data.areaPages.has(a.slug)) data.areaPages.set(a.slug, []);
+      data.areaPages.get(a.slug).push(a);
+    }
     return data;
   });
   return catalogPromise;
