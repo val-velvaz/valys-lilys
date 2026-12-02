@@ -44,12 +44,19 @@ Bombeo con i = 2: xyyz tiene más ceros que unos.
 Esa cadena no está en el lenguaje: contradicción.
 ```
 
-## Minijuego: Pump Duel (próximamente)
+## Actividad: divide y bombea
 
-> [!IDEA] Pump Duel
-> - Nivel 1: 0ⁿ1ⁿ.
-> - Nivel 2: cadenas con igual número de 0 y 1, donde elegir mal la cadena te hace perder.
-> - Nivel 3: un lenguaje regular disfrazado. No puedes ganar y debes reconocerlo.
+Elige un lenguaje y una cadena `s`, mueve los deslizadores para dividirla en `x`, `y`, `z` y bombea `y` con `i`. ¿La cadena bombeada sigue en el lenguaje?
+
+```bombeo
+```
+
+## Minijuego: Pump Duel
+
+Un duelo por turnos contra un adversario que juega para ganar. A veces la respuesta correcta es que no puedes ganar.
+
+```pump-duel
+```
 
 ## Ponte a prueba
 

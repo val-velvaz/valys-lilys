@@ -40,14 +40,29 @@ Si leo blanco (me pasé del inicio): escribo 1 y acepto.
 
 Prueba con `1011` (= 11): `1011 → 1010 → 1000 → 1100` = 12. ✔
 
-## Minijuego: Tape Robot (próximamente)
+Aquí puedes verlo en marcha. En esta versión el cabezal empieza en el **primer** bit, así que antes tiene que ir hasta el final:
 
-> [!IDEA] Tape Robot
-> Programa un robot con el menor número de estados posible.
-> - Nivel 1: invertir todos los bits.
-> - Nivel 2: sumar 1 a un número binario.
-> - Nivel 3: decidir 0ⁿ1ⁿ tachando símbolos en pares.
-> - Extra: el «castor afanoso» de 2 estados, que escribe el máximo de unos y se detiene.
+```turing
+cadena: 1011
+inicio: q0
+aceptar: qa
+q0 0 → q0 0 R
+q0 1 → q0 1 R
+q0 _ → q1 _ L
+q1 1 → q1 0 L
+q1 0 → qa 1 R
+q1 _ → qa 1 R
+```
+
+## Minijuego: Tape Robot
+
+Programa un robot con el menor número de estados posible. Si falla con alguna cadena, la verás paso a paso en la cinta.
+
+```tape-robot
+```
+
+> [!IDEA] Extra: el castor afanoso
+> ¿Qué máquina de 2 estados escribe más unos antes de detenerse, empezando con la cinta en blanco? Pruébalo en la actividad de arriba (la respuesta es 4 unos).
 
 ## Ponte a prueba
 
