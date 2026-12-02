@@ -39,13 +39,21 @@ aaSbb
 aabb
 ```
 
-## Minijuego: Grammar Garden (próximamente)
+## Actividad: haz crecer el árbol
 
-> [!IDEA] Grammar Garden
-> Cultiva un árbol cuyas hojas formen la cadena objetivo.
-> - Nivel 1: palíndromos.
-> - Nivel 2: paréntesis balanceados.
-> - Nivel 3: escribe tu propia gramática para expresiones aritméticas.
+Elige una regla para el brote marcado y mira cómo crece el árbol. Abajo se va escribiendo la derivación por la izquierda.
+
+```gramatica
+objetivo: aabb
+S → aSb | ε
+```
+
+## Minijuego: Grammar Garden
+
+Las variables son brotes y los terminales son hojas. Cultiva el árbol que forma la cadena objetivo y, al final, escribe tu propia gramática.
+
+```grammar-garden
+```
 
 ## Ponte a prueba
 

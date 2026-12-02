@@ -273,6 +273,8 @@ r0 1 r1
 - **automata**: diagrama + cinta + tabla de transiciones + reproductor paso a paso. Con `modo: subconjuntos` muestra la construcción NFA → DFA.
 - **dfa-escape**, **clone-maze**, **state-explosion**: los minijuegos de las entradas 5, 7 y 8. Se escriben como bloques vacíos (` ```dfa-escape ` y ` ``` `). Sus niveles y textos (es/en/de) están en `assets/js/automata/automata-games.js`.
 - **lenguaje**, **regex**, **xor**: actividades de las entradas 1, 9 y 20 (Σ* coloreado según una regla; expresión → árbol → NFA; cifrar con XOR bit a bit). `regex` acepta `expresion:` y `prueba:`; `lenguaje` acepta `regla:` con el id de una regla de `assets/js/textgames/rules.js`.
+- **gramatica**, **arboles**, **pila**: actividades de las entradas 11, 12 y 13 (derivar eligiendo reglas mientras crece el árbol; todos los árboles de una cadena; un autómata de pila paso a paso con la pila como torre de platos). Las gramáticas se escriben como en el libro, una variable por línea (`S → aSb | ε`), y los autómatas de pila con una regla por línea (`q1 0 ε → q1 0`: desde, lee, quita → hacia, pone).
+- **grammar-garden**, **twin-trees**, **stack-chef**: los minijuegos de las entradas 11, 12 y 13, en `assets/js/grammar/`. Ahí también está **TreeView** (`tree-view.js`), que dibuja árboles de derivación.
 - **velvet-rope**, **regex-golf**, **reused-key**: los minijuegos de las entradas 1, 9 y 20, en `assets/js/textgames/text-games.js`. Las expresiones regulares usan un intérprete propio con la notación formal (`∪`, `*`, `ε`, `∅`, `Σ`), no el `RegExp` de JavaScript.
 
 Las piezas están en `assets/js/automata/` y se pueden reutilizar en otros juegos:

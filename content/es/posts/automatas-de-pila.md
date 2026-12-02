@@ -35,13 +35,28 @@ Leo 1 → desapilo 0 (pila: $)
 Veo $ y se acabó la entrada → acepto
 ```
 
-## Minijuego: Stack Chef (próximamente)
+## Actividad: mira la pila
 
-> [!IDEA] Stack Chef
-> Arma las reglas para apilar y retirar platos.
-> - Nivel 1: 0ⁿ1ⁿ.
-> - Nivel 2: paréntesis y corchetes balanceados.
-> - Nivel 3: wwᴿ (una cadena seguida de su reverso), que obliga a adivinar dónde está el centro.
+El autómata de pila para `0ⁿ1ⁿ`. Pulsa **recorrer** y observa la configuración (estado, entrada restante, pila) en cada paso. Solo se puede tocar el plato de arriba.
+
+```pila
+cadena: 0011
+inicio: q0
+finales: q3
+q0 ε ε → q1 $
+q1 0 ε → q1 0
+q1 1 0 → q2 ε
+q2 1 0 → q2 ε
+q2 ε $ → q3 ε
+q1 ε $ → q3 ε
+```
+
+## Minijuego: Stack Chef
+
+Eres el chef: escribe las reglas para apilar y retirar platos. Si una cadena falla, la verás paso a paso.
+
+```stack-chef
+```
 
 ## Ponte a prueba
 
