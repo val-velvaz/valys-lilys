@@ -716,6 +716,41 @@ textarea, .input {
 .crib-result { font-family: var(--font-mono); font-size: 15px; }
 .crib-hit { color: var(--md-h3); }
 
+/* ---------- Grammar games (assets/js/grammar/) ----------
+   Tree: variables are boxes (lavender), terminals are circles (mint), ε is grey.
+   A bud that still has to grow is dashed; the next one to expand has a thick border;
+   the node where two trees differ is pink with a thick border (shape + colour, never colour only). */
+.tree-view { display: block; width: 100%; height: auto; }
+.tv-line { stroke: var(--text-soft); stroke-width: 1.6; }
+.tv-node rect, .tv-node circle { stroke-width: 2; }
+.tv-node.is-var rect { fill: var(--accent-soft); stroke: var(--md-h1); }
+.tv-node.is-term circle { fill: color-mix(in srgb, var(--tone-mint) 80%, var(--surface)); stroke: var(--md-h3); }
+.tv-node.is-eps circle { fill: var(--surface-2); stroke: var(--border); }
+.tv-node.is-eps text { font-style: italic; fill: var(--text-soft); }
+.tv-node.is-bud rect { fill: var(--surface); stroke-dasharray: 4 3; }
+.tv-node.is-next rect { stroke: var(--md-h2); stroke-width: 4; stroke-dasharray: none; }
+.tv-node.is-diff rect, .tv-node.is-diff circle { fill: var(--tone-pink); stroke: var(--md-h2); stroke-width: 4; }
+.tv-node text { font-family: var(--font-mono); font-size: 14px; font-weight: 700; fill: var(--text); }
+:root[data-theme="contrast"] .tv-node.is-var text, :root[data-theme="contrast"] .tv-node.is-term text, :root[data-theme="contrast"] .tv-node.is-diff text { fill: #000; }
+.rule-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.rule-btn { font-size: 14px; }
+.derivation { font-family: var(--font-mono); font-size: 14px; padding-left: 2.4em !important; }
+.twin-trees { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 10px; }
+.twin { margin: 0; }
+.twin figcaption { font-family: var(--font-mono); font-size: 12px; font-weight: 600; text-align: center; color: var(--text-soft); }
+
+/* PDA: the stack as a tower of plates, top first; only the top one is "touchable" */
+.pda-stage { display: grid; gap: 16px; grid-template-columns: minmax(90px, 140px) 1fr; align-items: start; margin-top: 8px; }
+.plates { display: flex; flex-direction: column; gap: 4px; min-height: 40px; }
+.plate {
+  display: grid; place-items: center; height: 26px; border-radius: 999px; font-family: var(--font-mono); font-weight: 700;
+  background: var(--surface); border: 2px solid var(--border);
+}
+.plate.is-top { background: var(--tone-peach); border-color: var(--md-h2); box-shadow: 0 3px 0 var(--md-h2); }
+:root[data-theme="contrast"] .plate.is-top { color: #000; }
+.plate.is-empty { color: var(--text-soft); font-weight: 400; font-style: italic; border-style: dashed; }
+.pda-config { font-family: var(--font-mono); font-size: 15px; }
+
 /* ---------- Footer ---------- */
 .site-footer { padding: 30px 0 50px; color: var(--text-soft); font-size: 14px; text-align: center; }
 .site-footer a { text-decoration: none; }

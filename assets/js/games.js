@@ -6,9 +6,11 @@
 //   ```hoja-feynman   optional "concepto: X" → 4-step sheet exportable as a .md post
 //   ```automata, ```dfa-escape, ```clone-maze, ```state-explosion → see automata/automata-games.js
 //   ```lenguaje, ```velvet-rope, ```regex, ```regex-golf, ```xor, ```reused-key → see textgames/text-games.js
+//   ```gramatica, ```grammar-garden, ```arboles, ```twin-trees, ```pila, ```stack-chef → see grammar/grammar-games.js
 import { el, store, norm, download } from './data.js';
 import { AUTOMATA_GAMES, LEVEL_COUNT as AUTOMATA_LEVELS } from './automata/automata-games.js';
 import { TEXT_GAMES, TEXT_LEVEL_COUNT } from './textgames/text-games.js';
+import { GRAMMAR_GAMES, GRAMMAR_LEVEL_COUNT } from './grammar/grammar-games.js';
 import { t } from './i18n.js';
 import { inline } from './markdown.js';
 import { DEFAULT_LANG } from './langs.js';
@@ -242,7 +244,7 @@ const GAMES = {
 };
 
 // The automata games (Sipser posts) live in their own folder; they join the list here.
-Object.assign(GAMES, AUTOMATA_GAMES, TEXT_GAMES);
+Object.assign(GAMES, AUTOMATA_GAMES, TEXT_GAMES, GRAMMAR_GAMES);
 
 // How many levels each level game has (the area page shows "2 / 3 levels")
-export const LEVEL_COUNT = { ...AUTOMATA_LEVELS, ...TEXT_LEVEL_COUNT };
+export const LEVEL_COUNT = { ...AUTOMATA_LEVELS, ...TEXT_LEVEL_COUNT, ...GRAMMAR_LEVEL_COUNT };
