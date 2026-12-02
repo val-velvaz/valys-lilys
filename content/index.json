@@ -1,10 +1,11 @@
 {
- "generated": "2026-12-02T03:09:23.296Z",
+ "generated": "2026-12-02T03:44:56.757Z",
  "syllabus": {
   "es": [
    {
     "title": "Inteligencia Artificial",
     "icon": "💻",
+    "slug": "inteligencia-artificial",
     "units": [
      {
       "title": "Aprendizaje no Supervisado",
@@ -20,6 +21,7 @@
    {
     "title": "Sistemas Operativos",
     "icon": "",
+    "slug": "sistemas-operativos",
     "units": [
      {
       "title": "Memoria",
@@ -35,6 +37,7 @@
    {
     "title": "Teoría de la computación",
     "icon": "🤖",
+    "slug": "teoria-de-la-computacion",
     "units": [
      {
       "title": "Fundamentos matemáticos",
@@ -148,6 +151,7 @@
    {
     "title": "Math",
     "icon": "∑",
+    "slug": "math",
     "units": [
      {
       "title": "Calculus",
@@ -205,6 +209,7 @@
    {
     "title": "Computer science",
     "icon": "💻",
+    "slug": "computer-science",
     "units": [
      {
       "title": "Learning to learn",
@@ -271,6 +276,7 @@
    {
     "title": "Cybersecurity",
     "icon": "🛡",
+    "slug": "cybersecurity",
     "units": [
      {
       "title": "Fundamentals",
@@ -330,6 +336,7 @@
    {
     "title": "Mathe",
     "icon": "∑",
+    "slug": "mathe",
     "units": [
      {
       "title": "Analysis",
@@ -387,6 +394,7 @@
    {
     "title": "Informatik",
     "icon": "💻",
+    "slug": "informatik",
     "units": [
      {
       "title": "Lernen lernen",
@@ -453,6 +461,7 @@
    {
     "title": "Cybersicherheit",
     "icon": "🛡",
+    "slug": "cybersicherheit",
     "units": [
      {
       "title": "Grundlagen",
@@ -509,6 +518,16 @@
    }
   ]
  },
+ "areas": [
+  {
+   "slug": "teoria-de-la-computacion",
+   "lang": "es",
+   "file": "content/es/areas/teoria-de-la-computacion.md",
+   "title": "Teoría de la computación",
+   "summary": "¿Qué puede calcular una máquina? ¿Qué no podrá calcular nunca? ¿Y qué puede calcular rápido? Veinte entradas para responderlo, siguiendo el libro de Sipser.",
+   "emoji": "🤖"
+  }
+ ],
  "posts": [
   {
    "slug": "ambiguedad",

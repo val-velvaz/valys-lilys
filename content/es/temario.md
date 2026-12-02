@@ -5,6 +5,8 @@
     ## Unidad
     - Tema         → sin enlace sale como "próximamente"
     - [Tema](slug) → enlaza a content/es/posts/slug.md
+    # [Área](slug) → el área tiene su página (area.html?a=slug), con la
+                     introducción de content/es/areas/slug.md
   Después de editarlo: node scripts/build-index.mjs  (o haz push a main)
 -->
 # 💻 Inteligencia Artificial
@@ -15,7 +17,7 @@
 ## Memoria
 - [Paginación Simple](paginacion-simple)
 
-# 🤖 Teoría de la computación
+# 🤖 [Teoría de la computación](teoria-de-la-computacion)
 ## Fundamentos matemáticos
 - [Un lenguaje es solo un conjunto](lenguajes-y-conjuntos)
 - [Grafos: puntos y conexiones](grafos)
