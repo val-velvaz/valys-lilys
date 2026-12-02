@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Security: HTTPS only, no external or inline scripts -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=Tinos:ital,wght@0,400;0,700;1,400&amp;family=Fira+Code:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<script src="assets/js/theme.js"></script>
+<title>valy's lilys</title>
+<script type="module" src="assets/js/area.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#area" data-i18n="skip_post">Saltar al contenido</a>
+<div class="wrap wrap--post">
+  <header class="site-header site-header--small">
+    <div class="topbar">
+      <a class="logo" href="./" data-i18n="logo">valy's lilys</a>
+      <div class="controls">
+        <a class="pill-link" href="subrayados.html" data-i18n="nav_highlights">✎ subrayados</a>
+        <div id="lang-switch" class="lang-switch" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang_label"></div>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
+          <span class="to-contrast" data-i18n="theme_to_contrast">◑ oscuro</span>
+          <span class="to-pastel" data-i18n="theme_to_pastel">◐ claro</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="post-layout">
+  <!-- One area of the syllabus (area.html?a=slug): overview from content/<lang>/areas/<slug>.md
+       and every topic of the area, unit by unit. Filled by area.js -->
+  <main id="area">
+    <p class="empty" data-i18n="loading">Cargando…</p>
+  </main>
+
+  <!-- Syllabus side menu, same as on the posts. Filled by area.js -->
+  <nav class="syllabus" id="syllabus" aria-labelledby="syllabus-title" hidden>
+    <h2 class="syllabus__title" id="syllabus-title" data-i18n="syllabus_title">Temario</h2>
+    <div id="syllabus-body"></div>
+  </nav>
+  </div>
+
+<footer class="site-footer">
+  <span data-i18n="footer_post">Aprendiendo a aprender</span> · <a href="https://github.com/val-velvaz/valys-lilys" target="_blank" rel="noopener noreferrer">GitHub</a>
+</footer>
+</div>
+</body>
+</html>
