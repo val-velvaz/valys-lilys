@@ -4,20 +4,24 @@
 //   container.append(canvas.el);
 //   canvas.highlight({ active: new Set(['r1']), used: [{ from: 'r0', to: 'r1', symbol: '1' }] });
 //   canvas.setAutomaton(B);        // redraw (positions of states that still exist are kept)
-//   createGraphCanvas(A, { slots })  // slots: all the states that will appear, to reserve their places
+//   createGraphCanvas(A, { slots, layoutFrom })  // reserve places for states that appear later
+//
+// Where the states go and how the arrows bend is decided in graph-layout.js:
+// arrows never cross over a state and never share their start or end point.
 //
 // - States are circles; final states have a double circle; the start state has an arrow coming in.
 // - Arrows between the same two states are merged: one arrow labelled "0,1".
+// - Arrows that start or end on the same state are spread around it (each has its own point).
 // - You can drag the states with the mouse or your finger to tidy the drawing.
 // - Active states are filled AND drawn with a thicker border, so the difference
 //   doesn't depend only on colour.
 // Everything is created with createElementNS (no innerHTML), like the rest of the site.
 
 import { arrows } from './automata.js';
+import { chooseLayout, routeEdges, R } from './graph-layout.js';
 
 const NS = 'http://www.w3.org/2000/svg';
-const R = 22;                // radius of a state
-const W = 560;               // size of the drawing (the SVG scales to the width of the post)
+const MIN_W = 560;           // width of the drawing (the SVG scales to the width of the post; long chains get wider)
 let uid = 0;
 
 const svg = (tag, attrs = {}, ...children) => {
@@ -27,27 +31,24 @@ const svg = (tag, attrs = {}, ...children) => {
   return node;
 };
 
-// States on a circle (or in a row when there are 3 or fewer)
-function layout(states, height) {
-  const pos = new Map();
-  const n = states.length;
-  if (n <= 3) {
-    states.forEach((q, i) => pos.set(q, { x: (W / (n + 1)) * (i + 1), y: height / 2 + 10 }));
-    return pos;
-  }
-  const rx = W / 2 - 70, ry = height / 2 - 55;
-  states.forEach((q, i) => {
-    const angle = Math.PI + (2 * Math.PI * i) / n;      // the first state on the left, where the start arrow fits
-    pos.set(q, { x: W / 2 + rx * Math.cos(angle), y: height / 2 + 10 + ry * Math.sin(angle) });
-  });
-  return pos;
-}
+// Height of the drawing: more states, more room (the layout itself is in graph-layout.js)
+const heightFor = (n) => (n <= 3 ? 190 : Math.min(460, 170 + n * 24));
 
-export function createGraphCanvas(A, { label = '', height, slots } = {}) {
+export function createGraphCanvas(A, { label = '', height, slots, layoutFrom } = {}) {
   // slots: every state that will ever appear (used by a DFA that grows step by step,
-  // so each state already has its place before it is discovered)
+  // so each state already has its place before it is discovered); layoutFrom: the full
+  // automaton, so those places are chosen knowing every arrow
   const id = ++uid;
-  const H = height || ((slots || A.states).length <= 3 ? 180 : 300);
+  const H = height || heightFor((slots || A.states).length);
+  let W = MIN_W;
+  const layout = (B, states) => {
+    const out = chooseLayout(states, arrows(B), B.start, MIN_W, H);
+    W = out.W;
+    root.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    // wide drawings keep a readable size and scroll sideways inside their box
+    root.style.minWidth = W > MIN_W ? `${Math.round(W * 0.85)}px` : '';
+    return out.pos;
+  };
   const root = svg('svg', { class: 'graph-canvas', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': label || null });
   const defs = svg('defs', {},
     svg('marker', { id: `gc-arrow-${id}`, viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse' },
@@ -60,7 +61,7 @@ export function createGraphCanvas(A, { label = '', height, slots } = {}) {
   root.append(defs, edgesLayer, nodesLayer);
 
   let auto = A;
-  let pos = layout(slots || A.states, H);
+  let pos = layout(layoutFrom || A, slots || A.states);
   let lit = { active: new Set(), used: [] };
   const moved = new Set();          // states the reader dragged by hand
   const edgeEls = [];
@@ -71,39 +72,16 @@ export function createGraphCanvas(A, { label = '', height, slots } = {}) {
   function drawEdges() {
     edgesLayer.replaceChildren();
     edgeEls.length = 0;
-    const all = arrows(auto);
-    const pairs = new Set(all.map((e) => `${e.from}\u0000${e.to}`));
-
-    for (const e of all) {
-      const a = pos.get(e.from), b = pos.get(e.to);
-      if (!a || !b) continue;
-      let d, lx, ly;
-      if (e.from === e.to) {
-        // loop above the state
-        d = `M ${a.x - 9} ${a.y - R + 2} C ${a.x - 38} ${a.y - R - 46}, ${a.x + 38} ${a.y - R - 46}, ${a.x + 9} ${a.y - R + 2}`;
-        lx = a.x; ly = a.y - R - 40;
-      } else {
-        // straight line, or a curve when there is also an arrow coming back
-        const bend = pairs.has(`${e.to}\u0000${e.from}`) ? 28 : 0;
-        const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-        const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
-        const nx = -(b.y - a.y) / len, ny = (b.x - a.x) / len;
-        const cx = mx + nx * bend * 2, cy = my + ny * bend * 2;
-        const from = toward(a, cx, cy, R), to = toward(b, cx, cy, R + 2);
-        d = `M ${from.x} ${from.y} Q ${cx} ${cy} ${to.x} ${to.y}`;
-        lx = (from.x + 2 * cx + to.x) / 4 + nx * 12;
-        ly = (from.y + 2 * cy + to.y) / 4 + ny * 12;
-      }
-      const path = svg('path', { d, class: 'gc-edge', 'marker-end': `url(#gc-arrow-${id})` });
-      const text = svg('text', { x: lx, y: ly + 4, class: 'gc-label', 'text-anchor': 'middle' }, e.symbols.join(','));
+    const routed = routeEdges(pos, arrows(auto).filter((e) => pos.has(e.from) && pos.has(e.to)), auto.start, W, H);
+    for (const r of routed.paths) {
+      const path = svg('path', { d: r.d, class: 'gc-edge', 'marker-end': `url(#gc-arrow-${id})` });
+      const label = { x: Math.max(12, Math.min(W - 12, r.label.x)), y: Math.max(12, Math.min(H - 6, r.label.y)) };
+      const text = svg('text', { x: label.x, y: label.y + 4, class: 'gc-label', 'text-anchor': 'middle' }, r.edge.symbols.join(','));
       const g = svg('g', { class: 'gc-edge-group' }, path, text);
       edgesLayer.append(g);
-      edgeEls.push({ e, g, path });
+      edgeEls.push({ e: r.edge, g, path });
     }
-
-    // start arrow
-    const s = pos.get(auto.start);
-    if (s) edgesLayer.append(svg('path', { d: `M ${s.x - R - 34} ${s.y} L ${s.x - R - 2} ${s.y}`, class: 'gc-edge gc-start', 'marker-end': `url(#gc-arrow-${id})` }));
+    if (routed.start) edgesLayer.append(svg('path', { d: routed.start, class: 'gc-edge gc-start', 'marker-end': `url(#gc-arrow-${id})` }));
   }
 
   function drawNodes() {
@@ -163,7 +141,7 @@ export function createGraphCanvas(A, { label = '', height, slots } = {}) {
     setAutomaton(B) {
       if (slots) { auto = B; draw(); return; }
       // new layout for the new set of states, but the states you dragged stay where you left them
-      const fresh = layout(B.states, H);
+      const fresh = layout(B, B.states);
       for (const q of B.states) if (moved.has(q) && pos.has(q)) fresh.set(q, pos.get(q));
       auto = B; pos = fresh; draw();
     }
@@ -172,10 +150,6 @@ export function createGraphCanvas(A, { label = '', height, slots } = {}) {
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const short = (q) => (q.length > 12 ? `${q.slice(0, 11)}…` : q);
-function toward(p, x, y, r) {
-  const len = Math.hypot(x - p.x, y - p.y) || 1;
-  return { x: p.x + ((x - p.x) / len) * r, y: p.y + ((y - p.y) / len) * r };
-}
 function toSvg(root, clientX, clientY) {
   const box = root.getBoundingClientRect();
   const vb = root.viewBox.baseVal;
