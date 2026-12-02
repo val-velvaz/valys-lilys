@@ -6,6 +6,7 @@
      content/es/posts/recursion.md   content/es/temario.md
      content/en/posts/recursion.md   content/en/temario.md
      content/de/posts/…              content/de/temario.md
+     content/es/areas/teoria-de-la-computacion.md   (overview of an area, optional)
    The same file name in two folders = the same post in two languages (same slug).
 
    - Files starting with "_" are ignored (e.g. the template)
@@ -143,6 +144,7 @@ posts.sort((a, b) => String(b.date).localeCompare(String(a.date)) || a.slug.loca
    ## Unidad       → level 2
    - Tema          → level 3, "coming soon"
    - [Tema](slug)  → level 3, links to the post
+   # 🤖 [Área](slug) → the area gets its own page with an overview from content/<lang>/areas/slug.md
    Mistakes here are warnings only: a broken link just shows as "coming soon". */
 const published = new Set(posts.filter((p) => !p.draft).map((p) => p.slug));
 
@@ -176,7 +178,8 @@ for (const p of posts) p.requires = requiresOf.get(p.slug) || [];
 function parseSyllabus(file, src) {
   const areas = [];
   let area = null, unit = null;
-  const text = src.replace(/<!--[\s\S]*?-->/g, '');
+  // comments are blanked (not removed) so the line numbers in the warnings stay right
+  const text = src.replace(/<!--[\s\S]*?-->/g, (c) => c.replace(/[^\n]/g, ''));
   text.split(/\r?\n/).forEach((raw, i) => {
     const line = raw.trim();
     if (!line) return;
@@ -185,7 +188,17 @@ function parseSyllabus(file, src) {
       // "∑ Matemáticas" → icon "∑", title "Matemáticas" (icon = first word if it has no letters)
       const [first, ...rest] = m[1].split(/\s+/);
       const hasIcon = rest.length && !/\p{L}/u.test(first);
-      area = { title: hasIcon ? rest.join(' ') : m[1], icon: hasIcon ? first : '', units: [] };
+      let title = hasIcon ? rest.join(' ') : m[1];
+      // "# 🤖 [Teoría de la computación](teoria-de-la-computacion)" → the area has its own page
+      // (area.html?a=teoria-de-la-computacion). Without a link the slug comes from the title.
+      const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(title);
+      let slug = slugify(title);
+      if (link) {
+        title = link[1];
+        slug = link[2];
+        if (!/^[a-z0-9-]+$/.test(slug)) { warnings.push(`${file}:${i + 1}: area link "${slug}" may only use a-z, 0-9 and "-"`); slug = slugify(title); }
+      }
+      area = { title, icon: hasIcon ? first : '', slug, units: [] };
       unit = null;
       areas.push(area);
     } else if ((m = /^##\s+(.+)$/.exec(line))) {
@@ -208,6 +221,12 @@ function parseSyllabus(file, src) {
   return areas;
 }
 
+// "Teoría de la computación" → "teoria-de-la-computacion"
+function slugify(text) {
+  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'area';
+}
+
 const syllabus = {};
 for (const lang of LANGS) {
   const name = `${lang}/temario.md`;
@@ -215,7 +234,26 @@ for (const lang of LANGS) {
   if (existsSync(path)) syllabus[lang] = parseSyllabus(`content/${name}`, await readFile(path, 'utf8'));
 }
 
-await writeFile(join(CONTENT, 'index.json'), `${JSON.stringify({ generated: new Date().toISOString(), syllabus, posts }, null, 1)}\n`);
+/* ---------- Area pages: content/<lang>/areas/<slug>.md ----------
+   The overview of an area (what it is, why it matters…). Optional: without it the area page
+   still lists its posts. Same idea as posts: same file name = same page in another language. */
+const areas = [];
+const areaSlugs = new Set(Object.values(syllabus).flatMap((list) => list.map((a) => a.slug)));
+for (const lang of FALLBACK) {
+  const dir = join(CONTENT, lang, 'areas');
+  if (!existsSync(dir)) continue;
+  for (const name of (await readdir(dir)).sort()) {
+    if (!name.endsWith('.md') || name.startsWith('_')) continue;
+    const rel = `content/${lang}/areas/${name}`;
+    const m = /^([a-z0-9-]+)\.md$/.exec(name);
+    if (!m) { problems.push(`${rel}: the file name may only use a-z, 0-9 and "-"`); continue; }
+    const { data, body } = parseFrontMatter(await readFile(join(dir, name), 'utf8'));
+    if (!areaSlugs.has(m[1])) warnings.push(`${rel}: no area of the temario links to "${m[1]}" (write "# [Título](${m[1]})")`);
+    areas.push({ slug: m[1], lang, file: rel, title: data.title || m[1], summary: data.summary || plainText(body).slice(0, 160), emoji: data.emoji || '' });
+  }
+}
+
+await writeFile(join(CONTENT, 'index.json'), `${JSON.stringify({ generated: new Date().toISOString(), syllabus, areas, posts }, null, 1)}\n`);
 const topics = Object.values(syllabus[DEFAULT_LANG] || []).flatMap((a) => a.units.flatMap((u) => u.topics));
 console.log(`✿ content/index.json: ${posts.length} posts (${posts.filter((p) => p.draft).length} drafts), ` +
   `syllabus: ${(syllabus[DEFAULT_LANG] || []).length} areas, ${topics.length} topics (${topics.filter((t) => t.slug).length} with a post)`);
