@@ -40,13 +40,21 @@ Ahora `×` siempre se agrupa antes que `+`.
 > [!NOTE]
 > Algunos lenguajes son **inherentemente ambiguos**: toda gramática que los genera es ambigua.
 
-## Minijuego: Twin Trees (próximamente)
+## Actividad: todos los árboles de una cadena
 
-> [!IDEA] Twin Trees
-> Encuentra el segundo árbol de una cadena y luego corrige la gramática.
-> - Nivel 1: E → E + E | E × E | a.
-> - Nivel 2: el «else colgante» de if-then-else.
-> - Nivel 3: reescribe con niveles de precedencia (expresión, término y factor).
+Escribe una cadena (o usa los botones) y mira **todos** sus árboles. El primer nodo donde se eligió otra regla sale marcado, y cada árbol muestra su valor con a = 2. Prueba `a+a×a`, `a×a×a` o solo `a`.
+
+```arboles
+cadena: a+a×a
+E → E+E | E×E | a
+```
+
+## Minijuego: Twin Trees
+
+Encuentra el segundo árbol de una cadena y, al final, arregla la gramática para que no tenga gemelos.
+
+```twin-trees
+```
 
 ## Ponte a prueba
 
