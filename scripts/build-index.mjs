@@ -67,6 +67,35 @@ function plainText(md) {
 
 const problems = [];
 
+/* ---------- Minigames of a post ----------
+   A minigame is a "## Minijuego: Name" heading (Minigame: / Minispiel: in other languages),
+   optionally followed by a level game block (```dfa-escape …). Without a block it is planned
+   ("próximamente"). n is the position of the block among the post's games, the same number
+   games.js uses to save the progress (localStorage "vl:game:<slug>:<block>:<n>").
+   Keep these names in sync with GAMES in assets/js/games.js and assets/js/automata/. */
+const GAME_BLOCKS = ['flashcards', 'quiz', 'pasos', 'jerga', 'hoja-feynman', 'automata', 'dfa-escape', 'clone-maze', 'state-explosion'];
+const LEVEL_GAMES = ['dfa-escape', 'clone-maze', 'state-explosion'];
+function minigames(body) {
+  const out = [];
+  let inFence = false, n = 0;
+  for (const line of body.split(/\r?\n/)) {
+    const fence = /^\s*(```+|~~~+)\s*([\w-]*)\s*$/.exec(line);
+    if (fence) {
+      if (inFence) { inFence = false; continue; }
+      inFence = true;
+      if (GAME_BLOCKS.includes(fence[2])) n++;
+      const last = out[out.length - 1];
+      if (LEVEL_GAMES.includes(fence[2]) && last && !last.block) Object.assign(last, { block: fence[2], n });
+      continue;
+    }
+    if (inFence) continue;
+    const h = /^##\s+(?:minijuego|minigame|minispiel)\s*:\s*(.+?)\s*$/i.exec(line);
+    // heading: the text as written, so area.js can link to it (post.js turns it into the id)
+    if (h) out.push({ heading: line.replace(/^##\s+/, '').trim(), name: h[1].replace(/\s*\((?:próximamente|proximamente|coming soon|demnächst)\)\s*$/i, ''), block: null, n: 0 });
+  }
+  return out;
+}
+
 // image: a file inside the repo (e.g. assets/img/posts/recursion.png) or an https:// URL
 function safeImage(file, value) {
   if (!value || typeof value !== 'string') return '';
@@ -119,6 +148,7 @@ for (const lang of FALLBACK) {
     requires: (Array.isArray(data.requiere) ? data.requiere : data.requiere ? [data.requiere] : []).map(String),
     draft: data.draft === true,
     minutes: Math.max(1, Math.round(text.split(/\s+/).filter(Boolean).length / WORDS_PER_MINUTE)),
+    games: minigames(body),
     text: text.slice(0, 6000)
     });
   }
