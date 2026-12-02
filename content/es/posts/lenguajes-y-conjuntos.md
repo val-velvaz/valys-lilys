@@ -51,13 +51,20 @@ Si ordenáramos solo alfabéticamente nunca saldríamos de `0, 00, 000, 0000…`
 000
 ```
 
-## Minijuego: Velvet Rope (próximamente)
+## Actividad: el lenguaje de una regla
 
-> [!IDEA] Velvet Rope
-> Eres quien cuida la puerta y debes adivinar la regla secreta. Puedes preguntar por cadenas, pero cada pregunta cuesta puntos.
-> - Nivel 1: reglas de longitud o prefijo.
-> - Nivel 2: reglas de conteo, como «número par de 0».
-> - Nivel 3: reglas compuestas, como «contiene 01 y termina en 1».
+Elige una regla y mira todas las cadenas de `Σ*` hasta longitud 4, en orden shortlex. Las que pertenecen al lenguaje se marcan con ✓, y abajo ves cuántas entran de cada longitud. Prueba también `∅`, `{ε}` y `Σ*`.
+
+```lenguaje
+regla: longitud-par
+```
+
+## Minijuego: Velvet Rope
+
+Cuidas una puerta y hay una regla secreta. Cada pregunta te cuesta un punto: pregunta bien y demuestra que la encontraste.
+
+```velvet-rope
+```
 
 ## Ponte a prueba
 
