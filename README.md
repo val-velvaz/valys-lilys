@@ -238,6 +238,44 @@ concepto: la recursión
 - **jerga**: puntúa si un niño de 12 años entendería tu explicación. Usa las palabras del **idioma de la entrada** (jerga, analogías y largo de palabra en `WORDS`, al principio de `assets/js/games.js`): para mejorar la lista de un idioma, edítala ahí.
 - **hoja-feynman**: los 4 pasos del método. Se exporta como una entrada `.md` en el idioma de la página, lista para `content/<idioma>/posts/`.
 
+### Juegos de autómatas (entradas de Sipser)
+
+Un autómata se escribe como texto, una flecha por línea:
+
+````markdown
+```automata
+cadena: 1001          ← opcional: la cadena que aparece al abrir
+editable: sí          ← opcional: añade un editor; el diagrama y la tabla lo siguen
+tipo: dfa             ← o nfa
+alfabeto: 0 1
+inicio: r0
+finales: r0
+r0 0 r0               ← origen  símbolo  destino (en un NFA puede haber varios destinos)
+r0 1 r1
+// los comentarios empiezan con //   ·   ε (o eps) = flecha que no lee nada
+```
+````
+
+- **automata**: diagrama + cinta + tabla de transiciones + reproductor paso a paso. Con `modo: subconjuntos` muestra la construcción NFA → DFA.
+- **dfa-escape**, **clone-maze**, **state-explosion**: los minijuegos de las entradas 5, 7 y 8. Se escriben como bloques vacíos (` ```dfa-escape ` y ` ``` `). Sus niveles y textos (es/en/de) están en `assets/js/automata/automata-games.js`.
+
+Las piezas están en `assets/js/automata/` y se pueden reutilizar en otros juegos:
+
+| Archivo | Componente | Qué hace |
+|---|---|---|
+| `automata.js` | — | la lógica, sin nada de HTML: leer el texto, ejecutar, cierre ε, BFS, subconjuntos |
+| `graph-canvas.js` | `GraphCanvas` | dibuja el autómata en SVG; los estados se pueden arrastrar |
+| `step-player.js` | `StepPlayer` | ⏮ ◀ ▶ ⏭ con velocidad; también con las flechas del teclado |
+| `challenge-runner.js` | `ChallengeRunner` | niveles, comprobación, pistas y ✓ guardados en el navegador |
+| `ui.js` | — | cinta, tabla, selector de estados, editor y «explorador» |
+| `texts.js` | — | los textos de los botones en es/en/de (usa el idioma de la entrada) |
+
+Para probar la lógica sin navegador:
+
+```bash
+node --input-type=module -e "import('./assets/js/automata/automata.js').then(M => console.log(M.accepts(M.nthFromEnd(3), '0100')))"
+```
+
 ## Funciones
 
 - **Buscador y filtros** en la portada (por título, tema, tags o palabras dentro de las entradas). Cada filtro muestra cuántas entradas tiene.
@@ -259,6 +297,7 @@ assets/css/tokens.css     colores y fuentes (el único sitio donde viven)
 assets/css/base.css       reset y tipografía
 assets/css/components.css piezas: cabecera, tarjetas, entrada, juegos, subrayado
 assets/js/                theme · i18n · data · header · markdown · games · highlight · progress · syllabus · home · post · highlights-page
+assets/js/automata/       juegos de autómatas: GraphCanvas, StepPlayer, ChallengeRunner y la lógica
 content/<idioma>/posts/   entradas (es, en, de)
 content/<idioma>/temario.md  menú lateral de temas
 content/index.json        índice generado
