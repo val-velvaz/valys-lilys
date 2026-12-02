@@ -27,6 +27,9 @@ const OPTION = /^(cadena|word|wort|editable|modo|mode|modus)\s*:\s*(.*)$/i;
 const box = (title, ...children) => el('div', { class: 'game no-hl' }, el('p', { class: 'game__title' }, title), ...children);
 const randomOf = (list) => list[Math.floor(Math.random() * list.length)];
 
+// How many levels each game has (the area page shows "2 / 3 levels")
+export const LEVEL_COUNT = { 'dfa-escape': 3, 'clone-maze': 3, 'state-explosion': 3 };
+
 export const AUTOMATA_GAMES = {
   // ---------- generic activity ----------
   automata(src, key, lang) {

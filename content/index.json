@@ -1,10 +1,11 @@
 {
- "generated": "2026-12-02T03:09:23.296Z",
+ "generated": "2026-12-02T03:49:50.098Z",
  "syllabus": {
   "es": [
    {
     "title": "Inteligencia Artificial",
     "icon": "💻",
+    "slug": "inteligencia-artificial",
     "units": [
      {
       "title": "Aprendizaje no Supervisado",
@@ -20,6 +21,7 @@
    {
     "title": "Sistemas Operativos",
     "icon": "",
+    "slug": "sistemas-operativos",
     "units": [
      {
       "title": "Memoria",
@@ -35,6 +37,7 @@
    {
     "title": "Teoría de la computación",
     "icon": "🤖",
+    "slug": "teoria-de-la-computacion",
     "units": [
      {
       "title": "Fundamentos matemáticos",
@@ -148,6 +151,7 @@
    {
     "title": "Math",
     "icon": "∑",
+    "slug": "math",
     "units": [
      {
       "title": "Calculus",
@@ -205,6 +209,7 @@
    {
     "title": "Computer science",
     "icon": "💻",
+    "slug": "computer-science",
     "units": [
      {
       "title": "Learning to learn",
@@ -271,6 +276,7 @@
    {
     "title": "Cybersecurity",
     "icon": "🛡",
+    "slug": "cybersecurity",
     "units": [
      {
       "title": "Fundamentals",
@@ -330,6 +336,7 @@
    {
     "title": "Mathe",
     "icon": "∑",
+    "slug": "mathe",
     "units": [
      {
       "title": "Analysis",
@@ -387,6 +394,7 @@
    {
     "title": "Informatik",
     "icon": "💻",
+    "slug": "informatik",
     "units": [
      {
       "title": "Lernen lernen",
@@ -453,6 +461,7 @@
    {
     "title": "Cybersicherheit",
     "icon": "🛡",
+    "slug": "cybersicherheit",
     "units": [
      {
       "title": "Grundlagen",
@@ -509,6 +518,16 @@
    }
   ]
  },
+ "areas": [
+  {
+   "slug": "teoria-de-la-computacion",
+   "lang": "es",
+   "file": "content/es/areas/teoria-de-la-computacion.md",
+   "title": "Teoría de la computación",
+   "summary": "¿Qué puede calcular una máquina? ¿Qué no podrá calcular nunca? ¿Y qué puede calcular rápido? Veinte entradas para responderlo, siguiendo el libro de Sipser.",
+   "emoji": "🤖"
+  }
+ ],
  "posts": [
   {
    "slug": "ambiguedad",
@@ -533,6 +552,14 @@
    ],
    "draft": false,
    "minutes": 2,
+   "games": [
+    {
+     "heading": "Minijuego: Twin Trees (próximamente)",
+     "name": "Twin Trees",
+     "block": null,
+     "n": 0
+    }
+   ],
    "text": "Explicado como a un niño \"Vi al perro con el telescopio.\" ¿Quién tenía el telescopio, tú o el perro? La frase es la misma, pero se puede agrupar de dos maneras. Con las gramáticas pasa igual: una misma cadena puede tener dos árboles distintos. La idea clave (Sipser, p. 107) Una gramática es ambigua si alguna cadena tiene dos derivaciones por la izquierda distintas (o dos árboles distintos). Con E → E + E E × E a y a = 2, la cadena a + a × a tiene dos árboles: Árbol Agrupación Resultado --------- 1 a + (a × a) 2 + 4 = 6 2 (a + a) × a 4 × 2 = 8 El árbol decide el significado. Por eso los compiladores necesitan gramáticas no ambiguas. La solución es usar niveles de precedencia (gramática G₄ del libro): E → E + T T T → T × F F F → ( E ) a Ahora × siempre se agrupa antes que +. Algunos lenguajes son inherentemente ambiguos: toda gramática que los genera es ambigua. Minijuego: Twin Trees (próximamente) Twin Trees Encuentra el segundo árbol de una cadena y luego corrige la gramática. - Nivel 1: E → E + E E × E a. - Nivel 2: el «else colgante» de if-then-else. - Nivel 3: reescribe con niveles de precedencia (expresión, término y factor). Ponte a prueba Con a = 2, ¿cuánto vale a + a × a según las reglas normales de aritmética? 6 8 12 La multiplicación va primero: 2 + (2 × 2). ¿Cuándo es ambigua una gramática? Cuando genera infinitas cadenas Cuando alguna cadena tiene dos derivaciones por la izquierda distintas Cuando tiene más de una regla para la misma variable Tener varias reglas es normal; lo ambiguo es que la misma cadena salga de dos árboles. ¿Qué arregla la ambigüedad de E → E + E E × E a? Separar expresión, término y factor Quitar la regla E → a Añadir más paréntesis a la cadena Cada nivel de precedencia obtiene su propia variable. Repasa con tarjetas Gramática ambigua Alguna cadena tiene dos árboles de derivación distintos. Lenguaje inherentemente ambiguo Toda gramática que lo genera es ambigua. ¿Cómo se quita la ambigüedad aritmética? Con niveles de precedencia: E (suma), T (producto), F (factor). El else colgante En \"if a then if b then x else y\", ¿a qué if pertenece el else? Reto final Decidir si una gramática cualquiera es ambigua es indecidible: ningún programa puede hacerlo siempre. Sipser lo deja como problema del capítulo 5. ¿Qué crees que lo hace tan difícil?",
    "langs": [
     "es"
@@ -562,6 +589,14 @@
    ],
    "draft": false,
    "minutes": 2,
+   "games": [
+    {
+     "heading": "Minijuego: Stack Chef (próximamente)",
+     "name": "Stack Chef",
+     "block": null,
+     "n": 0
+    }
+   ],
    "text": "Explicado como a un niño Eres chef y tienes una torre de platos. Solo puedes tocar el de arriba: poner uno encima o quitar el de arriba. Para comprobar 000111: por cada 0 pones un plato; por cada 1 quitas uno. Si al final la torre está vacía justo cuando se acaba la palabra, ¡estaba equilibrada! La pila le da a la máquina una memoria infinita, pero solo puede mirar la parte de arriba. La idea clave (Sipser, p. 111) Un autómata de pila (PDA) es un NFA con una pila ilimitada. Cada transición depende del estado, del símbolo leído y de lo que hay arriba de la pila, y puede apilar o desapilar. Reconoce exactamente los lenguajes libres de contexto (los que generan las gramáticas). La versión determinista es menos poderosa: aquí el no determinismo sí importa. La configuración en cada momento es: (estado, entrada restante, contenido de la pila). PDA para 0ⁿ1ⁿ leyendo 0011 Apilo el marcador de fondo $ Leo 0 → apilo 0 (pila: 0 $) Leo 0 → apilo 0 (pila: 0 0 $) Leo 1 → desapilo 0 (pila: 0 $) Leo 1 → desapilo 0 (pila: $) Veo $ y se acabó la entrada → acepto Minijuego: Stack Chef (próximamente) Stack Chef Arma las reglas para apilar y retirar platos. - Nivel 1: 0ⁿ1ⁿ. - Nivel 2: paréntesis y corchetes balanceados. - Nivel 3: wwᴿ (una cadena seguida de su reverso), que obliga a adivinar dónde está el centro. Ponte a prueba ¿Qué parte de la pila puede ver un PDA? Toda la pila Solo el símbolo de arriba Solo el fondo Como una torre de platos: solo tocas el de arriba. ¿Por qué wwᴿ necesita no determinismo? Porque la máquina no sabe dónde está el centro y debe probar todas las opciones Porque la pila es demasiado pequeña Porque tiene dos alfabetos Un PDA no determinista \"adivina\" el centro explorando todas las ramas. ¿Qué reconocen los PDA? Los lenguajes regulares únicamente Los lenguajes libres de contexto Todos los lenguajes Equivalen a las gramáticas libres de contexto. Repasa con tarjetas ¿Qué es un PDA? Un NFA con una pila ilimitada. ¿Qué es la configuración de un PDA? (estado, entrada restante, pila). ¿PDA determinista = PDA no determinista? No: el determinista es menos poderoso. ¿Para qué se usa el $? Para marcar el fondo de la pila y saber cuándo está vacía. Reto final ¿Por qué un DFA no puede reconocer 0ⁿ1ⁿ y un autómata de pila sí? Explícalo con la palabra \"contar\".",
    "langs": [
     "es"
@@ -590,6 +625,14 @@
    ],
    "draft": false,
    "minutes": 3,
+   "games": [
+    {
+     "heading": "Minijuego: DFA Escape",
+     "name": "DFA Escape",
+     "block": "dfa-escape",
+     "n": 3
+    }
+   ],
    "text": "Explicado como a un niño Estás en una casa con varios cuartos. Cada puerta tiene una letra pintada. Te dan una tira de papel con letras, por ejemplo 0110, y por cada letra cruzas la puerta que la tiene. Cuando se acaba la tira, miras: ¿estás en un cuarto con una estrella? Entonces la palabra se acepta. La única memoria de la máquina es el cuarto donde está. No recuerda el camino. La idea clave (Sipser, p. 31) Un DFA (autómata finito determinista) es una 5-tupla (Q, Σ, δ, q₀, F): Pieza Qué es En la casa --------- Q conjunto finito de estados los cuartos Σ alfabeto las letras de las puertas δ función de transición qué puerta sale de cada cuarto con cada letra q₀ estado inicial donde empiezas F estados de aceptación cuartos con estrella Determinista significa que, para cada cuarto y cada letra, hay exactamente una puerta. Ejemplo: ¿el binario es múltiplo de 3? Tres estados bastan, uno por cada residuo (0, 1, 2). Leer un bit b cambia el residuo r a (2r + b) mod 3: Estado lee 0 lee 1 --------- r0 (inicio, acepta) r0 r1 r1 r2 r0 r2 r1 r2 Prueba con 110 (= 6): r0 → r1 → r0 → r0. Acaba en r0: ¡aceptado! Recorre 1001 (= 9) en el DFA de múltiplos de 3 Empiezo en r0 Leo 1 → voy a r1 Leo 0 → voy a r2 Leo 0 → voy a r1 Leo 1 → voy a r0 y acepto Actividad: recorre el autómata Escribe una cadena y pulsa recorrer: el diagrama, la cinta y la tabla avanzan juntos, símbolo por símbolo. Puedes arrastrar los estados para ordenar el dibujo. En «editar el autómata» puedes cambiar las flechas y ver cómo cambian el diagrama y la tabla. cadena: 1001 editable: sí tipo: dfa alfabeto: 0 1 inicio: r0 finales: r0 r0 0 r0 r0 1 r1 r1 0 r2 r1 1 r0 r2 0 r1 r2 1 r2 Minijuego: DFA Escape Cada cuarto es un estado y cada puerta un símbolo. Tres niveles: salir, salir por el camino más corto y, en la «cerrajería», construir tú el DFA. Ponte a prueba ¿Qué recuerda un DFA mientras lee? Toda la cadena leída Solo el estado actual Los últimos dos símbolos Esa es justo la gracia: el estado resume todo lo que importa de lo ya leído. En un DFA con 4 estados y alfabeto {a, b}, ¿cuántas flechas hay en total? 4 8 16 Una por cada par (estado, símbolo): 4 × 2 = 8. En el DFA de múltiplos de 3, ¿dónde termina 111 (= 7)? r0 r1 r2 7 mod 3 = 1, así que acaba en r1 y se rechaza. Repasa con tarjetas ¿Qué es un DFA? Una máquina con estados finitos que lee símbolo a símbolo y acepta si acaba en un estado final. ¿Qué significa determinista? Para cada estado y símbolo hay exactamente un estado siguiente. ¿Qué es δ? La función de transición: (estado, símbolo) → estado. ¿Cómo se halla la cadena aceptada más corta? Con búsqueda en anchura (BFS) desde el estado inicial. Reto final ¿Por qué bastan 3 estados para «binario divisible entre 3»? Explícalo sin usar la palabra \"módulo\". (Pista: cada estado es un residuo.)",
    "langs": [
     "es"
@@ -618,6 +661,14 @@
    ],
    "draft": false,
    "minutes": 2,
+   "games": [
+    {
+     "heading": "Minijuego: Algorithm Race (próximamente)",
+     "name": "Algorithm Race",
+     "block": null,
+     "n": 0
+    }
+   ],
    "text": "Explicado como a un niño Buscas un nombre en una lista de 1 000 personas. Uno por uno: en el peor caso miras 1 000 nombres. En una lista ordenada, abriendo por la mitad (búsqueda binaria): unas 10 miradas. Si la lista crece a un millón, la primera forma necesita un millón de miradas; la segunda, unas 20. Big-O no pregunta \"¿cuánto tarda?\", sino \"¿cómo crece lo que tarda?\". La idea clave (Sipser, p. 276) f(n) = O(g(n)) si existen c y n₀ tales que f(n) ≤ c · g(n) para todo n ≥ n₀. En palabras: a partir de cierto tamaño, f nunca crece más rápido que g (salvo por una constante). Crecimiento Ejemplo Con n = 1 000 --------- O(log n) búsqueda binaria 10 O(n) búsqueda lineal 1 000 O(n log n) merge sort 10 000 O(n²) burbuja 1 000 000 El modelo importa: una máquina de Turing de una cinta puede tardar el cuadrado de lo que tarda una de varias cintas. Ordena de más lento a más rápido crecimiento O(1) O(log n) O(n) O(n log n) O(n²) O(2ⁿ) Minijuego: Algorithm Race (próximamente) Algorithm Race Apuesta cuál gana antes de cada carrera. - Nivel 1: búsqueda lineal contra binaria. - Nivel 2: ordenamiento burbuja contra merge sort. - Nivel 3: entradas pequeñas donde el algoritmo asintóticamente peor gana por sus constantes. Ponte a prueba ¿3n² + 100n es O(n²)? Sí No, por el 100n Solo si n es pequeño Para n grande domina n²; las constantes y los términos menores no cuentan. ¿Cuántas comparaciones hace, como mucho, la búsqueda binaria en 1 024 elementos? 1 024 512 Unas 10 log₂ 1 024 = 10. ¿Por qué se cuentan operaciones en vez de medir el tiempo? Porque el tiempo real depende de la máquina y es ruidoso Porque es más rápido de programar Porque el tiempo no importa Contar pasos da un resultado estable y comparable. Repasa con tarjetas Definición de O f(n) ≤ c·g(n) para todo n ≥ n₀. ¿Importan las constantes en Big-O? No: importa el crecimiento. Búsqueda binaria O(log n) Merge sort O(n log n) Reto final ¿A partir de qué n gana n log n sobre 0.01·n²? Calcúlalo con una calculadora (usa log₂) y explica por qué, aunque al principio pierda, al final siempre gana.",
    "langs": [
     "es"
@@ -646,6 +697,14 @@
    ],
    "draft": false,
    "minutes": 2,
+   "games": [
+    {
+     "heading": "Minijuego: Bug in the Proof (próximamente)",
+     "name": "Bug in the Proof",
+     "block": null,
+     "n": 0
+    }
+   ],
    "text": "Explicado como a un niño Demostrar es convencer a alguien muy desconfiado, paso a paso, sin saltarte nada. Hay tres trucos principales: Construcción: \"¿Dices que no existe? Mira, aquí lo tienes.\" Fabricas el objeto. Contradicción: \"Supongamos que tienes razón… entonces pasaría algo absurdo. Así que no tienes razón.\" Inducción: \"Funciona para el primer escalón, y si funciona para uno, funciona para el siguiente. Entonces funciona para toda la escalera.\" La idea clave (Sipser, p. 21) Tipo Cuándo conviene Ejemplo del libro --------- Construcción para probar que algo existe existen grafos 3-regulares Contradicción para probar que algo es imposible √2 es irracional Inducción para probar algo para todo n fórmulas sobre n Una inducción sin caso base no demuestra nada: es una escalera sin primer escalón. Actividad: arma la prueba de que √2 es irracional Ordena la prueba por contradicción Supongamos que √2 = a/b, con la fracción ya simplificada. Entonces 2 = a²/b², o sea, a² = 2b². Así que a² es par, y por tanto a es par: a = 2c. Sustituyendo, 4c² = 2b², o sea, b² = 2c². Entonces b también es par. Pero si a y b son pares, la fracción no estaba simplificada: contradicción. Minijuego: Bug in the Proof (próximamente) Bug in the Proof Señala la línea falsa de una prueba convincente. - Nivel 1: una división entre cero escondida que «prueba» 1 = 2. - Nivel 2: «todas las canicas son del mismo color», donde falla el paso de n = 1 a n = 2. - Nivel 3: una inducción sin caso base. Ponte a prueba Quieres probar que existe un autómata que reconoce cierto lenguaje. ¿Qué tipo de prueba usas? Construcción Contradicción Ninguna, no se puede probar Para demostrar que algo existe, lo más directo es construirlo. ¿Qué parte falta en \"si funciona para n, funciona para n + 1; por tanto funciona siempre\"? El paso inductivo El caso base La contradicción Sin comprobar el primer caso, la cadena de fichas de dominó nunca empieza a caer. Repasa con tarjetas Prueba por construcción Demostrar que algo existe fabricándolo. Prueba por contradicción Suponer lo contrario y llegar a un absurdo. Prueba por inducción Caso base + paso (si vale para n, vale para n + 1). ¿Por qué falla «todas las canicas son del mismo color»? El paso de n = 1 a n = 2 no funciona: los dos grupos no se solapan. Reto final Escribe tu propia prueba (de lo que quieras) y explícala con tus palabras. Si no puedes explicar por qué cada paso se sigue del anterior, ahí está tu laguna. concepto: prueba por inducción",
    "langs": [
     "es"
@@ -676,6 +735,14 @@
    ],
    "draft": false,
    "minutes": 2,
+   "games": [
+    {
+     "heading": "Minijuego: The Missing Number (próximamente)",
+     "name": "The Missing Number",
+     "block": null,
+     "n": 0
+    }
+   ],
    "text": "Explicado como a un niño Alguien dice: \"Tengo la lista completa de todos los números entre 0 y 1\". Tú fabricas un número nuevo: su primer dígito es distinto del primer dígito del número 1; su segundo dígito, distinto del segundo dígito del número 2; y así. Tu número se diferencia de todos los de la lista en algún dígito. ¡No estaba en la lista! Si siempre puedes fabricar uno que falta, la lista nunca estuvo completa. La idea clave (Sipser, p. 202) Dos conjuntos tienen el mismo tamaño si hay una biyección (emparejamiento perfecto) entre ellos. Los naturales y los reales no la tienen: hay \"más\" reales. Igual que con los números: hay más lenguajes que máquinas de Turing. Como cada máquina reconoce un solo lenguaje, existen lenguajes que ninguna máquina reconoce. Actividad: construye el número que falta Posición Número de la lista Dígito en la diagonal Tu dígito ------------ 1 0.1415… 1 2 2 0.7182… 1 2 3 0.3333… 3 4 4 0.5000… 0 1 Tu número: 0.2241…, distinto de todos. Minijuego: The Missing Number (próximamente) The Missing Number Intenta hacer una lista completa; el juego siempre fabrica un número ausente y tú explicas en qué posición difiere. - Nivel 1: números entre 0 y 1. - Nivel 2: cadenas binarias infinitas. - Nivel 3: lenguajes, donde la lista es de máquinas y la diagonal decide si cada máquina acepta su propia descripción. Ponte a prueba ¿Cuándo dos conjuntos tienen el mismo tamaño? Cuando hay una biyección entre ellos Cuando los dos son infinitos Cuando tienen el mismo primer elemento Emparejar cada elemento con uno del otro, sin que sobre ni falte ninguno. El número fabricado difiere del número 5 de la lista… en el primer dígito en el quinto dígito en todos los dígitos La diagonal cambia el dígito n del número n. ¿Qué demuestra la diagonalización en computabilidad? Que existen lenguajes que ninguna máquina de Turing reconoce Que las máquinas de Turing son finitas Que todos los lenguajes son regulares Hay más lenguajes que máquinas. Repasa con tarjetas Biyección Un emparejamiento perfecto entre dos conjuntos. Argumento diagonal Cambiar el dígito n del número n para fabricar uno que no está en la lista. ¿Hay más reales que naturales? Sí: no existe biyección entre ellos. Consecuencia para la computación Existen lenguajes que ninguna máquina de Turing reconoce. Reto final ¿Por qué al fabricar el número se evitan los dígitos 0 y 9? (Pista: 0.4999… y 0.5000… son el mismo número.)",
    "langs": [
     "es"
@@ -704,6 +771,14 @@
    ],
    "draft": false,
    "minutes": 2,
+   "games": [
+    {
+     "heading": "Minijuego: Regex Golf (próximamente)",
+     "name": "Regex Golf",
+     "block": null,
+     "n": 0
+    }
+   ],
    "text": "Explicado como a un niño Una expresión regular es una receta corta para describir muchas palabras a la vez. (0 ∪ 1) significa \"un 0 o un 1\". Si le pones una estrella, (0 ∪ 1), significa \"cualquier cantidad de ceros y unos, en cualquier orden\", incluida ninguna. La idea clave (Sipser, p. 63) Se definen por partes (definición inductiva). R es una expresión regular si es: Forma Lenguaje que describe ------ a (un símbolo) {a} ε {ε} ∅ ningún lenguaje R₁ ∪ R₂ unión R₁R₂ concatenación R estrella Las expresiones regulares y los autómatas finitos describen exactamente los mismos lenguajes. El lema 1.55 muestra cómo convertir una expresión en un NFA pieza por pieza. Ejemplos con Σ = {0, 1}: 010: exactamente un 1. Σ1Σ: al menos un 1. (ΣΣ): longitud par. 1∅ describe el lenguaje vacío (concatenar con nada da nada), pero 1ε describe {1}. Minijuego: Regex Golf (próximamente) Regex Golf Acepta las cadenas buenas y rechaza las malas con la expresión más corta. - Nivel 1: solo operadores formales. - Nivel 2: casos donde ε y ∅ cambian la respuesta. - Nivel 3: pide una expresión para 0ⁿ1ⁿ. No existe, y el juego enlaza con Lema de bombeo. Ponte a prueba ¿Qué describe 010? Cadenas con exactamente un 1 Cadenas con al menos un 1 Cadenas que empiezan con 0 Ceros, un único 1, ceros. ¿Qué lenguaje describe ∅? ∅ {ε} Σ La estrella siempre incluye pegar cero cadenas: ε. ¿Qué lenguaje describe 1∅? El lenguaje vacío {1} {ε} No hay ninguna cadena de ∅ que pegar después del 1. Repasa con tarjetas Las 3 operaciones regulares Unión, concatenación y estrella. ¿Regex y DFA son equivalentes? Sí: describen exactamente los lenguajes regulares. ¿Qué es ∅? {ε} Expresión para \"longitud par\" (ΣΣ) Reto final Las regex de programación con referencias hacia atrás, como (a)b\\1, reconocen lenguajes que no son regulares. ¿Por qué? ¿Qué tienen que \"recordar\"?",
    "langs": [
     "es"
@@ -731,6 +806,14 @@
    ],
    "draft": false,
    "minutes": 2,
+   "games": [
+    {
+     "heading": "Minijuego: Impossible Party (próximamente)",
+     "name": "Impossible Party",
+     "block": null,
+     "n": 0
+    }
+   ],
    "text": "Explicado como a un niño Dibuja a tus amigos como puntos. Si dos se conocen, únelos con una línea. Eso es un grafo. Si la amistad no es mutua (tú sigues a alguien, pero esa persona no te sigue), usas flechas: es un grafo dirigido. Un autómata es un grafo dirigido donde cada flecha lleva una letra. La idea clave (Sipser, p. 10) Un grafo G = (V, E) tiene nodos V y aristas E. Concepto Qué significa ------ Grado cuántas aristas tocan un nodo Camino secuencia de nodos unidos por aristas Ciclo camino que vuelve al nodo inicial Conexo hay camino entre cualquier par de nodos Árbol grafo conexo sin ciclos Dirigido las aristas son flechas con sentido Si sumas los grados de todos los nodos, siempre sale un número par: cada arista se cuenta dos veces, una por cada extremo. Minijuego: Impossible Party (próximamente) Impossible Party Conecta a los invitados según la regla de cada nivel… o demuestra que no se puede. - Nivel 1: que todos tengan un número par de amistades (posible). - Nivel 2: que exactamente un invitado tenga un número impar (imposible: la suma de grados siempre es par). - Nivel 3: que todos tengan distinto número de amistades (imposible por el principio del palomar). Ponte a prueba Un grafo tiene 4 aristas. ¿Cuánto suman los grados? 4 8 16 Cada arista suma 1 al grado de cada uno de sus dos extremos: 2 × 4 = 8. ¿Qué es un árbol? Un grafo conexo sin ciclos Un grafo con un nodo raíz y muchos ciclos Cualquier grafo dirigido Conexo (todo está unido) y sin ciclos (no hay vueltas). ¿Puede una fiesta tener exactamente una persona con número impar de amistades? Sí, si es pequeña No, nunca Solo si el grafo es dirigido La suma de grados es par, así que los nodos de grado impar siempre vienen en número par. Repasa con tarjetas ¿Qué es el grado de un nodo? Cuántas aristas lo tocan. ¿Qué es un ciclo? Un camino que vuelve a su punto de partida. ¿Por qué la suma de grados es par? Cada arista se cuenta dos veces (una por extremo). ¿Qué tiene que ver un grafo con un autómata? Un autómata es un grafo dirigido con flechas etiquetadas. Reto final Un DFA es un grafo dirigido donde cada nodo tiene exactamente Σ flechas salientes, una por símbolo. ¿Qué pasa si falta una? ¿Qué haría la máquina al leer ese símbolo?",
    "langs": [
     "es"
@@ -759,6 +842,14 @@
    ],
    "draft": false,
    "minutes": 2,
+   "games": [
+    {
+     "heading": "Minijuego: Grammar Garden (próximamente)",
+     "name": "Grammar Garden",
+     "block": null,
+     "n": 0
+    }
+   ],
    "text": "Explicado como a un niño Tienes una semilla S y unas reglas para hacerla crecer. Por ejemplo: \"S se puede convertir en a S b\" o \"S se puede convertir en nada\". Aplicas reglas hasta que no queda ninguna semilla, solo hojas (letras). La palabra que forman las hojas es una palabra del lenguaje. Una gramática no reconoce palabras: las fabrica. La idea clave (Sipser, p. 102) Una gramática libre de contexto es una 4-tupla (V, Σ, R, S): Pieza Qué es En el jardín --------- V variables brotes que aún crecen Σ terminales hojas finales R reglas semillas que eliges S variable inicial la semilla original \"Libre de contexto\" significa que cada regla reemplaza una variable sin importar lo que la rodea. Ejemplo: S → aSb ε genera ε, ab, aabb, aaabbb…, es decir, aⁿbⁿ. ¡Un lenguaje que no es regular! Derivación de aabb con S → aSb ε S aSb aaSbb aabb Minijuego: Grammar Garden (próximamente) Grammar Garden Cultiva un árbol cuyas hojas formen la cadena objetivo. - Nivel 1: palíndromos. - Nivel 2: paréntesis balanceados. - Nivel 3: escribe tu propia gramática para expresiones aritméticas. Ponte a prueba ¿Qué genera S → aSb ε? Cualquier cadena de a y b aⁿbⁿ (ab)ⁿ Cada paso añade una a a la izquierda y una b a la derecha. ¿Qué significa \"libre de contexto\"? Una variable se reemplaza sin mirar lo que tiene alrededor La gramática no tiene variables Se puede usar en cualquier idioma La regla A → w se aplica a A esté donde esté. ¿Qué gramática genera paréntesis balanceados? S → (S) SS ε S → ( ) ε S → (S Envolver, poner dos seguidos, o nada. Repasa con tarjetas ¿Qué es una gramática libre de contexto? Una 4-tupla (V, Σ, R, S) de reglas de reemplazo. ¿Qué es una derivación? La secuencia de pasos desde S hasta una cadena de terminales. ¿Qué es una derivación por la izquierda? Siempre reemplazar la variable de más a la izquierda. ¿Dónde se usan? En los parsers de los compiladores. Reto final ¿Por qué ninguna gramática regular (ni ningún DFA) genera los paréntesis balanceados? Pista: piensa en el lema de bombeo y en cuánto hay que \"recordar\".",
    "langs": [
     "es"
@@ -788,6 +879,14 @@
    ],
    "draft": false,
    "minutes": 2,
+   "games": [
+    {
+     "heading": "Minijuego: Pump Duel (próximamente)",
+     "name": "Pump Duel",
+     "block": null,
+     "n": 0
+    }
+   ],
    "text": "Explicado como a un niño Un DFA tiene pocos cuartos. Si le das una palabra más larga que el número de cuartos, a la fuerza tiene que pasar dos veces por el mismo cuarto: dio una vuelta. Y si dio una vuelta, puede darla otra vez… o ninguna. La palabra con la vuelta repetida (o quitada) también llega al final. Si repetir el trozo te saca del lenguaje, el lenguaje no puede ser regular. La idea clave (Sipser, p. 77) Si A es regular, existe un número p tal que toda cadena s de A con s ≥ p se divide en s = xyz con: xyⁱz está en A para todo i ≥ 0, y > 0, xy ≤ p. Es un juego contra un adversario Turno Quién Qué elige --------- 1 adversario la longitud p 2 tú una cadena s del lenguaje de longitud ≥ p 3 adversario la división xyz (cumpliendo las reglas) 4 tú un i para bombear Ganas si xyⁱz no está en el lenguaje. Prueba de que 0ⁿ1ⁿ no es regular Supongamos que es regular, con longitud de bombeo p. Elijo s = 0ᵖ1ᵖ. Como xy ≤ p, y solo tiene ceros. Bombeo con i = 2: xyyz tiene más ceros que unos. Esa cadena no está en el lenguaje: contradicción. Minijuego: Pump Duel (próximamente) Pump Duel - Nivel 1: 0ⁿ1ⁿ. - Nivel 2: cadenas con igual número de 0 y 1, donde elegir mal la cadena te hace perder. - Nivel 3: un lenguaje regular disfrazado. No puedes ganar y debes reconocerlo. Ponte a prueba En el juego del lema, ¿quién elige la división xyz? Tú El adversario Nadie, es fija Tu prueba debe funcionar para cualquier división válida. ¿Por qué y solo tiene ceros en la prueba de 0ᵖ1ᵖ? Porque xy ≤ p y los primeros p símbolos son ceros Porque y siempre es el primer símbolo Porque y > 0 La condición 3 obliga a que y esté dentro de los primeros p símbolos. Un lenguaje cumple el lema de bombeo. ¿Es regular seguro? Sí No necesariamente El lema es una condición necesaria, no suficiente. Repasa con tarjetas ¿Para qué sirve el lema de bombeo? Para demostrar que un lenguaje no es regular. Las 3 condiciones xyⁱz ∈ A para todo i ≥ 0; y > 0; xy ≤ p. ¿Por qué existe y? Una cadena más larga que los estados obliga a repetir un estado (principio del palomar). ¿Quién elige p y la división? El adversario. Tú eliges s e i. Reto final El lema es una condición necesaria, no suficiente: hay lenguajes no regulares que lo cumplen. Explica con tus palabras por qué \"pasar el test\" no garantiza ser regular.",
    "langs": [
     "es"
@@ -814,6 +913,14 @@
    "requires": [],
    "draft": false,
    "minutes": 2,
+   "games": [
+    {
+     "heading": "Minijuego: Velvet Rope (próximamente)",
+     "name": "Velvet Rope",
+     "block": null,
+     "n": 0
+    }
+   ],
    "text": "Explicado como a un niño Imagina que tienes una caja con solo dos fichas: 0 y 1. Con ellas puedes formar \"palabras\": 0, 1, 01, 110… e incluso la palabra vacía, la que no tiene ninguna ficha. Ahora eres quien cuida una puerta. Tú decides qué palabras pueden pasar. La lista de las que pasan es un lenguaje. Un lenguaje no es un idioma con gramática: es solo un conjunto de cadenas. La idea clave (Sipser, p. 13) Un alfabeto Σ es un conjunto finito de símbolos. Ejemplo: Σ = {0, 1}. Una cadena es una secuencia finita de símbolos del alfabeto. La cadena vacía se escribe ε. Σ es el conjunto de todas las cadenas posibles sobre Σ (infinito). Un lenguaje es cualquier subconjunto de Σ. Lenguaje Qué contiene ¿Cuántas cadenas? --------- ∅ nada 0 {ε} solo la cadena vacía 1 Σ todas las cadenas infinitas ∅ y {ε} no son lo mismo. Una caja vacía no es igual a una caja que contiene un papel en blanco. Recorrer Σ en orden (shortlex) Para listar Σ sin perdernos, ordenamos primero por longitud y luego alfabéticamente: ε, 0, 1, 00, 01, 10, 11, 000, 001, … Si ordenáramos solo alfabéticamente nunca saldríamos de 0, 00, 000, 0000… y jamás llegaríamos al 1. Ordena en shortlex (Σ = {0, 1}) ε 0 1 00 01 10 11 000 Minijuego: Velvet Rope (próximamente) Velvet Rope Eres quien cuida la puerta y debes adivinar la regla secreta. Puedes preguntar por cadenas, pero cada pregunta cuesta puntos. - Nivel 1: reglas de longitud o prefijo. - Nivel 2: reglas de conteo, como «número par de 0». - Nivel 3: reglas compuestas, como «contiene 01 y termina en 1». Ponte a prueba ¿Cuál de estos lenguajes contiene exactamente una cadena? ∅ {ε} Σ {ε} tiene un elemento: la cadena vacía. ∅ no tiene ninguno. En orden shortlex, ¿qué va justo después de 1? 10 00 11 Primero se terminan todas las cadenas de longitud 1; después empiezan las de longitud 2, y 00 es la primera. ¿Un alfabeto puede ser infinito? Sí, si tiene números No, siempre es finito Solo si incluye ε Por definición un alfabeto es un conjunto finito de símbolos. Lo infinito es Σ. Repasa con tarjetas ¿Qué es un alfabeto? Un conjunto finito de símbolos, como {0, 1}. ¿Qué es ε? La cadena vacía: longitud 0. ¿Qué es un lenguaje? Cualquier subconjunto de Σ. ¿∅ y {ε} son iguales? No: ∅ no tiene cadenas, {ε} tiene una (la vacía). ¿Qué es el orden shortlex? Primero por longitud y, a igual longitud, alfabético. Reto final ¿Cuántas cadenas de longitud n hay sobre un alfabeto de k símbolos? Explícalo como si se lo contaras a alguien que nunca ha visto un exponente. (Respuesta: kⁿ, porque en cada una de las n posiciones eliges entre k fichas.)",
    "langs": [
     "es"
@@ -843,6 +950,14 @@
    ],
    "draft": false,
    "minutes": 2,
+   "games": [
+    {
+     "heading": "Minijuego: Reused Key (próximamente)",
+     "name": "Reused Key",
+     "block": null,
+     "n": 0
+    }
+   ],
    "text": "Explicado como a un niño Tienes un mensaje y una tira de ruido aleatorio del mismo tamaño. Los mezclas con XOR: donde el ruido tiene un 1, volteas el bit; donde tiene un 0, lo dejas igual. Lo que sale parece ruido puro. Quien tenga la misma tira lo vuelve a mezclar y recupera el mensaje, porque voltear dos veces deja todo como estaba. Si la tira es aleatoria, secreta, tan larga como el mensaje y se usa una sola vez, el cifrado es perfecto. La idea clave (Sipser, p. 433) Cifrar: c = m ⊕ k. Descifrar: m = c ⊕ k (porque k ⊕ k = 0). m 1 0 1 1 0 ------------------ k 0 1 1 0 1 c = m ⊕ k 1 1 0 1 1 Nunca reutilices la clave. Si cifras dos mensajes con la misma k: c₁ ⊕ c₂ = (m₁ ⊕ k) ⊕ (m₂ ⊕ k) = m₁ ⊕ m₂. La clave desaparece y queda la mezcla de los dos mensajes, que se puede atacar. Las claves cortas son rompibles en principio por fuerza bruta, aunque en la práctica sean seguras si el espacio de claves es enorme. Descifra el primer bit Tengo c = 1 y k = 0. Calculo c ⊕ k. 1 ⊕ 0 = 1. El bit original era m = 1. Minijuego: Reused Key (próximamente) Reused Key Como analista, recupera dos mensajes ficticios cifrados con la misma clave. - Nivel 1: XOR a mano con 8 bits. - Nivel 2: un mensaje conocido revela la clave y el otro. - Nivel 3: «crib dragging»: desliza palabras comunes sobre m₁ ⊕ m₂ hasta que aparezca texto legible. Ponte a prueba ¿Cuánto es 1 ⊕ 1? 0 1 2 XOR da 1 solo si los bits son distintos. ¿Qué obtienes al hacer XOR de dos cifrados con la misma clave? La clave El XOR de los dos mensajes Nada útil La clave se cancela: c₁ ⊕ c₂ = m₁ ⊕ m₂. Si conoces m₁ y tienes c₁, ¿cómo obtienes la clave? k = m₁ ⊕ c₁ k = c₁ ⊕ c₁ No se puede Por eso un mensaje conocido revela la clave entera. Repasa con tarjetas ¿Cómo se cifra con la libreta de un solo uso? c = m ⊕ k Las 4 condiciones de la clave Aleatoria, secreta, tan larga como el mensaje y usada una sola vez. ¿Por qué no reutilizar la clave? Porque c₁ ⊕ c₂ = m₁ ⊕ m₂ y la clave desaparece. ¿Qué es crib dragging? Probar palabras probables sobre m₁ ⊕ m₂ hasta que salga texto legible. Reto final ¿Por qué Math.random no sirve para generar claves y hay que usar crypto.getRandomValues? Explica qué significa que un número sea \"predecible\".",
    "langs": [
     "es"
@@ -870,6 +985,14 @@
    ],
    "draft": false,
    "minutes": 2,
+   "games": [
+    {
+     "heading": "Minijuego: Light the Server (próximamente)",
+     "name": "Light the Server",
+     "block": null,
+     "n": 0
+    }
+   ],
    "text": "Explicado como a un niño Piensa en dos interruptores, P y Q, conectados a una bombilla. AND: la bombilla se enciende solo si los dos están encendidos. OR: se enciende si al menos uno está encendido. NOT: invierte: encendido ↔ apagado. XOR: se enciende si están distintos. Una tabla de verdad es probar todas las combinaciones de interruptores y apuntar qué hace la bombilla. La idea clave (Sipser, p. 14) P Q P AND Q P OR Q P XOR Q P → Q ------------------ 0 0 0 0 0 1 0 1 0 1 1 1 1 0 0 1 1 0 1 1 1 1 0 1 Leyes de De Morgan: NOT (P AND Q) = (NOT P) OR (NOT Q) y NOT (P OR Q) = (NOT P) AND (NOT Q). La implicación P → Q solo es falsa cuando P es verdadero y Q es falso. \"Si llueve, llevo paraguas\" no se rompe en un día soleado. Para comprobar que dos expresiones son equivalentes, basta revisar las 2ⁿ filas de su tabla de verdad (con n variables). Minijuego: Light the Server (próximamente) Light the Server Coloca compuertas para encender un servidor con un número limitado de piezas. - Nivel 1: construir XOR con AND, OR y NOT. - Nivel 2: construir todo usando solo NAND (completitud funcional). - Nivel 3: un sumador de un bit (half adder). Ponte a prueba ¿Cuándo es falsa P → Q? Cuando P es falso Cuando P es verdadero y Q es falso Cuando los dos son falsos Es la única fila donde se rompe la promesa \"si P, entonces Q\". NOT (P OR Q) es equivalente a… (NOT P) OR (NOT Q) (NOT P) AND (NOT Q) P AND Q Ley de De Morgan: al meter el NOT, el OR se convierte en AND. ¿Cuántas filas tiene la tabla de verdad con 3 variables? 3 6 8 2³ = 8 combinaciones. Repasa con tarjetas ¿Qué hace XOR? Es verdadero cuando las entradas son distintas. Ley de De Morgan (AND) NOT (P AND Q) = (NOT P) OR (NOT Q) ¿Qué es completitud funcional? Poder construir cualquier función booleana con un solo tipo de compuerta, como NAND. ¿Cuántas filas tiene una tabla con n variables? 2ⁿ Reto final ¿Cuántas funciones booleanas distintas de n variables existen? Pista: una función es una forma de rellenar la última columna de la tabla. (Respuesta: 2 elevado a 2ⁿ.)",
    "langs": [
     "es"
@@ -898,6 +1021,14 @@
    ],
    "draft": false,
    "minutes": 2,
+   "games": [
+    {
+     "heading": "Minijuego: Tape Robot (próximamente)",
+     "name": "Tape Robot",
+     "block": null,
+     "n": 0
+    }
+   ],
    "text": "Explicado como a un niño Un robot camina sobre una cinta de papel infinita, dividida en casillas. En cada paso: Lee la casilla donde está. Según su estado y lo que leyó, escribe algo, se mueve a la izquierda o a la derecha y cambia de estado. Puede leer, borrar, volver atrás… A diferencia del DFA, puede releer y reescribir. Una máquina de Turing puede aceptar, rechazar… o no detenerse nunca. La idea clave (Sipser, p. 165) Una máquina de Turing es una 7-tupla: estados, alfabeto de entrada, alfabeto de la cinta (con el blanco), transiciones, estado inicial, estado de aceptación y estado de rechazo. Concepto Significado ------ Reconocer un lenguaje acepta lo que pertenece; con lo demás puede rechazar o ciclar Decidir un lenguaje acepta lo que pertenece y rechaza lo demás: siempre se detiene Actividad: sumar 1 a un binario Máquina que suma 1 (el cabezal empieza en el último bit) Si leo 1: escribo 0 y me muevo a la izquierda (llevo 1). Si leo 0: escribo 1 y acepto. Si leo blanco (me pasé del inicio): escribo 1 y acepto. Prueba con 1011 (= 11): 1011 → 1010 → 1000 → 1100 = 12. ✔ Minijuego: Tape Robot (próximamente) Tape Robot Programa un robot con el menor número de estados posible. - Nivel 1: invertir todos los bits. - Nivel 2: sumar 1 a un número binario. - Nivel 3: decidir 0ⁿ1ⁿ tachando símbolos en pares. - Extra: el «castor afanoso» de 2 estados, que escribe el máximo de unos y se detiene. Ponte a prueba ¿Qué puede hacer una máquina de Turing que un DFA no? Escribir en la cinta y moverse en ambos sentidos Leer símbolos Tener estados de aceptación Releer y reescribir es lo que le da su poder. ¿Cuál es la diferencia entre reconocer y decidir? Ninguna Decidir exige que la máquina siempre se detenga Reconocer exige que la máquina siempre se detenga Un reconocedor puede ciclar para siempre con las cadenas que no pertenecen. ¿Cuántos resultados posibles tiene una ejecución? 2: aceptar o rechazar 3: aceptar, rechazar o ciclar Ciclar (no detenerse nunca) es el tercer resultado. Repasa con tarjetas ¿Qué es una máquina de Turing? Un autómata con cinta infinita que puede leer, escribir y moverse en ambos sentidos. Reconocer Aceptar exactamente las cadenas del lenguaje (puede ciclar con las demás). Decidir Reconocer y además detenerse siempre. ¿Qué es el castor afanoso? La máquina de n estados que escribe más unos antes de detenerse. Reto final En un simulador ponemos un límite de pasos para que la página no se congele. Pero ese límite no detecta todos los ciclos infinitos. ¿Por qué no se puede hacer mejor? Lo verás en El programa que no puede existir.",
    "langs": [
     "es"
@@ -926,6 +1057,14 @@
    ],
    "draft": false,
    "minutes": 2,
+   "games": [
+    {
+     "heading": "Minijuego: State Explosion",
+     "name": "State Explosion",
+     "block": "state-explosion",
+     "n": 3
+    }
+   ],
    "text": "Explicado como a un niño En la entrada anterior seguíamos a los clones apuntando en qué cuartos había alguno: {s, a}, {s, b}… ¿Y si cada una de esas listas fuera un cuarto de una casa nueva? Entonces solo hay un camino posible: ¡la casa nueva es un DFA! Un estado del DFA = un conjunto de estados del NFA. La idea clave (Sipser, p. 54) La construcción de subconjuntos: Pasos de la construcción El estado inicial del DFA es el cierre ε del inicial del NFA. Toma un estado pendiente (un conjunto S). Para cada símbolo, calcula a qué estados llega cualquier elemento de S. Aplica el cierre ε a ese resultado: es un nuevo estado del DFA. Si ese conjunto es nuevo, añádelo a pendientes. Repite hasta que no queden pendientes. Los estados finales del DFA son los conjuntos que contienen algún final del NFA. Con k estados en el NFA puede haber hasta 2ᵏ subconjuntos, pero solo hace falta generar los alcanzables. Muchas veces son pocos. Actividad: la construcción, paso a paso El NFA de «contiene 101» de la entrada anterior, a la izquierda, y su DFA creciendo a la derecha. Cada paso es una fila de la tabla: un subconjunto, un símbolo y el subconjunto al que llega. Fíjate en que solo aparecen los estados alcanzables. modo: subconjuntos tipo: nfa alfabeto: 0 1 inicio: s finales: f s 0 s s 1 s a a 0 b b 1 f f 0 f f 1 f Minijuego: State Explosion Predice subconjuntos, cuenta estados y enfréntate al jefe final. Ponte a prueba Un NFA tiene 5 estados. ¿Cuántos estados puede tener, como máximo, su DFA? 5 25 32 Hay 2⁵ = 32 subconjuntos posibles. ¿Cuáles son los estados finales del DFA construido? Solo el conjunto con todos los estados finales Los conjuntos que contienen al menos un estado final del NFA El conjunto vacío Si algún clon está en un final, el NFA aceptaría. ¿Por qué se generan solo los subconjuntos alcanzables? Porque los demás nunca se visitan y no cambian el lenguaje Porque los otros son siempre vacíos Porque lo exige la definición de DFA Un estado al que no se puede llegar no afecta a ninguna cadena. Repasa con tarjetas Construcción de subconjuntos Convertir un NFA en DFA usando conjuntos de estados como estados. Máximo de estados del DFA 2ᵏ si el NFA tiene k estados. ¿NFA y DFA reconocen los mismos lenguajes? Sí: los lenguajes regulares. ¿Cómo se guarda un subconjunto en código? Como máscara de bits (un entero). Reto final ¿Por qué la explosión es inevitable en el jefe final? Pista: para saber si el n-ésimo símbolo desde el final es 1, el DFA debe recordar los últimos n símbolos, y hay 2ⁿ posibilidades.",
    "langs": [
     "es"
@@ -954,6 +1093,14 @@
    ],
    "draft": false,
    "minutes": 2,
+   "games": [
+    {
+     "heading": "Minijuego: Clone Maze",
+     "name": "Clone Maze",
+     "block": "clone-maze",
+     "n": 3
+    }
+   ],
    "text": "Explicado como a un niño Estás en un laberinto y llegas a una bifurcación. En vez de elegir, te clonas: un clon va por cada lado. Si un clon llega a un callejón sin salida, desaparece. Al final, si algún clon está en la meta, ganas. Un NFA acepta si al menos un camino termina en un estado final. La idea clave (Sipser, p. 47) Un NFA (autómata finito no determinista) puede tener, para un estado y un símbolo: varios estados siguientes, ninguno (el clon muere), o transiciones ε, que se toman sin leer nada. Para simularlo, sigues el conjunto de estados activos después de cada símbolo. El cierre ε de un conjunto añade todos los estados alcanzables solo con flechas ε. No hay magia ni adivinación: una computadora real puede simular un NFA siguiendo el conjunto de estados activos. Actividad: sigue a los clones NFA para \"contiene 101\": el estado s se queda leyendo cualquier cosa, pero con un 1 también puede saltar a a; de a con 0 a b; de b con 1 a f, que acepta todo lo que siga. Pulsa recorrer y mira cómo se encienden varios estados a la vez: cada estado encendido es un clon vivo. cadena: 1101 tipo: nfa alfabeto: 0 1 inicio: s finales: f s 0 s s 1 s a a 0 b b 1 f f 0 f f 1 f Estados activos al leer 1101 Inicio: {s} Leo 1: {s, a} Leo 1: {s, a} Leo 0: {s, b} Leo 1: {s, a, f} → algún clon llegó: acepto Minijuego: Clone Maze Tras cada símbolo decides qué clones sobreviven. En el nivel 2 aparecen las flechas ε, y en el 3 diseñas tu propio NFA. Ponte a prueba ¿Cuándo acepta un NFA? Si todos los caminos acaban en estado final Si al menos un camino acaba en estado final Si nunca se queda sin transiciones Basta con que un solo clon llegue a la meta. ¿Qué es una transición ε? Un salto que no consume ningún símbolo Un salto que lee la cadena vacía al final Una transición que siempre rechaza Es como una puerta que se cruza gratis, sin gastar letra. ¿Qué pasa con un clon que no tiene flecha para el símbolo leído? Se queda en su estado Desaparece Vuelve al inicio Sin transición, esa rama muere. Repasa con tarjetas ¿Qué es un NFA? Un autómata que puede tener varios, uno o ningún estado siguiente, y saltos ε. ¿Qué es el cierre ε? Todos los estados alcanzables usando solo flechas ε. ¿Cómo se simula un NFA? Llevando el conjunto de estados activos tras cada símbolo. Analogía Clones que se multiplican en cada bifurcación y mueren en los callejones. Reto final Si el NFA parece más poderoso, ¿por qué reconoce exactamente los mismos lenguajes que el DFA? Piénsalo antes de leer la siguiente entrada: De NFA a DFA.",
    "langs": [
     "es"
@@ -982,6 +1129,14 @@
    ],
    "draft": false,
    "minutes": 2,
+   "games": [
+    {
+     "heading": "Minijuego: Machine Fusion (próximamente)",
+     "name": "Machine Fusion",
+     "block": null,
+     "n": 0
+    }
+   ],
    "text": "Explicado como a un niño Tienes dos máquinas de juguete que funcionan. Si las combinas (pegas una detrás de otra, las pones en paralelo, haces que repitan…), ¿sigues teniendo una máquina que funciona? Para los lenguajes regulares la respuesta es sí. Eso significa que están cerrados bajo esas operaciones: nunca te sales del club. La idea clave (Sipser, p. 44) Operación Escritura Qué cadenas contiene --------- Unión A ∪ B las que están en A o en B Concatenación A ∘ B una de A seguida de una de B Estrella A cero o más cadenas de A pegadas Complemento Ā todas las que no están en A Intersección A ∩ B las que están en A y en B Ejemplo con A = {a, b} y B = {c}: A ∪ B = {a, b, c} A ∘ B = {ac, bc} B = {ε, c, cc, ccc, …} La construcción producto Para la intersección, corres las dos máquinas a la vez. Cada estado de la nueva máquina es un par (p, q): dónde está la primera y dónde está la segunda. δ((p, q), a) = (δ₁(p, a), δ₂(q, a)) Aceptas si las dos aceptan (intersección) o si al menos una acepta (unión). Minijuego: Machine Fusion (próximamente) Machine Fusion Une dos autómatas para pasar una batería de pruebas. - Nivel 1: unión con un NFA y transiciones ε. - Nivel 2: intersección con la construcción producto. - Nivel 3: complemento. La trampa: en un NFA, intercambiar estados finales no funciona (ejercicio 1.14b). Ponte a prueba Con A = {a, b} y B = {c}, ¿qué es A ∘ B? {a, b, c} {ac, bc} {abc} Concatenar es pegar una cadena de A seguida de una de B. ¿Qué cadena está SIEMPRE en A? ε a La más larga de A La estrella incluye pegar cero cadenas, que da la cadena vacía. Si el DFA 1 tiene 3 estados y el DFA 2 tiene 4, ¿cuántos tiene el producto? 7 12 81 Un estado por cada par: 3 × 4 = 12. Repasa con tarjetas ¿Qué significa \"cerrado bajo una operación\"? Aplicarla a lenguajes regulares siempre da otro lenguaje regular. ¿Cómo complementas un DFA? Intercambias estados de aceptación y de rechazo. ¿Por qué no funciona eso en un NFA? Porque un NFA acepta si algún camino acepta; invertir no niega \"algún\". Construcción producto Simular dos DFA a la vez con estados (p, q). Reto final ¿Cuántos estados tiene la máquina producto? (Q₁ × Q₂) Explica por qué no basta con Q₁ + Q₂.",
    "langs": [
     "es"
@@ -1010,6 +1165,14 @@
    ],
    "draft": false,
    "minutes": 2,
+   "games": [
+    {
+     "heading": "Minijuego: Find or Check (próximamente)",
+     "name": "Find or Check",
+     "block": null,
+     "n": 0
+    }
+   ],
    "text": "Explicado como a un niño Te dan un rompecabezas de mil piezas ya armado y te preguntan: \"¿está bien?\". Lo miras y en un momento dices que sí. Ahora te dan las mil piezas sueltas. Armarlo te lleva horas. Verificar una solución es fácil. Encontrarla puede ser muy difícil. ¿Lo es siempre? Esa es la pregunta P contra NP. La idea clave (Sipser, p. 292) Clase Qué agrupa ------ P problemas que se resuelven en tiempo polinomial NP problemas cuya solución se verifica en tiempo polinomial, con un certificado Todo problema de P está en NP. La gran pregunta: ¿P = NP? Nadie lo sabe. SUBSET-SUM: dados unos números y un objetivo, ¿algún subconjunto suma exactamente el objetivo? Verificar: te dan el subconjunto y lo sumas. Rápido. Encontrar: con n números hay 2ⁿ subconjuntos. Con 30 números, más de mil millones. SUBSET-SUM es NP-completo: si alguien lo resolviera rápido, todos los problemas de NP se resolverían rápido. Actividad: encuentra el subconjunto Números: 3, 34, 4, 12, 5, 2. Objetivo: 9. ¿Qué subconjunto suma 9? 3 + 4 4 + 5 34 − 25 4 + 5 = 9. Verificarlo es una suma; encontrarlo era probar combinaciones. Minijuego: Find or Check (próximamente) Find or Check Un jugador busca y otro verifica. - Nivel 1: 6 números. - Nivel 2: 15 números, donde la búsqueda exhaustiva ya revisa 2¹⁵ subconjuntos. - Nivel 3: 30 números; la verificación sigue siendo instantánea. Que buscar te cueste mucho más que verificar no demuestra que P ≠ NP. Solo ilustra por qué la gente lo sospecha. Ponte a prueba ¿Qué significa que un problema esté en NP? Que no se puede resolver Que una solución propuesta se puede verificar en tiempo polinomial Que tarda tiempo exponencial NP es \"verificable rápido\", no \"imposible\". ¿Cuántos subconjuntos tiene un conjunto de 10 números? 10 100 1 024 2¹⁰ = 1 024. ¿Qué pasaría si se encontrara un algoritmo polinomial para SUBSET-SUM? P = NP Nada importante SUBSET-SUM dejaría de estar en NP Es NP-completo: resolverlo rápido resolvería todo NP rápido. Repasa con tarjetas P Problemas que se resuelven en tiempo polinomial. NP Problemas cuya solución se verifica en tiempo polinomial. NP-completo Los más difíciles de NP: si uno está en P, todos lo están. SUBSET-SUM ¿Algún subconjunto suma exactamente el objetivo? Reto final Si P = NP, ¿qué pasaría con la criptografía? (Sipser lo discute en la sección 10.6.) Piensa en qué es \"verificar\" una contraseña y qué es \"encontrarla\".",
    "langs": [
     "es"
@@ -1038,6 +1201,14 @@
    ],
    "draft": false,
    "minutes": 2,
+   "games": [
+    {
+     "heading": "Minijuego: Beat the Oracle (próximamente)",
+     "name": "Beat the Oracle",
+     "block": null,
+     "n": 0
+    }
+   ],
    "text": "Explicado como a un niño Un adivino dice que puede predecir todo lo que vas a hacer. Tú decides: \"Voy a preguntarle qué haré… y haré lo contrario\". Si dice \"levantarás la mano\", no la levantas. Si dice \"no la levantarás\", la levantas. El adivino siempre se equivoca contigo. Entonces no era un adivino perfecto. La idea clave (Sipser, p. 207) ATM es el problema: dada una máquina M y una cadena w, ¿M acepta w? Es reconocible: simula M sobre w y, si acepta, acepta. No es decidible: ningún programa puede responder siempre y detenerse. La prueba por contradicción Supongamos que existe H, que decide ATM: H(⟨M, w⟩) dice si M acepta w, y siempre se detiene. Construimos D: con entrada ⟨M⟩, pregunta a H si M acepta ⟨M⟩. D hace lo contrario: si H dice \"acepta\", D rechaza; si H dice \"rechaza\", D acepta. Ahora ejecutamos D sobre su propia descripción ⟨D⟩. D acepta ⟨D⟩ si y solo si D no acepta ⟨D⟩: contradicción. Por tanto H no existe. Es diagonalización disfrazada: D se diferencia de cada máquina justo en su propia descripción. Minijuego: Beat the Oracle (próximamente) Beat the Oracle El oráculo predice si un programa aceptará; arma uno que haga lo contrario. - Nivel 1: el oráculo solo mira la longitud del código. - Nivel 2: el oráculo simula unos cuantos pasos. - Nivel 3: el oráculo «perfecto», contra el cual la construcción de D siempre gana. Ponte a prueba ¿ATM es reconocible? Sí: basta simular M sobre w No Si M acepta, la simulación lo detecta. El problema son los casos en que M cicla. ¿Qué hace D con la respuesta de H? La copia Hace lo contrario La ignora D está diseñada para contradecir la predicción. ¿Qué técnica de prueba usa este resultado? Inducción Contradicción (con autorreferencia) Construcción Suponemos que H existe y llegamos a un absurdo. Repasa con tarjetas ¿Qué es ATM? El problema de saber si una máquina M acepta una cadena w. ¿ATM es decidible? No. Es reconocible, pero no decidible. ¿Qué hace la máquina D? Pregunta a H sobre sí misma y hace lo contrario. ¿Qué relación tiene con la diagonalización? D se diferencia de cada máquina en su propia descripción. Reto final En 1987 Fred Cohen probó que no existe un detector perfecto de virus. Relaciónalo con esta entrada y con el teorema de Rice (problema 5.28). ¿Por qué los antivirus siguen existiendo, entonces?",
    "langs": [
     "es"
@@ -1066,6 +1237,14 @@
    ],
    "draft": false,
    "minutes": 2,
+   "games": [
+    {
+     "heading": "Minijuego: Is It an Algorithm? (próximamente)",
+     "name": "Is It an Algorithm?",
+     "block": null,
+     "n": 0
+    }
+   ],
    "text": "Explicado como a un niño Un algoritmo es una receta tan clara que una máquina podría seguirla: sin adivinar, sin \"al gusto\", y que termina. \"Bate hasta que esté esponjoso\" no es un algoritmo (¿cuánto es esponjoso?). \"Bate 200 veces\" sí. La idea clave (Sipser, p. 182) La tesis de Church–Turing: la noción intuitiva de algoritmo coincide con lo que calcula una máquina de Turing. Las variantes (varias cintas, no deterministas) no calculan nada nuevo: solo pueden ir más rápido. Para describir máquinas en alto nivel se usa la notación ⟨M⟩, que codifica cualquier objeto (un grafo, una máquina…) como una cadena. Una línea de tiempo Ordena la historia 1900: Hilbert propone su décimo problema: ¿hay un procedimiento para saber si un polinomio tiene raíces enteras? 1936: Church y Turing dan definiciones formales de algoritmo. 1970: Matiyasevich prueba que el décimo problema no tiene solución algorítmica. La tesis no es un teorema: relaciona una idea intuitiva (\"algoritmo\") con una definición formal. No se puede demostrar, solo poner a prueba. Minijuego: Is It an Algorithm? (próximamente) Is It an Algorithm? Clasifica instrucciones según sean precisas, mecánicas y siempre terminen. - Nivel 1: recetas de cocina y direcciones. - Nivel 2: ciclos que a veces no terminan. - Nivel 3: el décimo problema de Hilbert. Ponte a prueba ¿Es un algoritmo \"camina hacia el norte hasta encontrar una cafetería\"? Sí, siempre No, porque puede no terminar nunca Solo si hay cafeterías Un algoritmo debe terminar siempre; aquí podrías caminar para siempre. Una máquina de Turing con 3 cintas… calcula más funciones que una de una cinta calcula lo mismo, aunque puede ser más rápida no se puede simular Las variantes son equivalentes en poder; difieren en velocidad. ¿Por qué la tesis de Church–Turing no es un teorema? Porque relaciona una idea intuitiva con una definición formal Porque es falsa Porque nadie la ha intentado demostrar No se puede demostrar formalmente algo sobre una noción que no es formal. Repasa con tarjetas Tesis de Church–Turing Algoritmo (intuitivo) = máquina de Turing (formal). ¿Qué significa ⟨M⟩? La codificación de un objeto M como cadena. Décimo problema de Hilbert ¿Un polinomio tiene raíces enteras? No es decidible (Matiyasevich, 1970). Tres requisitos de un algoritmo Preciso, mecánico y que siempre termine. Reto final ¿Por qué la tesis no se puede demostrar formalmente? Explícalo con un ejemplo de algo intuitivo que tampoco se puede \"demostrar\".",
    "langs": [
     "es"
@@ -1090,6 +1269,7 @@
    "requires": [],
    "draft": true,
    "minutes": 1,
+   "games": [],
    "text": "",
    "langs": [
     "es"
@@ -1116,6 +1296,7 @@
    ],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "Esta es la herramienta que uso para escribir cada entrada del blog. Se guarda sola mientras escribes, y al final puedes exportarla como archivo .md para ponerla en content/es/posts/. concepto: El archivo exportado ya trae el front matter (título, fecha, sección, tags…). Solo muévelo a content/es/posts/ y ejecuta node scripts/build-index.mjs.",
    "langs": [
     "es",
@@ -1144,6 +1325,7 @@
    ],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "This is the tool I use to write every post on the blog. It saves itself while you write, and at the end you can export it as a .md file to put in content/en/posts/. concepto: The exported file already has the front matter (title, date, section, tags…). Just move it to content/en/posts/ and run node scripts/build-index.mjs.",
    "langs": [
     "es",
@@ -1172,6 +1354,7 @@
    ],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "Das ist das Werkzeug, mit dem ich jeden Beitrag im Blog schreibe. Es speichert sich beim Schreiben von selbst, und am Ende kannst du es als .md-Datei exportieren und in content/de/posts/ ablegen. concepto: Die exportierte Datei hat schon das Front Matter (Titel, Datum, Bereich, Tags…). Verschiebe sie einfach nach content/de/posts/ und führe node scripts/build-index.mjs aus.",
    "langs": [
     "es",
@@ -1200,6 +1383,7 @@
    "requires": [],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "Explicado como a un niño Escribe aquí tu explicación sencilla. Usa subrayado para lo importante. Mis lagunas ¿Dónde te trabaste? Juegos (opcional) pregunta respuesta Pregunta respuesta correcta respuesta incorrecta explicación",
    "langs": [
     "es"
@@ -1224,6 +1408,7 @@
    "requires": [],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "La idea Una página sencilla: una portada con buscador, filtros por sección y tarjetas, y una página por entrada. Dos temas, pastel y alto contraste, y la interfaz en inglés, español y alemán. Cómo funciona Pieza Archivo --- --- Colores y fuentes assets/css/tokens.css Portada: búsqueda, filtros y tarjetas assets/js/home.js Markdown → página assets/js/markdown.js Juegos assets/js/games.js Subrayados assets/js/highlight.js Índice de entradas scripts/build-index.mjs Cada entrada es un .md en content/es/posts/ con front matter: - title: Mi entrada section: cs date: 2026-11-15 tags: [python, feynman] summary: Una frase que la resume. emoji: 🌸 - Aquí va el contenido ✿ Después se ejecuta node scripts/build-index.mjs para regenerar el índice que usan la portada y el buscador. Por seguridad, la página no carga scripts de otros sitios: el Markdown se convierte a HTML con un intérprete propio que nunca usa innerHTML.",
    "langs": [
     "es",
@@ -1250,6 +1435,7 @@
    "requires": [],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "The idea A simple site: a home page with search, section filters and cards, and one page per post. Two themes, pastel and high contrast, and the interface in English, Spanish and German. How it works Piece File --- --- Colors and fonts assets/css/tokens.css Home: search, filters and cards assets/js/home.js Markdown → page assets/js/markdown.js Games assets/js/games.js Highlights assets/js/highlight.js Post index scripts/build-index.mjs Every post is a .md file in content/<language>/posts/ with front matter: - title: My post section: cs date: 2026-11-15 tags: [python, feynman] summary: One sentence that sums it up. emoji: 🌸 - The content goes here ✿ Then node scripts/build-index.mjs rebuilds the index used by the home page and the search. For security, the site doesn't load scripts from other sites: Markdown is turned into HTML by its own parser, which never uses innerHTML.",
    "langs": [
     "es",
@@ -1276,6 +1462,7 @@
    "requires": [],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "Die Idee Eine einfache Seite: eine Startseite mit Suche, Bereichsfiltern und Karten, und eine Seite pro Beitrag. Zwei Designs, Pastell und hoher Kontrast, und die Oberfläche auf Englisch, Spanisch und Deutsch. Wie es funktioniert Teil Datei --- --- Farben und Schriften assets/css/tokens.css Startseite: Suche, Filter und Karten assets/js/home.js Markdown → Seite assets/js/markdown.js Spiele assets/js/games.js Markierungen assets/js/highlight.js Beitragsindex scripts/build-index.mjs Jeder Beitrag ist eine .md-Datei in content/<sprache>/posts/ mit Front Matter: - title: Mein Beitrag section: cs date: 2026-11-15 tags: [python, feynman] summary: Ein Satz, der ihn zusammenfasst. emoji: 🌸 - Hier kommt der Inhalt ✿ Danach baut node scripts/build-index.mjs den Index neu, den die Startseite und die Suche verwenden. Aus Sicherheitsgründen lädt die Seite keine Skripte von anderen Seiten: Markdown wird von einem eigenen Parser in HTML umgewandelt, der nie innerHTML benutzt.",
    "langs": [
     "es",
@@ -1304,6 +1491,7 @@
    ],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "Cada estructura de datos se parece a algo que ya conoces. Repásalas con tarjetas ✦ Pila (stack) Una torre de platos 🍽 Cola (queue) La fila del helado 🍦 Árbol Un árbol genealógico 🌳 Grafo Un mapa de metro 🚇 Diccionario Una agenda de contactos 📒 Array Una caja de huevos 🥚 ¿Por qué esas analogías? Pila: solo puedes coger el plato de arriba → último en entrar, primero en salir. Cola: el primero que llegó es el primero que se va → primero en entrar, primero en salir. Array: cada huevo tiene su hueco numerado.",
    "langs": [
     "es",
@@ -1332,6 +1520,7 @@
    ],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "Every data structure looks like something you already know. Review them with cards ✦ Stack A tower of plates 🍽 Queue The line at the ice cream shop 🍦 Tree A family tree 🌳 Graph A subway map 🚇 Dictionary A contact book 📒 Array An egg carton 🥚 Why those analogies? Stack: you can only take the plate on top → last in, first out. Queue: the first one who arrived is the first one to leave → first in, first out. Array: every egg has its own numbered slot.",
    "langs": [
     "es",
@@ -1360,6 +1549,7 @@
    ],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "Jede Datenstruktur ähnelt etwas, das du schon kennst. Wiederhole sie mit Karteikarten ✦ Stapel (Stack) Ein Tellerstapel 🍽 Warteschlange (Queue) Die Schlange vor der Eisdiele 🍦 Baum Ein Stammbaum 🌳 Graph Ein U-Bahn-Plan 🚇 Wörterbuch (Dictionary) Ein Adressbuch 📒 Array Ein Eierkarton 🥚 Warum diese Analogien? Stapel: Du kannst nur den obersten Teller nehmen → zuletzt rein, zuerst raus. Warteschlange: Wer zuerst kam, geht zuerst → zuerst rein, zuerst raus. Array: Jedes Ei hat seinen eigenen nummerierten Platz.",
    "langs": [
     "es",
@@ -1388,6 +1578,7 @@
    ],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "Cómo se juega Elige un concepto y explícalo como a un niño de 12 años. El detector revisa: frases demasiado largas palabras larguísimas jerga (en rosa) y palabras muy largas (en lila) si usas analogías (\"es como…\", \"imagina…\") ✿ concepto: ¿qué es un algoritmo? Las palabras \"obviamente\", \"simplemente\" o \"trivial\" restan puntos: casi siempre esconden una laguna.",
    "langs": [
     "es",
@@ -1416,6 +1607,7 @@
    ],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "How to play Pick a concept and explain it like to a 12-year-old. The detector checks: sentences that are too long very long words jargon (in pink) and very long words (in lilac) whether you use analogies (\"it's like…\", \"imagine…\") ✿ concepto: what is an algorithm? Words like \"obviously\", \"simply\" or \"trivial\" cost points: they almost always hide a gap.",
    "langs": [
     "es",
@@ -1444,6 +1636,7 @@
    ],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "So wird gespielt Wähle ein Konzept und erkläre es wie einem 12-jährigen Kind. Der Detektor prüft: zu lange Sätze sehr lange Wörter Fachjargon (in Rosa) und sehr lange Wörter (in Lila) ob du Analogien benutzt („das ist wie…“, „stell dir vor…“) ✿ concepto: Was ist ein Algorithmus? Wörter wie „offensichtlich“, „selbstverständlich“ oder „trivial“ kosten Punkte: Sie verstecken fast immer eine Lücke.",
    "langs": [
     "es",
@@ -1471,6 +1664,7 @@
    "requires": [],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "Esta semana intenté explicarle la recursión a una amiga y… me quedé en blanco a la mitad. Plot twist: no la entendía tanto como creía. Mi laguna: sabía escribir funciones recursivas, pero no sabía explicar por qué la respuesta \"baja\" de vuelta. Volví a estudiar, encontré la analogía de la escalera y ahora sí. La escribí en La recursión explicada con escaleras. Lo que aprendí Saber hacer ≠ saber explicar. Las pausas incómodas son pistas. Las analogías se quedan; las definiciones se olvidan.",
    "langs": [
     "es",
@@ -1498,6 +1692,7 @@
    "requires": [],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "This week I tried to explain recursion to a friend and… I went blank halfway through. Plot twist: I didn't understand it as well as I thought. My gap: I knew how to write recursive functions, but I couldn't explain why the answer \"comes back down\". I studied again, found the staircase analogy and now I get it. I wrote it up in Recursion explained with stairs. What I learned Knowing how to do ≠ knowing how to explain. Awkward pauses are clues. Analogies stick; definitions fade.",
    "langs": [
     "es",
@@ -1525,6 +1720,7 @@
    "requires": [],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "Diese Woche habe ich versucht, einer Freundin Rekursion zu erklären, und… mitten drin hatte ich ein Blackout. Plot Twist: Ich verstand sie nicht so gut, wie ich dachte. Meine Lücke: Ich konnte rekursive Funktionen schreiben, aber nicht erklären, warum die Antwort wieder „nach unten“ kommt. Ich habe noch einmal gelernt, die Treppen-Analogie gefunden, und jetzt klappt es. Ich habe sie in Rekursion erklärt mit Treppen aufgeschrieben. Was ich gelernt habe Etwas können ≠ etwas erklären können. Peinliche Pausen sind Hinweise. Analogien bleiben; Definitionen vergisst man.",
    "langs": [
     "es",
@@ -1554,6 +1750,7 @@
    ],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "Explicado como a un niño Quieres contar los escalones de una escalera muy larga. Haces trampa: cuentas uno y le dices a tu clon \"cuenta tú el resto\". Tu clon hace lo mismo… hasta que alguien llega arriba y dice \"aquí ya no quedan: cero\". Entonces cada clon suma su uno y la respuesta baja la escalera. Eso es la recursión: resolver un problema grande usando el mismo problema, pero más pequeño. def contar(escalones): if escalones 0: # caso base: ya no quedan return 0 return 1 + contar(escalones - 1) # uno + el resto Las dos reglas Un caso base que se resuelve sin ayuda (si no, los clones nunca paran). Un paso recursivo que hace el problema más pequeño. Si olvidas el caso base, la función se llama para siempre y Python se queja con RecursionError. Repasa con tarjetas ¿Qué es la recursión? Resolver un problema usando una versión más pequeña del mismo problema. ¿Qué es el caso base? El caso que se resuelve sin volver a llamar a la función. ¿Qué pasa sin caso base? La función se llama infinitamente → RecursionError. Analogía favorita Contar escalones pidiéndole a tu clon que cuente el resto. Ponte a prueba ¿Qué necesita SIEMPRE una función recursiva? Un caso base Un bucle for Una variable global Sin caso base, la función nunca deja de llamarse a sí misma. contar(3) devuelve… 1 3 0 1 + 1 + 1 + 0 = 3",
    "langs": [
     "es",
@@ -1583,6 +1780,7 @@
    ],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "Explained like to a kid You want to count the steps of a very long staircase. You cheat: you count one and tell your clone \"you count the rest\". Your clone does the same… until someone reaches the top and says \"there are none left here: zero\". Then every clone adds its one and the answer comes back down the stairs. That is recursion: solving a big problem using the same problem, only smaller. def count(steps): if steps 0: # base case: nothing left return 0 return 1 + count(steps - 1) # one + the rest The two rules A base case that is solved without help (otherwise the clones never stop). A recursive step that makes the problem smaller. If you forget the base case, the function calls itself forever and Python complains with RecursionError. Review with cards What is recursion? Solving a problem using a smaller version of the same problem. What is the base case? The case that is solved without calling the function again. What happens without a base case? The function calls itself forever → RecursionError. Favorite analogy Counting steps by asking your clone to count the rest. Test yourself What does a recursive function ALWAYS need? A base case A for loop A global variable Without a base case, the function never stops calling itself. count(3) returns… 1 3 0 1 + 1 + 1 + 0 = 3",
    "langs": [
     "es",
@@ -1612,6 +1810,7 @@
    ],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "Erklärt wie einem Kind Du willst die Stufen einer sehr langen Treppe zählen. Du schummelst: Du zählst eine und sagst zu deinem Klon „zähl du den Rest“. Dein Klon macht dasselbe… bis jemand oben ankommt und sagt: „hier ist keine mehr übrig: null“. Dann zählt jeder Klon seine eine Stufe dazu, und die Antwort wandert die Treppe hinunter. Das ist Rekursion: ein großes Problem lösen, indem man dasselbe Problem in klein löst. def zaehlen(stufen): if stufen 0: # Basisfall: keine Stufen mehr return 0 return 1 + zaehlen(stufen - 1) # eine + der Rest Die zwei Regeln Ein Basisfall, der ohne Hilfe gelöst wird (sonst hören die Klone nie auf). Ein rekursiver Schritt, der das Problem kleiner macht. Wenn du den Basisfall vergisst, ruft sich die Funktion für immer selbst auf und Python beschwert sich mit RecursionError. Wiederhole mit Karteikarten Was ist Rekursion? Ein Problem mit einer kleineren Version desselben Problems lösen. Was ist der Basisfall? Der Fall, der gelöst wird, ohne die Funktion erneut aufzurufen. Was passiert ohne Basisfall? Die Funktion ruft sich endlos auf → RecursionError. Lieblingsanalogie Stufen zählen, indem man seinen Klon den Rest zählen lässt. Teste dich Was braucht eine rekursive Funktion IMMER? Einen Basisfall Eine for-Schleife Eine globale Variable Ohne Basisfall hört die Funktion nie auf, sich selbst aufzurufen. zaehlen(3) gibt zurück… 1 3 0 1 + 1 + 1 + 0 = 3",
    "langs": [
     "es",
@@ -1640,6 +1839,7 @@
    ],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "Explicado como a un niño Una base de datos es una biblioteca muy ordenada: cada tabla es una estantería con un tema, cada fila es un libro, cada columna es un dato del libro (título, autora, año), y una consulta (SQL) es pedirle algo a la bibliotecaria. SELECT titulo FROM libros WHERE autora = 'Ada Lovelace'; Traducción: \"bibliotecaria, ¿me traes los títulos de los libros de Ada?\" Tabla Una estantería con libros del mismo tipo Fila Un libro Columna Un dato que tienen todos los libros (p. ej. el título) Consulta SQL Una petición a la bibliotecaria",
    "langs": [
     "es",
@@ -1668,6 +1868,7 @@
    ],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "Explained like to a kid A database is a very tidy library: each table is a shelf about one topic, each row is a book, each column is a piece of data about the book (title, author, year), and a query (SQL) is asking the librarian for something. SELECT title FROM books WHERE author = 'Ada Lovelace'; Translation: \"librarian, could you bring me the titles of Ada's books?\" Table A shelf of books of the same kind Row One book Column A piece of data every book has (e.g. the title) SQL query A request to the librarian",
    "langs": [
     "es",
@@ -1696,6 +1897,7 @@
    ],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "Erklärt wie einem Kind Eine Datenbank ist eine sehr ordentliche Bibliothek: jede Tabelle ist ein Regal zu einem Thema, jede Zeile ist ein Buch, jede Spalte ist eine Angabe zum Buch (Titel, Autorin, Jahr), und eine Abfrage (SQL) ist eine Bitte an die Bibliothekarin. SELECT titel FROM buecher WHERE autorin = 'Ada Lovelace'; Übersetzung: „Bibliothekarin, bringst du mir die Titel von Adas Büchern?“ Tabelle Ein Regal mit Büchern derselben Art Zeile Ein Buch Spalte Eine Angabe, die jedes Buch hat (z. B. der Titel) SQL-Abfrage Eine Bitte an die Bibliothekarin",
    "langs": [
     "es",
@@ -1724,6 +1926,7 @@
    ],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "La idea en una frase La derivada es lo que marca el velocímetro: qué tan rápido cambia algo en este instante. Si vas en coche, la posición cambia con el tiempo. El velocímetro no te dice dónde estás, sino qué tan rápido cambia tu posición. Eso es la derivada de la posición. ¿Y la fórmula? Mide cuánto cambias en un ratito muy, muy pequeño: velocidad ≈ (dónde estoy después − dónde estaba) / (tiempo que pasó) Cuando ese \"ratito\" se hace casi cero, obtienes la velocidad exacta del momento. Los matemáticos lo escriben así: f'(x) = lim (f(x+h) − f(x)) / h. Si la función… La derivada es… Analogía --- --- --- sube positiva acelerador baja negativa marcha atrás está plana cero coche parado Mi laguna: al principio no entendía por qué h tiende a cero. La analogía del velocímetro me lo resolvió: quiero la velocidad de ahora, no la media del viaje. Si una función está subiendo, su derivada es… positiva negativa cero La derivada de una función constante (f(x) = 5) es… 5 0 1 Un coche parado no cambia de posición: velocidad cero.",
    "langs": [
     "es",
@@ -1752,6 +1955,7 @@
    ],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "The idea in one sentence The derivative is what the speedometer shows: how fast something is changing at this very moment. When you're driving, your position changes over time. The speedometer doesn't tell you where you are, but how fast your position is changing. That's the derivative of position. And the formula? Measure how much you change over a very, very short moment: speed ≈ (where I am after − where I was) / (time that passed) When that \"short moment\" gets close to zero, you get the exact speed at that instant. Mathematicians write it like this: f'(x) = lim (f(x+h) − f(x)) / h. If the function… the derivative is… Analogy --- --- --- goes up positive gas pedal goes down negative reverse gear is flat zero parked car My gap: at first I didn't understand why h goes to zero. The speedometer analogy solved it: I want the speed now, not the average of the whole trip. If a function is going up, its derivative is… positive negative zero The derivative of a constant function (f(x) = 5) is… 5 0 1 A parked car doesn't change position: speed zero.",
    "langs": [
     "es",
@@ -1780,6 +1984,7 @@
    ],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "Die Idee in einem Satz Die Ableitung ist das, was der Tacho anzeigt: wie schnell sich etwas in diesem Moment verändert. Wenn du Auto fährst, ändert sich deine Position mit der Zeit. Der Tacho sagt dir nicht, wo du bist, sondern wie schnell sich deine Position ändert. Das ist die Ableitung der Position. Und die Formel? Miss, wie sehr du dich in einem ganz, ganz kurzen Augenblick veränderst: Geschwindigkeit ≈ (wo ich danach bin − wo ich vorher war) / (vergangene Zeit) Wenn dieser „Augenblick“ fast null wird, bekommst du die genaue Geschwindigkeit des Moments. Mathematiker schreiben das so: f'(x) = lim (f(x+h) − f(x)) / h. Wenn die Funktion… ist die Ableitung… Analogie --- --- --- steigt positiv Gaspedal fällt negativ Rückwärtsgang flach ist null stehendes Auto Meine Lücke: Am Anfang verstand ich nicht, warum h gegen null geht. Die Tacho-Analogie hat es gelöst: Ich will die Geschwindigkeit von jetzt, nicht den Durchschnitt der Fahrt. Wenn eine Funktion steigt, ist ihre Ableitung… positiv negativ null Die Ableitung einer konstanten Funktion (f(x) = 5) ist… 5 0 1 Ein stehendes Auto ändert seine Position nicht: Geschwindigkeit null.",
    "langs": [
     "es",
@@ -1809,6 +2014,7 @@
    ],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "Las reglas Un concepto nuevo cada día. Explícalo en 5 frases o menos. Pásalo por el detector de jerga. Si consigues 85+, ¡día completado! Mi racha [ ] Día 1 · Variable [ ] Día 2 · Función [ ] Día 3 · Bucle [ ] Día 4 · Recursión [ ] Día 5 · Derivada [ ] Día 6 · Integral [ ] Día 7 · Base de datos [ ] Día 8 · Algoritmo de ordenamiento [ ] Día 9 · Big O [ ] Día 10 · Red neuronal Copia esta lista en tu propia entrada y cámbiala por los temas que quieras aprender.",
    "langs": [
     "es",
@@ -1838,6 +2044,7 @@
    ],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "The rules A new concept every day. Explain it in 5 sentences or less. Run it through the jargon detector. If you get 85+, day completed! My streak [ ] Day 1 · Variable [ ] Day 2 · Function [ ] Day 3 · Loop [ ] Day 4 · Recursion [ ] Day 5 · Derivative [ ] Day 6 · Integral [ ] Day 7 · Database [ ] Day 8 · Sorting algorithm [ ] Day 9 · Big O [ ] Day 10 · Neural network Copy this list into your own post and swap in the topics you want to learn.",
    "langs": [
     "es",
@@ -1867,6 +2074,7 @@
    ],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "Die Regeln Jeden Tag ein neues Konzept. Erkläre es in höchstens 5 Sätzen. Lass es durch den Fachjargon-Detektor laufen. Wenn du 85+ schaffst, ist der Tag geschafft! Meine Serie [ ] Tag 1 · Variable [ ] Tag 2 · Funktion [ ] Tag 3 · Schleife [ ] Tag 4 · Rekursion [ ] Tag 5 · Ableitung [ ] Tag 6 · Integral [ ] Tag 7 · Datenbank [ ] Tag 8 · Sortieralgorithmus [ ] Tag 9 · O-Notation [ ] Tag 10 · Neuronales Netz Kopiere diese Liste in deinen eigenen Beitrag und ersetze die Themen durch die, die du lernen willst.",
    "langs": [
     "es",
@@ -1893,6 +2101,7 @@
    "requires": [],
    "draft": false,
    "minutes": 2,
+   "games": [],
    "text": "¿Qué es el método Feynman? Richard Feynman era un físico que tenía una regla muy simple: si no puedes explicarlo con palabras sencillas, no lo entiendes. El método que lleva su nombre convierte esa idea en cuatro pasos. Aprender no es memorizar palabras raras. Es poder contarle la idea a alguien de 12 años y que la entienda a la primera. Los cuatro pasos Elige un concepto y escribe su nombre arriba de una hoja. Explícalo a un niño: sin jerga, con frases cortas. Encuentra las lagunas: donde te trabes, vuelve a estudiar. Simplifica y usa analogías: \"es como…\". ordena los 4 pasos del método Elige un concepto Explícalo como a un niño Encuentra tus lagunas y vuelve a estudiar Simplifica y usa analogías ¿Por qué funciona? Cuando explicas, tu cerebro tiene que ordenar la información. Si algo está flojo, se nota enseguida: te quedas callada a media frase. Esa pausa es un regalo, porque te dice exactamente qué repasar. Explicar te obliga a ordenar ideas Las lagunas aparecen solas y sabes qué estudiar después sin perder tiempo en lo que ya sabes Las analogías hacen que lo recuerdes Una analogía con galletas Imagina que tu conocimiento es una caja de galletas. Leer un libro es meter galletas en la caja. Explicar es sacarlas una por una: si una está rota, la ves enseguida. 🍪 Lo que no puedo crear, no lo entiendo. — Richard Feynman -- Cheat sheet de Markdown Esta entrada también sirve de muestra de estilos. Cada etiqueta del Markdown tiene su propio diseño: Markdown Se ve como Para qué --- --- --- negrita negrita ideas clave itálica itálica matices subrayado subrayado lo importante texto texto subrayado de color tachado tachado errores corregidos ` código código` nombres técnicos Colores de subrayado: rosa, amarillo, azul, verde y lila. Bloques de código def explicar(concepto, oyente=\"niña de 12 años\"): \"\"\"El método Feynman en una función ✿\"\"\" explicacion = simplificar(concepto) while haylagunas(explicacion): estudiarotravez(concepto) explicacion = simplificar(concepto) return explicacion Lista de tareas (se guarda tu progreso) [x] Leer sobre Feynman [ ] Explicarle la recursión a alguien [ ] Escribir mi primera entrada Notas pequeñitas Usa el buscador de la portada para encontrar cualquier tema. Selecciona cualquier frase de esta página y aparecerá el marcador: elige un color, añade una nota y lo encontrarás después en Subrayados. Los subrayados y tu progreso se guardan solo en tu navegador. Si usas palabras como \"obviamente\" o \"trivialmente\", ¡cuidado! Suele ser señal de una laguna escondida. ¿Y si no tengo a quién explicárselo? Explícaselo a un peluche, a una planta o escríbelo aquí en el blog. Lo importante es sacarlo de tu cabeza. Mi lila de perfil",
    "langs": [
     "es",
@@ -1919,6 +2128,7 @@
    "requires": [],
    "draft": false,
    "minutes": 2,
+   "games": [],
    "text": "What is the Feynman method? Richard Feynman was a physicist with a very simple rule: if you can't explain it in simple words, you don't understand it. The method named after him turns that idea into four steps. Learning isn't memorizing strange words. It's being able to tell the idea to a 12-year-old and have them get it the first time. The four steps Pick a concept and write its name at the top of a page. Explain it to a kid: no jargon, short sentences. Find the gaps: wherever you get stuck, go back and study. Simplify and use analogies: \"it's like…\". put the 4 steps of the method in order Pick a concept Explain it like to a kid Find your gaps and study again Simplify and use analogies Why does it work? When you explain, your brain has to organize the information. If something is shaky, you notice right away: you go quiet in the middle of a sentence. That pause is a gift, because it tells you exactly what to review. Explaining forces you to organize ideas The gaps show up on their own and you know what to study next without wasting time on what you already know Analogies make you remember An analogy with cookies Imagine your knowledge is a box of cookies. Reading a book is putting cookies in the box. Explaining is taking them out one by one: if one is broken, you see it right away. 🍪 What I cannot create, I do not understand. — Richard Feynman -- Markdown cheat sheet This post is also a style sample. Each Markdown tag has its own design: Markdown Looks like What for --- --- --- bold bold key ideas italic italic nuances highlight highlight what matters text text colored highlight strikethrough strikethrough corrected mistakes ` code code` technical names Highlight colors: pink, yellow, blue, green and lilac. Code blocks def explain(concept, listener=\"12-year-old girl\"): \"\"\"The Feynman method in one function ✿\"\"\" explanation = simplify(concept) while hasgaps(explanation): studyagain(concept) explanation = simplify(concept) return explanation Task list (your progress is saved) [x] Read about Feynman [ ] Explain recursion to someone [ ] Write my first post Tiny notes Use the search on the home page to find any topic. Select any sentence on this page and the highlighter will appear: pick a color, add a note and you'll find it later in Highlights. Highlights and your progress are saved only in your browser. If you use words like \"obviously\" or \"trivially\", careful! It's usually the sign of a hidden gap. What if I have no one to explain it to? Explain it to a stuffed animal, a plant, or write it here on the blog. What matters is getting it out of your head. My profile lily",
    "langs": [
     "es",
@@ -1945,6 +2155,7 @@
    "requires": [],
    "draft": false,
    "minutes": 2,
+   "games": [],
    "text": "Was ist die Feynman-Methode? Richard Feynman war ein Physiker mit einer ganz einfachen Regel: wenn du es nicht mit einfachen Worten erklären kannst, verstehst du es nicht. Die Methode, die seinen Namen trägt, macht aus dieser Idee vier Schritte. Lernen heißt nicht, seltsame Wörter auswendig zu lernen. Es heißt, die Idee einem 12-jährigen Kind zu erzählen, sodass es sie beim ersten Mal versteht. Die vier Schritte Wähle ein Konzept und schreib seinen Namen oben auf ein Blatt. Erkläre es einem Kind: ohne Fachjargon, mit kurzen Sätzen. Finde die Lücken: Wo du hängen bleibst, lernst du noch einmal. Vereinfache und nutze Analogien: „das ist wie…“. bring die 4 Schritte der Methode in die richtige Reihenfolge Wähle ein Konzept Erkläre es wie einem Kind Finde deine Lücken und lerne noch einmal Vereinfache und nutze Analogien Warum funktioniert das? Wenn du erklärst, muss dein Gehirn die Information ordnen. Wenn etwas wackelig ist, merkst du es sofort: Du verstummst mitten im Satz. Diese Pause ist ein Geschenk, denn sie zeigt dir genau, was du wiederholen musst. Erklären zwingt dich, Ideen zu ordnen Die Lücken zeigen sich von selbst und du weißt, was du als Nächstes lernen musst ohne Zeit mit dem zu verschwenden, was du schon kannst Analogien helfen dir, dich zu erinnern Eine Analogie mit Keksen Stell dir vor, dein Wissen ist eine Keksdose. Ein Buch lesen heißt, Kekse in die Dose zu legen. Erklären heißt, sie einzeln herauszunehmen: Ist einer zerbrochen, siehst du es sofort. 🍪 Was ich nicht erschaffen kann, verstehe ich nicht. — Richard Feynman -- Markdown-Spickzettel Dieser Beitrag ist auch ein Stilmuster. Jedes Markdown-Element hat sein eigenes Design: Markdown Sieht so aus Wofür --- --- --- fett fett Kernideen kursiv kursiv Nuancen markiert markiert das Wichtige Text Text farbige Markierung durchgestrichen durchgestrichen korrigierte Fehler ` Code Code` Fachbegriffe Markierungsfarben: Rosa, Gelb, Blau, Grün und Lila. Codeblöcke def erklaeren(konzept, zuhoerer=\"12-jähriges Mädchen\"): \"\"\"Die Feynman-Methode in einer Funktion ✿\"\"\" erklaerung = vereinfachen(konzept) while hatluecken(erklaerung): nochmallernen(konzept) erklaerung = vereinfachen(konzept) return erklaerung Aufgabenliste (dein Fortschritt wird gespeichert) [x] Über Feynman lesen [ ] Jemandem Rekursion erklären [ ] Meinen ersten Beitrag schreiben Kleine Notizen Nutze die Suche auf der Startseite, um jedes Thema zu finden. Markiere einen beliebigen Satz auf dieser Seite und der Textmarker erscheint: Wähle eine Farbe, füge eine Notiz hinzu und du findest sie später unter Markierungen. Markierungen und dein Fortschritt werden nur in deinem Browser gespeichert. Wenn du Wörter wie „offensichtlich“ oder „trivialerweise“ benutzt, Vorsicht! Das ist meist ein Zeichen für eine versteckte Lücke. Und wenn ich niemanden habe, dem ich es erklären kann? Erkläre es einem Kuscheltier, einer Pflanze oder schreib es hier in den Blog. Wichtig ist, es aus deinem Kopf herauszubekommen. Meine Profil-Lilie",
    "langs": [
     "es",
@@ -1970,6 +2181,7 @@
    "requires": [],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "¡Hola! Llevaba mucho tiempo queriendo tener un sitio mío en internet. Uno con encaje, macarons y brillitos, como las páginas que me encantaban de pequeña. Pero también quería que fuera útil. Así que este blog tiene una regla: todo lo que publique tiene que poder entenderlo alguien que no sabe nada del tema. Lo que viene [x] Montar la página [ ] Escribir una entrada por semana [ ] Crear un juego por cada tema grande [ ] Explicarle la recursión a mi abuela Gracias por pasarte. Deja un comentario abajo si quieres ♡",
    "langs": [
     "es",
@@ -1995,6 +2207,7 @@
    "requires": [],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "Hi! I had wanted a place of my own on the internet for a long time. One with lace, macarons and sparkles, like the pages I loved as a kid. But I also wanted it to be useful. So this blog has one rule: everything I publish must be understandable to someone who knows nothing about the topic. What's coming [x] Build the site [ ] Write one post a week [ ] Make a game for every big topic [ ] Explain recursion to my grandma Thanks for stopping by ♡",
    "langs": [
     "es",
@@ -2020,6 +2233,7 @@
    "requires": [],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "Hallo! Ich wollte schon lange einen eigenen Ort im Internet haben. Einen mit Spitze, Macarons und Glitzer, wie die Seiten, die ich als Kind geliebt habe. Aber er sollte auch nützlich sein. Deshalb hat dieser Blog eine Regel: alles, was ich veröffentliche, muss für jemanden verständlich sein, der nichts über das Thema weiß. Was kommt [x] Die Seite bauen [ ] Einen Beitrag pro Woche schreiben [ ] Für jedes große Thema ein Spiel machen [ ] Meiner Oma Rekursion erklären Danke fürs Vorbeischauen ♡",
    "langs": [
     "es",
@@ -2045,6 +2259,7 @@
    "requires": [],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "¡Hola! Soy Valy ✿ Estudio Matemáticas y Ciencias de la Computación, y me encanta todo lo que tenga brillitos, encaje y colores pastel. Datos curiosos --- --- aprendiendo Python, C++, bases de datos mi lenguaje favorito Python 🐍 postre favorito macarons de pistacho estación otoño 🍂 Por qué el método Feynman Porque me di cuenta de que memorizaba sin entender. Explicar en voz alta cambió mi forma de estudiar y quiero compartirlo. Si algo de esta página no se entiende, es culpa mía, no tuya. ¡Avísame!",
    "langs": [
     "es",
@@ -2070,6 +2285,7 @@
    "requires": [],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "Hi! I'm Valy ✿ I study Mathematics and Computer Science, and I love anything with sparkles, lace and pastel colors. Fun facts --- --- learning Python, C++, databases favorite language Python 🐍 favorite dessert pistachio macarons season autumn 🍂 Why the Feynman method Because I realized I was memorizing without understanding. Explaining out loud changed the way I study, and I want to share it. If something on this page isn't clear, that's my fault, not yours. Let me know!",
    "langs": [
     "es",
@@ -2095,6 +2311,7 @@
    "requires": [],
    "draft": false,
    "minutes": 1,
+   "games": [],
    "text": "Hallo! Ich bin Valy ✿ Ich studiere Mathematik und Informatik und liebe alles mit Glitzer, Spitze und Pastellfarben. Lustige Fakten --- --- lerne gerade Python, C++, Datenbanken Lieblingssprache Python 🐍 Lieblingsdessert Pistazien-Macarons Jahreszeit Herbst 🍂 Warum die Feynman-Methode Weil ich gemerkt habe, dass ich auswendig lernte, ohne zu verstehen. Laut zu erklären hat meine Art zu lernen verändert, und das möchte ich teilen. Wenn etwas auf dieser Seite unklar ist, ist das meine Schuld, nicht deine. Sag mir Bescheid!",
    "langs": [
     "es",

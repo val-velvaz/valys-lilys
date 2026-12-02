@@ -318,6 +318,83 @@ h1 .accent { color: var(--md-h1); }
 .article__head h1 { font-size: clamp(28px, 5vw, 38px); margin: 6px 0 8px; }
 .article__body { padding: 8px 28px 34px; font-family: var(--font-read); font-size: 18px; line-height: 1.7; overflow-wrap: break-word; }
 
+/* ---------- Area page (area.html?a=…) ----------
+   Same white "article" box as a post, so the overview reads like one. The route is a
+   numbered list (<ol>): the order matters, and screen readers announce "1 of 4". */
+.area__head { display: flex; gap: 18px; align-items: flex-start; }
+.area__icon {
+  flex: none; width: 64px; height: 64px; display: grid; place-items: center;
+  font-size: 34px; border-radius: 18px; color: #000;
+}
+.area__summary { font-family: var(--font-read); font-size: 18px; line-height: 1.6; color: var(--text-soft); max-width: 60ch; }
+.area__stats { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.area__stats li {
+  font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+  padding: 3px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border);
+}
+.area__head .meter { max-width: 360px; }
+
+.route { padding: 8px 28px 34px; border-top: 1px solid var(--border); }
+.route__title { font-size: 26px; font-weight: 800; margin: 24px 0 4px; color: var(--heading); }
+.route__unit { margin-top: 26px; }
+.route__unit-title { font-size: 19px; color: var(--md-h2); margin-bottom: 12px; }
+.route__unit-num { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-soft); }
+.route__steps { list-style: none; display: grid; gap: 14px; padding: 0; }
+/* each step: the number in a circle on the left, the card on the right, joined by a line */
+.route__step { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: start; }
+.route__step:not(:last-child)::before {
+  content: ""; position: absolute; left: 16px; top: 36px; bottom: -14px; width: 2px; background: var(--border);
+}
+.route__num {
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--font-mono); font-size: 13px; font-weight: 700;
+  background: var(--surface); border: 2px solid var(--md-h1); color: var(--text);
+}
+.route__step.is-soon .route__num { border-style: dashed; color: var(--text-soft); }
+.card--route { margin: 0; }
+/* in the route the order already tells the story: hide tags and date so 20 steps fit at a glance */
+.card--route .tags, .card--route .date { display: none; }
+.card--route h3 { font-size: 19px; }
+.route__soon {
+  display: flex; gap: 10px; align-items: center; justify-content: space-between;
+  padding: 14px 18px; border: 1px dashed var(--border); border-radius: var(--radius); color: var(--text-soft);
+}
+@media (max-width: 520px) {
+  .area__head { flex-direction: column; gap: 10px; }
+  .route { padding-left: 18px; padding-right: 18px; }
+}
+
+/* Minigames of an area: a tile per game. The whole tile is clickable with ONE link
+   (same stretched-link trick as the cards); planned games are dashed and dimmer. */
+.route__desc { color: var(--text-soft); margin-bottom: 14px; }
+.game-tiles { list-style: none; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); padding: 0; }
+.game-tile {
+  position: relative; display: flex; gap: 12px; align-items: center; padding: 14px 16px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+  transition: transform .15s, box-shadow .15s;
+}
+.game-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.game-tile:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.game-tile.is-soon { box-shadow: none; border-style: dashed; opacity: .8; }
+.game-tile__icon { flex: none; width: 44px; height: 44px; display: grid; place-items: center; font-size: 24px; border-radius: 12px; background: var(--surface-2); }
+.game-tile__icon img { width: 32px; height: 32px; object-fit: contain; }
+.game-tile__text { display: grid; gap: 2px; min-width: 0; }
+.game-tile__link { font-weight: 800; color: var(--heading); text-decoration: none; }
+.game-tile__link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.game-tile__link:focus-visible { outline: none; }
+.game-tile__post { font-size: 13px; color: var(--text-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.game-tile__status { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--md-h1); }
+.game-tile__status.is-done { color: var(--md-h3); }
+.game-tile__status.is-soon { color: var(--text-soft); font-weight: 400; }
+
+/* Link from the side menu to the area page */
+.syllabus__area-link {
+  display: block; margin: 2px 0 6px 40px; font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+  color: var(--accent-2); text-decoration: none;
+}
+.syllabus__area-link:hover { text-decoration: underline; }
+.syllabus__area-link[aria-current="page"] { color: var(--text); }
+
 /* Headings from Markdown: size and color per number of # (colors in tokens.css) */
 .article__body :is(.md-h1, .md-h2, .md-h3, .md-h4, .md-h5, .md-h6) { font-family: var(--font-sans); line-height: 1.3; scroll-margin-top: 16px; }
 .article__body .md-h1 { font-size: 28px; margin: 32px 0 10px; color: var(--md-h1); }

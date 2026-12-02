@@ -164,6 +164,20 @@ El menú de la izquierda (en la portada y en cada entrada) sale de **un solo arc
 - En una entrada, el menú abre el área de ese tema y lo resalta. En móvil aparece debajo de la entrada, para leer primero.
 - El código del menú está en `assets/js/syllabus.js` (lo usan `home.js` y `post.js`).
 
+### Página de cada área
+
+Cada área del temario tiene su página: `area.html?a=<slug>`. Muestra la introducción del área y todas sus entradas, unidad por unidad y numeradas en el orden del temario. Desde el menú lateral se llega con «ver el área completa →».
+
+- El slug sale del título (`# Sistemas Operativos` → `sistemas-operativos`), o lo eliges con un enlace en la línea del área:
+
+  ```markdown
+  # 🤖 [Teoría de la computación](teoria-de-la-computacion)
+  ```
+
+- La introducción es opcional y se escribe en Markdown en `content/<idioma>/areas/<slug>.md`, con `title`, `summary` y `emoji` en el front matter. Admite tablas, avisos y juegos como cualquier entrada. Se traduce igual que una entrada: el mismo nombre de archivo en otra carpeta de idioma.
+- Sin introducción, la página muestra solo la lista de entradas.
+- La sección **Minijuegos** se llena sola: cada `## Minijuego: Nombre` de una entrada del área sale como una ficha. Si debajo hay un bloque de juego con niveles (` ```dfa-escape `…), se puede jugar y muestra cuántos niveles llevas; si no, sale como «próximamente».
+
 ### Recetas rápidas
 
 - **Publicar un tema que estaba en "pronto":** escribe la entrada (`content/es/posts/integrales.md`) y en el temario cambia `- Integrales` por `- [Integrales](integrales)`.
@@ -292,6 +306,7 @@ node --input-type=module -e "import('./assets/js/automata/automata.js').then(M =
 ```
 index.html                portada: temario, secciones, buscador y filtros
 post.html?p=<slug>        una entrada
+area.html?a=<slug>        un área del temario: introducción + todas sus entradas
 subrayados.html           mis subrayados
 assets/css/tokens.css     colores y fuentes (el único sitio donde viven)
 assets/css/base.css       reset y tipografía
@@ -300,6 +315,7 @@ assets/js/                theme · i18n · data · header · markdown · games �
 assets/js/automata/       juegos de autómatas: GraphCanvas, StepPlayer, ChallengeRunner y la lógica
 content/<idioma>/posts/   entradas (es, en, de)
 content/<idioma>/temario.md  menú lateral de temas
+content/<idioma>/areas/   introducción de cada área (opcional)
 content/index.json        índice generado
 scripts/build-index.mjs   genera el índice
 scripts/traducir.mjs      crea el archivo de una traducción

@@ -6,6 +6,7 @@
 //     areas    catalog.syllabus (already in the active language, see data.js)
 //     posts    catalog.posts, to know which topics have a published post
 //     current  slug of the post being read: its area opens and the topic is marked
+//     area     slug of the area page being read (area.html?a=…): that area opens and its link is marked
 import { el, store } from './data.js';
 import { t } from './i18n.js';
 import { getStatus } from './progress.js';
@@ -13,7 +14,7 @@ import { getStatus } from './progress.js';
 const AREA_TONES = ['pink', 'mint', 'sky', 'lav', 'peach', 'butter'];
 const OPEN_KEY = 'syllabus-open';
 
-export function renderSyllabus(nav, areas, posts, { current = null } = {}) {
+export function renderSyllabus(nav, areas, posts, { current = null, area: currentArea = null } = {}) {
   const body = nav.querySelector('#syllabus-body');
   const known = new Set(posts.map((p) => p.slug));
   // which areas are open is remembered; the first time only the first one is open
@@ -24,12 +25,17 @@ export function renderSyllabus(nav, areas, posts, { current = null } = {}) {
   body.replaceChildren(...areas.map((area, i) => {
     const topics = area.units.flatMap((u) => u.topics);
     const ready = topics.filter((tp) => tp.slug && known.has(tp.slug)).length;
-    const hasCurrent = current && topics.some((tp) => tp.slug === current);
+    const hasCurrent = (current && topics.some((tp) => tp.slug === current)) || (currentArea && area.slug === currentArea);
     const details = el('details', { class: 'syllabus__area', open: open.has(i) || hasCurrent },
       el('summary', { class: 'syllabus__summary' },
         el('span', { class: `syllabus__icon tone--${AREA_TONES[i % AREA_TONES.length]}`, 'aria-hidden': 'true' }, area.icon || area.title[0]),
         el('span', { class: 'syllabus__area-title' }, area.title),
         el('span', { class: 'syllabus__count', title: t('syllabus_ready') }, `${ready}/${topics.length}`)),
+      // link to the area page (overview + every post of the area)
+      area.slug ? el('a', {
+        class: 'syllabus__area-link', href: `area.html?a=${encodeURIComponent(area.slug)}`,
+        'aria-current': area.slug === currentArea ? 'page' : null
+      }, t('area_open')) : null,
       area.units.map((unit) => el('div', { class: 'syllabus__unit' },
         el('h3', { class: 'syllabus__unit-title' }, unit.title),
         el('ul', { class: 'syllabus__topics' }, unit.topics.map((topic) => topicItem(topic, known, current))))));
@@ -43,7 +49,7 @@ export function renderSyllabus(nav, areas, posts, { current = null } = {}) {
 
   // On wide screens the menu has its own scroll: bring the current topic into view
   // (only the first time, so ticking a checkbox later doesn't make the menu jump)
-  const link = current && body.querySelector('[aria-current="page"]');
+  const link = (current || currentArea) && body.querySelector('[aria-current="page"]');
   if (link && !nav.dataset.scrolled && nav.scrollHeight > nav.clientHeight) {
     nav.scrollTop = Math.max(0, link.offsetTop - nav.clientHeight / 3);
     nav.dataset.scrolled = '1';
