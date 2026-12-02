@@ -483,6 +483,98 @@ textarea, .input {
 .sheet { display: grid; gap: 10px; }
 .sheet label { display: grid; gap: 4px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
 
+
+/* ---------- Automata games (assets/js/automata/) ----------
+   The diagram is an SVG drawn with the same tokens as the rest of the site, so both
+   themes work without extra rules. Active states change THREE things (fill, border width
+   and text weight): the difference never depends only on colour. */
+.graph-canvas-wrap { overflow-x: auto; margin: 6px 0 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
+.graph-canvas { display: block; width: 100%; min-width: 440px; height: auto; }
+.gc-edge { fill: none; stroke: var(--text-soft); stroke-width: 1.6; }
+.gc-tip { fill: var(--text-soft); }
+.gc-tip--hot { fill: var(--md-h2); }
+.gc-edge-group.is-hot .gc-edge { stroke: var(--md-h2); stroke-width: 3.2; }
+.gc-edge-group.is-hot .gc-label { fill: var(--md-h2); font-weight: 700; }
+.gc-label { font-family: var(--font-mono); font-size: 13px; fill: var(--text); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+.gc-node { cursor: grab; touch-action: none; }   /* dragging a state doesn't scroll the page */
+.gc-node:active { cursor: grabbing; }
+.gc-circle { fill: var(--surface-2); stroke: var(--md-h1); stroke-width: 2; transition: fill .25s, stroke-width .25s; }
+.gc-inner { fill: none; stroke: var(--md-h1); stroke-width: 1.5; }
+.gc-name { font-family: var(--font-mono); font-size: 13px; fill: var(--text); pointer-events: none; user-select: none; }
+.gc-name--long { font-size: 9.5px; }
+.gc-node.is-active .gc-circle { fill: var(--tone-pink); stroke-width: 4; }
+.gc-node.is-active .gc-name { font-weight: 700; }
+:root[data-theme="contrast"] .gc-node.is-active .gc-name { fill: #000; }
+
+/* The input as a tape: what was read fades, the symbol just read is outlined */
+.tape { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0 4px; }
+.tape__cell {
+  min-width: 30px; height: 34px; display: grid; place-items: center; padding: 0 6px;
+  font-family: var(--font-mono); font-size: 15px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+}
+.tape__cell.is-read { opacity: .45; }
+.tape__cell.is-now { opacity: 1; outline: 3px solid var(--md-h2); outline-offset: -1px; font-weight: 700; }
+.tape__cell.is-empty { color: var(--text-soft); }
+.automata-verdict { min-height: 1.4em; font-family: var(--font-mono); font-weight: 600; }
+.automata-verdict.is-yes { color: var(--md-h3); }
+.automata-verdict.is-no { color: var(--md-h2); }
+.automata-input { width: auto; flex: 1 1 160px; font-family: var(--font-mono); }
+
+/* Step player */
+.player { margin-top: 8px; border-radius: var(--radius-sm); }
+.player:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.player__say { min-height: 1.4em; font-family: var(--font-read); font-size: 16px; }
+.player__controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
+.player__icon { min-width: 36px; }
+.player__speed { font: inherit; font-size: 13px; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 8px; }
+.player__pos { margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: var(--text-soft); }
+
+/* Transition table: the active rows are marked with a bar, not only a colour */
+.automata-details { margin-top: 10px; }
+.automata-details summary { cursor: pointer; font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
+.automata-table table { font-family: var(--font-mono); font-size: 13px; }
+.automata-table tr.is-active th { box-shadow: inset 4px 0 0 var(--md-h2); background: color-mix(in srgb, var(--tone-pink) 35%, var(--surface)); }
+
+/* Editor: text on one side, live diagram + table on the other (stacked on phones) */
+.automata-editor { font-family: var(--font-mono); font-size: 14px; line-height: 1.5; margin-top: 4px; }
+.automata-edit__label { display: grid; font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
+.automata-help { font-size: 13px; color: var(--text-soft); margin: 4px 0 8px; }
+.automata-problems { margin: 6px 0 0 1.2em; color: var(--md-h2); font-size: 14px; }
+@media (min-width: 900px) { .automata-edit__view { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; align-items: start; } }
+
+/* Pick a set of states: pressed buttons get a filled background AND a check mark */
+.picker { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.picker__state {
+  font-family: var(--font-mono); font-size: 14px; padding: 6px 14px; cursor: pointer; color: var(--text);
+  background: var(--surface); border: 2px solid var(--border); border-radius: 999px;
+}
+.picker__state[aria-pressed="true"] { background: var(--tone-pink); border-color: var(--md-h2); font-weight: 700; }
+.picker__state[aria-pressed="true"]::before { content: '✓ '; }
+:root[data-theme="contrast"] .picker__state[aria-pressed="true"] { color: #000; }
+
+/* Challenge runner: level tabs, goal, messages */
+.challenge__tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.challenge__tab {
+  font-family: var(--font-mono); font-size: 12px; font-weight: 600; cursor: pointer; color: var(--text);
+  padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+}
+.challenge__tab[aria-selected="true"] { background: var(--accent-soft); border-color: var(--md-h1); }
+:root[data-theme="contrast"] .challenge__tab[aria-selected="true"] { color: #000; }
+.challenge__tab.is-solved { border-color: var(--md-h3); }
+.challenge__goal { font-family: var(--font-read); font-size: 17px; margin-bottom: 8px; }
+.challenge__prompt { font-family: var(--font-read); font-size: 16px; margin-top: 8px; }
+.challenge__msg { min-height: 1.4em; margin-top: 10px; font-weight: 600; }
+.challenge__msg.is-win { color: var(--md-h3); }
+.challenge__msg.is-bad { color: var(--md-h2); }
+.challenge__hint { margin-top: 8px; padding: 10px 12px; background: var(--surface); border-left: 4px solid var(--butter); border-radius: 8px; font-family: var(--font-read); }
+
+/* NFA → DFA side by side; the list of rows grows with the player */
+.subset-view__pair { display: grid; gap: 10px; }   /* one under the other: the DFA needs the whole width */
+.subset-counter { font-family: var(--font-mono); font-size: 13px; font-weight: 600; }
+.subset-view .subset-log, .explorer .subset-log { font-family: var(--font-mono); font-size: 13px; margin: 8px 0 0; padding-left: 3em; max-height: 260px; overflow: auto; }
+.subset-log .is-new { font-weight: 700; }
+.subset-view--compact { margin-top: 10px; }
+
 /* ---------- Footer ---------- */
 .site-footer { padding: 30px 0 50px; color: var(--text-soft); font-size: 14px; text-align: center; }
 .site-footer a { text-decoration: none; }

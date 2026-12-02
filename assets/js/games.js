@@ -4,7 +4,9 @@
 //   ```pasos          lines in the right order (they get shuffled)
 //   ```jerga          optional "concepto: X" (or concept: / Konzept:) + extra words to watch, one per line
 //   ```hoja-feynman   optional "concepto: X" → 4-step sheet exportable as a .md post
+//   ```automata, ```dfa-escape, ```clone-maze, ```state-explosion → see automata/automata-games.js
 import { el, store, norm, download } from './data.js';
+import { AUTOMATA_GAMES } from './automata/automata-games.js';
 import { t } from './i18n.js';
 import { inline } from './markdown.js';
 import { DEFAULT_LANG } from './langs.js';
@@ -236,3 +238,6 @@ const GAMES = {
     return wrapper;
   }
 };
+
+// The automata games (Sipser posts) live in their own folder; they join the list here.
+Object.assign(GAMES, AUTOMATA_GAMES);
