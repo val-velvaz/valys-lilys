@@ -72,11 +72,12 @@ const problems = [];
    optionally followed by a level game block (```dfa-escape …). Without a block it is planned
    ("próximamente"). n is the position of the block among the post's games, the same number
    games.js uses to save the progress (localStorage "vl:game:<slug>:<block>:<n>").
-   Keep these names in sync with GAMES in assets/js/games.js, assets/js/automata/, assets/js/textgames/ and assets/js/grammar/. */
+   Keep these names in sync with GAMES in assets/js/games.js, assets/js/automata/, assets/js/textgames/, assets/js/grammar/ and assets/js/machines/. */
 const GAME_BLOCKS = ['flashcards', 'quiz', 'pasos', 'jerga', 'hoja-feynman', 'automata', 'dfa-escape', 'clone-maze', 'state-explosion',
   'lenguaje', 'velvet-rope', 'regex', 'regex-golf', 'xor', 'reused-key',
-  'gramatica', 'grammar-garden', 'arboles', 'twin-trees', 'pila', 'stack-chef'];
-const LEVEL_GAMES = ['dfa-escape', 'clone-maze', 'state-explosion', 'velvet-rope', 'regex-golf', 'reused-key', 'grammar-garden', 'twin-trees', 'stack-chef'];
+  'gramatica', 'grammar-garden', 'arboles', 'twin-trees', 'pila', 'stack-chef',
+  'operaciones', 'producto', 'machine-fusion', 'bombeo', 'pump-duel', 'turing', 'tape-robot'];
+const LEVEL_GAMES = ['dfa-escape', 'clone-maze', 'state-explosion', 'velvet-rope', 'regex-golf', 'reused-key', 'grammar-garden', 'twin-trees', 'stack-chef', 'machine-fusion', 'pump-duel', 'tape-robot'];
 function minigames(body) {
   const out = [];
   let inFence = false, n = 0;

@@ -76,7 +76,7 @@ export function createGraphCanvas(A, { label = '', height, slots, layoutFrom } =
     for (const r of routed.paths) {
       const path = svg('path', { d: r.d, class: 'gc-edge', 'marker-end': `url(#gc-arrow-${id})` });
       const label = { x: Math.max(12, Math.min(W - 12, r.label.x)), y: Math.max(12, Math.min(H - 6, r.label.y)) };
-      const text = svg('text', { x: label.x, y: label.y + 4, class: 'gc-label', 'text-anchor': 'middle' }, r.edge.symbols.join(','));
+      const text = svg('text', { x: label.x, y: label.y + 4, class: 'gc-label', 'text-anchor': 'middle' }, r.edge.symbols.join(r.edge.symbols.some((x) => /[,→]/.test(x)) ? ' / ' : ','));
       const g = svg('g', { class: 'gc-edge-group' }, path, text);
       edgesLayer.append(g);
       edgeEls.push({ e: r.edge, g, path });

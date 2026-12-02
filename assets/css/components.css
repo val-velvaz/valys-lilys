@@ -751,6 +751,26 @@ textarea, .input {
 .plate.is-empty { color: var(--text-soft); font-weight: 400; font-style: italic; border-style: dashed; }
 .pda-config { font-family: var(--font-mono); font-size: 15px; }
 
+/* ---------- Machine games (assets/js/machines/) ---------- */
+/* s = x · y · z: three colours AND a gap between them; y (the part that is pumped) is underlined */
+.pump-split { display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--font-mono); font-size: 20px; }
+.pump-split span { padding: 2px 10px; border-radius: 8px; border: 1px solid var(--border); }
+.pump-x { background: var(--surface); }
+.pump-y { background: var(--tone-pink); border-color: var(--md-h2) !important; text-decoration: underline 3px; }
+.pump-z { background: color-mix(in srgb, var(--tone-sky) 70%, var(--surface)); }
+:root[data-theme="contrast"] .pump-y, :root[data-theme="contrast"] .pump-z { color: #000; }
+.pump-result { font-family: var(--font-mono); font-size: 15px; overflow-wrap: anywhere; }
+.pump-result .is-in { color: var(--md-h3); }
+.pump-result .is-out { color: var(--md-h2); }
+.pump-rules { margin: 4px 0 8px 1.2em; font-size: 15px; }
+.pump-board { margin-top: 10px; }
+.ops-results .regex-col-title { margin-top: 10px; }
+/* Turing tape: the head is a thick outline with a ▲ under the cell */
+.tm-tape { padding-bottom: 18px; }
+.tape__cell.is-head { position: relative; outline: 3px solid var(--md-h2); outline-offset: -1px; font-weight: 700; }
+.tape__cell.is-head::after { content: "▲"; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); color: var(--md-h2); font-size: 12px; }
+.tape__cell.is-blank { color: var(--text-soft); }
+
 /* ---------- Footer ---------- */
 .site-footer { padding: 30px 0 50px; color: var(--text-soft); font-size: 14px; text-align: center; }
 .site-footer a { text-decoration: none; }
