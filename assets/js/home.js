@@ -74,6 +74,7 @@ try {
       render();
     }
   }, label);
+  filters.hidden = posts.length === 0;   // nothing to filter yet
   filters.replaceChildren(
     chip('', `${t('all')} (${posts.length})`),
     ...present.map((s) => chip(s, `${sectionName(s)} (${count(s)})`)));
@@ -103,7 +104,9 @@ try {
   function render() {
     const terms = norm(search.value).split(/\s+/).filter(Boolean);
     if (!terms.length && !section) {
-      content.replaceChildren(...sections());
+      const list = sections();
+      // no posts at all (yet): a friendly line instead of an empty page
+      content.replaceChildren(...(list.length ? list : [el('p', { class: 'empty' }, t('no_posts'))]));
       noResults.hidden = true;
     } else {
       // while searching or filtering, the sections collapse into one list of results
